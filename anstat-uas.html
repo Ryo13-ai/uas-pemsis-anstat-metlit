@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembahasan UAS Analisis Statistik 2021 — Belajar UAS</title>
+<meta name="description" content="Empat soal, empat teknik berbeda, tetapi semuanya menjawab satu pertanyaan yang sama: perbedaan yang saya lihat ini nyata, atau cuma kebetulan? Mari dibedah satu per satu.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 50H52M52 50L74 26M52 50H76M52 50L74 74' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='28' cy='50' r='12' fill='white'/><circle cx='76' cy='25' r='8' fill='white'/><circle cx='78' cy='50' r='8' fill='white'/><circle cx='76' cy='75' r='8' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=f0c5fbd8">
+</head>
+<body class="c-as">
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html"><span class="brand__mark">UAS</span><span>Belajar UAS <span class="brand__sub">· Pemsis, Anstat, Metlit</span></span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Navigasi utama">
+      <div class="dd c-ps"><button type="button" aria-expanded="false">Pemodelan Sistem</button><div class="dd__p"><a href="pemsis-1-sistem.html"><i>1</i><span>Berpikir sistem &amp; model</span></a><a href="pemsis-2-diagram.html"><i>2</i><span>Menggambar sistem</span></a><a href="pemsis-3-metodologi.html"><i>3</i><span>Langkah memodelkan</span></a><a href="pemsis-4-linear.html"><i>4</i><span>Pemrograman linear</span></a><a href="pemsis-5-bulat.html"><i>5</i><span>Bilangan bulat &amp; biner</span></a><a href="pemsis-6-heuristik.html"><i>6</i><span>Heuristik &amp; metaheuristik</span></a><a href="pemsis-7-ssm.html"><i>7</i><span>SSM &amp; multimetodologi</span></a><a href="pemsis-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="pemsis-uas.html"><i>U</i><span>Pembahasan UAS 2020 &amp; 2022</span></a><a href="pemsis-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <div class="dd c-as here"><button type="button" aria-expanded="false">Analisis Statistik</button><div class="dd__p"><a href="anstat-1-dasar.html"><i>1</i><span>Dasar percobaan</span></a><a href="anstat-2-anova.html"><i>2</i><span>ANOVA satu faktor</span></a><a href="anstat-3-uji-lanjut.html"><i>3</i><span>Kontras &amp; uji lanjut</span></a><a href="anstat-4-blok.html"><i>4</i><span>Blok &amp; bujur sangkar Latin</span></a><a href="anstat-5-faktorial.html"><i>5</i><span>Percobaan faktorial</span></a><a href="anstat-6-dua-pangkat-k.html"><i>6</i><span>Faktorial 2ᵏ &amp; fraksional</span></a><a href="anstat-7-rsm.html"><i>7</i><span>Permukaan respons (RSM)</span></a><a href="anstat-8-ancova.html"><i>8</i><span>ANCOVA</span></a><a href="output-1-cara.html"><i>9</i><span>Baca output: caranya</span></a><a href="output-2-fondasi.html"><i>10</i><span>Baca output: fondasi</span></a><a href="output-3-anova.html"><i>11</i><span>Baca output: ANOVA</span></a><a href="output-4-faktorial.html"><i>12</i><span>Baca output: faktorial</span></a><a href="output-5-regresi.html"><i>13</i><span>Baca output: regresi, RSM, ANCOVA</span></a><a href="anstat-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="anstat-soal.html"><i>S</i><span>Pembahasan contoh soal</span></a><a href="anstat-uas.html" aria-current="page"><i>U</i><span>Pembahasan UAS 2021</span></a><a href="anstat-esai.html"><i>E</i><span>Latihan esai (bentuk UAS)</span></a><a href="output-latihan.html"><i>L</i><span>Latihan membaca output</span></a><a href="anstat-latihan.html"><i>L</i><span>Latihan hitungan &amp; konsep</span></a></div></div>
+      <div class="dd c-mp"><button type="button" aria-expanded="false">Metodologi Penelitian</button><div class="dd__p"><a href="metlit-1-hakikat.html"><i>1</i><span>Hakikat penelitian</span></a><a href="metlit-2-ilmiah.html"><i>2</i><span>Metode &amp; filsafat ilmu</span></a><a href="metlit-3-masalah.html"><i>3</i><span>Proses &amp; perumusan masalah</span></a><a href="metlit-4-literatur.html"><i>4</i><span>Literatur &amp; kerangka teori</span></a><a href="metlit-5-rancangan.html"><i>5</i><span>Rancangan penelitian</span></a><a href="metlit-6-digital.html"><i>6</i><span>Etika &amp; transformasi digital</span></a><a href="metlit-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <a href="peta.html">Peta konsep</a>
+    </nav>
+    <button class="btn-cari" id="bukaCari" type="button" aria-label="Cari materi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Cari</span></button>
+    <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="subnav" aria-label="Bab mata kuliah ini"><div class="subnav__in"><a href="anstat-1-dasar.html">1. Dasar percobaan</a><a href="anstat-2-anova.html">2. ANOVA satu faktor</a><a href="anstat-3-uji-lanjut.html">3. Kontras &amp; uji lanjut</a><a href="anstat-4-blok.html">4. Blok &amp; bujur sangkar Latin</a><a href="anstat-5-faktorial.html">5. Percobaan faktorial</a><a href="anstat-6-dua-pangkat-k.html">6. Faktorial 2ᵏ &amp; fraksional</a><a href="anstat-7-rsm.html">7. Permukaan respons (RSM)</a><a href="anstat-8-ancova.html">8. ANCOVA</a><a href="output-1-cara.html">9. Baca output: caranya</a><a href="output-2-fondasi.html">10. Baca output: fondasi</a><a href="output-3-anova.html">11. Baca output: ANOVA</a><a href="output-4-faktorial.html">12. Baca output: faktorial</a><a href="output-5-regresi.html">13. Baca output: regresi, RSM, ANCOVA</a><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a><a href="anstat-soal.html">Pembahasan contoh soal</a><a href="anstat-uas.html" aria-current="page">Pembahasan UAS 2021</a><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a><a href="output-latihan.html">Latihan membaca output</a><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></div></nav>
+<div class="shell">
+  <details class="toc__wrap" open><summary>Daftar isi halaman</summary><aside class="toc"><div class="toc__title">Di halaman ini</div><nav id="toc" aria-label="Daftar isi"></nav></aside></details>
+  <main class="content" id="content">
+<div class="phero"><div class="phero__eyebrow">Analisis Statistik · Soal UAS tahun sebelumnya</div><h1>Pembahasan UAS Analisis Statistik 2021</h1><p class="phero__lead">Empat soal, empat teknik berbeda, tetapi semuanya menjawab satu pertanyaan yang sama: <strong>perbedaan yang saya lihat ini nyata, atau cuma kebetulan?</strong> Mari dibedah satu per satu.</p><div class="phero__meta"><span class="chip"><strong>4 soal</strong> UAS 2021</span><span class="chip"><strong>Semua hitungan</strong> diperiksa ulang</span><span class="chip">Tukey · 2⁵⁻¹ · RSM · ANCOVA</span></div></div>
+<h2 id="sebelum-mulai">Sebelum mulai: satu ide yang menyatukan semuanya</h2>
+
+    <div class="analogi">
+      <b>Bayangkan begini.</b> Anda punya dua kelas, A dan B. Nilai rata-rata kelas A adalah 80,
+      kelas B adalah 83. Apakah kelas B “lebih pintar”? Belum tentu! Kalau nilai di dalam masing-masing
+      kelas <em>sangat beragam</em> (ada yang 40, ada yang 100), selisih 3 poin itu tidak berarti apa-apa —
+      bisa jadi cuma kebetulan siapa yang kebetulan masuk kelas mana. Tapi kalau nilai di dalam tiap kelas
+      <em>seragam</em> (semua sekitar 79–81 di kelas A, semua sekitar 82–84 di kelas B), selisih 3 poin
+      itu jadi sangat berarti.
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Inti seluruh mata kuliah ini</div>
+      <p style="margin-bottom:0">
+        Semua uji statistik di sini membandingkan dua hal:
+        <strong>variasi ANTAR kelompok</strong> (seberapa jauh rata-rata kelompok saling berbeda)
+        dibagi <strong>variasi DI DALAM kelompok</strong> (seberapa berisik datanya).
+        Hasil baginya disebut <strong>F</strong>. Kalau F besar → perbedaannya nyata.
+        Kalau F kecil → cuma kebetulan.
+      </p>
+    </div>
+
+    <div class="fx">
+      $$F = \frac{\text{variasi antar kelompok}}{\text{variasi di dalam kelompok}}
+          = \frac{\text{MS perlakuan}}{\text{MS galat}}$$
+      <div class="fx__cap">MS = <em>Mean Square</em> = SS (jumlah kuadrat) dibagi df (derajat bebas).</div>
+    </div>
+
+    <p>
+      Sisanya hanya soal <em>bagaimana cara membagi-bagi variasi itu</em>. Setiap soal di bawah
+      membelah variasi dengan cara yang berbeda, sesuai bentuk percobaannya.
+    </p>
+
+    <div class="flow">
+      <span class="step">Total variasi data</span>
+      <span class="arr">→ dibelah jadi →</span>
+      <span class="step hi">bagian yang bisa dijelaskan</span>
+      <span class="arr">+</span>
+      <span class="step">sisa (galat)</span>
+      <span class="arr">→ bandingkan →</span>
+      <span class="step hi">F</span>
+    </div>
+
+    <hr>
+
+    <h2 id="soal-1-tiga-stimulan-dan-lima-kelompok-otot">Soal 1 — Tiga stimulan dan lima kelompok otot</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli (waktu 09.20–09.50)</div>
+      <p>
+        Sebuah percobaan dilakukan untuk melihat pengaruh <strong>tiga jenis stimulan</strong>
+        terhadap pertumbuhan massa otot. Masing-masing jenis stimulan diinjeksikan ke
+        <strong>lima kelompok/jenis otot</strong> yang berbeda. Masing-masing stimulan dicobakan pada
+        <strong>3 mencit</strong> yang berbeda namun memiliki karakteristik gen yang sama
+        (total 9 mencit yang dapat dianggap homogen). Hasil percobaan dalam miligram:
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead><tr><th>Stimulan</th><th class="num">Otot 1</th><th class="num">Otot 2</th><th class="num">Otot 3</th><th class="num">Otot 4</th><th class="num">Otot 5</th></tr></thead>
+          <tbody>
+            <tr><th rowspan="3">A</th><td class="num">192</td><td class="num">30</td><td class="num">348</td><td class="num">60</td><td class="num">114</td></tr>
+            <tr><td class="num">354</td><td class="num">9</td><td class="num">366</td><td class="num">60</td><td class="num">120</td></tr>
+            <tr><td class="num">228</td><td class="num">12</td><td class="num">396</td><td class="num">84</td><td class="num">138</td></tr>
+            <tr><th rowspan="3">B</th><td class="num">378</td><td class="num">60</td><td class="num">384</td><td class="num">270</td><td class="num">258</td></tr>
+            <tr><td class="num">360</td><td class="num">54</td><td class="num">468</td><td class="num">366</td><td class="num">366</td></tr>
+            <tr><td class="num">300</td><td class="num">42</td><td class="num">468</td><td class="num">426</td><td class="num">252</td></tr>
+            <tr><th rowspan="3">C</th><td class="num">258</td><td class="num">246</td><td class="num">156</td><td class="num">378</td><td class="num">366</td></tr>
+            <tr><td class="num">324</td><td class="num">258</td><td class="num">174</td><td class="num">276</td><td class="num">510</td></tr>
+            <tr><td class="num">282</td><td class="num">252</td><td class="num">138</td><td class="num">330</td><td class="num">570</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0"><strong>Pertanyaan:</strong></p>
+      <ol type="a" style="margin-bottom:0">
+        <li>Apakah ada stimulan yang cenderung memberikan rata-rata pertumbuhan otot tertinggi?</li>
+        <li>Apakah ada kelompok otot yang cenderung lebih sensitif terhadap stimulan?</li>
+        <li>Apakah ada interaksi antara stimulan dan kelompok otot? Berikan analisis/interpretasinya.</li>
+        <li>Untuk stimulan C, kelompok otot manakah yang paling terbantu pertumbuhannya?</li>
+      </ol>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Ada 3 obat dan 5 jenis otot. Pertanyaannya:
+      (a) obat mana yang paling ampuh? (b) otot mana yang paling gampang tumbuh?
+      (c) apakah “obat terbaik” itu sama untuk semua otot, atau beda-beda tergantung ototnya?
+      (d) khusus untuk obat C, otot mana yang paling tertolong?
+    </div>
+
+    <h3 id="s1-mengenali-jenis-percobaannya">Mengenali jenis percobaannya</h3>
+
+    <p>
+      Ada <strong>dua faktor</strong> (stimulan dan kelompok otot), dan setiap kombinasi
+      dicoba <strong>3 kali</strong>. Inilah ciri <strong>ANOVA dua faktor dengan replikasi</strong>.
+    </p>
+
+    <div class="box box--inti">
+      <div class="box__t">Kenapa replikasi penting</div>
+      <p style="margin-bottom:0">
+        Kalau tiap kombinasi hanya dicoba <em>sekali</em>, kita tidak punya cara mengukur
+        “berisik”-nya data, sehingga <strong>interaksi tidak bisa diuji</strong>.
+        Dengan 3 ulangan, selisih antar-ulangan di dalam satu kotak menjadi penggaris galat kita.
+        Itulah yang memungkinkan pertanyaan (c) dijawab.
+      </p>
+    </div>
+
+    <div class="fx">
+      $$\underbrace{SS_{\text{total}}}_{\text{semua variasi}} =
+        \underbrace{SS_{A}}_{\text{stimulan}} +
+        \underbrace{SS_{B}}_{\text{otot}} +
+        \underbrace{SS_{AB}}_{\text{interaksi}} +
+        \underbrace{SS_{E}}_{\text{galat}}$$
+    </div>
+
+    <h3 id="s1-membangun-tabel-anova">Membangun tabel ANOVA</h3>
+
+    <p>
+      Ukuran percobaan: $a = 3$ stimulan, $b = 5$ otot, $n = 3$ ulangan, total $N = 45$ data.
+      Jumlah seluruh data $G = 11.481$, sehingga rata-rata umum $= 11.481/45 = 255{,}13$ mg.
+    </p>
+
+    <details class="solve">
+      <summary>Lihat cara menghitung tiap jumlah kuadrat</summary>
+      <div class="inner">
+        <p>Mulai dari <strong>faktor koreksi</strong>:</p>
+        <div class="fx">$$CF = \frac{G^2}{N} = \frac{11481^2}{45} = 2.929.185{,}8$$</div>
+        <ol class="steps">
+          <li><strong>$SS_{\text{total}}$</strong> — kuadratkan semua 45 angka, jumlahkan, kurangi CF.
+            $$SS_T = \sum y^2 - CF = 929.519{,}2$$</li>
+          <li><strong>$SS_A$ (stimulan)</strong> — jumlahkan per stimulan (15 data tiap stimulan), kuadratkan, bagi 15, kurangi CF.
+            $$SS_A = \frac{\sum T_{i\cdot}^2}{bn} - CF = 173.330{,}8$$</li>
+          <li><strong>$SS_B$ (otot)</strong> — jumlahkan per kelompok otot (9 data tiap otot), bagi 9, kurangi CF.
+            $$SS_B = \frac{\sum T_{\cdot j}^2}{an} - CF = 271.579{,}2$$</li>
+          <li><strong>$SS_{\text{sel}}$</strong> — jumlahkan tiap kotak (3 data), kuadratkan, bagi 3, kurangi CF. Hasilnya $853.949{,}2$.</li>
+          <li><strong>$SS_{AB}$ (interaksi)</strong> — sisa setelah kedua faktor utama dikeluarkan:
+            $$SS_{AB} = SS_{\text{sel}} - SS_A - SS_B = 853.949{,}2 - 173.330{,}8 - 271.579{,}2 = 409.039{,}2$$</li>
+          <li><strong>$SS_E$ (galat)</strong> — variasi di dalam kotak:
+            $$SS_E = SS_T - SS_{\text{sel}} = 929.519{,}2 - 853.949{,}2 = 75.570{,}0$$</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Tabel ANOVA dua faktor. Semua F dibandingkan terhadap MS galat = 2.519,0.</caption>
+        <thead><tr><th>Sumber variasi</th><th class="num">SS</th><th class="num">df</th><th class="num">MS</th><th class="num">F hitung</th><th class="num">F tabel (5%)</th><th>Keputusan</th></tr></thead>
+        <tbody>
+          <tr><th>Stimulan (A)</th><td class="num">173.330,8</td><td class="num">2</td><td class="num">86.665,4</td><td class="num opt">34,41</td><td class="num">3,32</td><td class="opt">Signifikan</td></tr>
+          <tr><th>Kelompok otot (B)</th><td class="num">271.579,2</td><td class="num">4</td><td class="num">67.894,8</td><td class="num opt">26,95</td><td class="num">2,69</td><td class="opt">Signifikan</td></tr>
+          <tr><th>Interaksi (A×B)</th><td class="num">409.039,2</td><td class="num">8</td><td class="num">51.129,9</td><td class="num opt">20,30</td><td class="num">2,27</td><td class="opt">Signifikan</td></tr>
+          <tr><th>Galat</th><td class="num">75.570,0</td><td class="num">30</td><td class="num">2.519,0</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+          <tr><th>Total</th><td class="num">929.519,2</td><td class="num">44</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · baca interaksinya DULUAN</div>
+      <p style="margin-bottom:0">
+        Interaksi signifikan dan <em>paling besar SS-nya</em> (409.039, bahkan melebihi kedua faktor utama).
+        Aturan bakunya: <strong>kalau interaksi signifikan, efek utama tidak boleh dibaca sendirian.</strong>
+        Kalimat “stimulan B paling bagus” menjadi menyesatkan, karena ternyata bagus-tidaknya
+        tergantung otot mana yang dibicarakan. Jawaban (a) dan (b) tetap dijawab, tetapi
+        <em>harus</em> diberi catatan ini.
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Semua angka di tabel ANOVA, satu per satu</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Jumlah tiap stimulan</td><td data-l="Hitungannya">A $= 2.511$; B $= 4.452$; C $= 4.518$</td><td data-l="Angkanya dari mana">masing-masing 5 otot × 3 mencit = <strong>15</strong> data</td></tr><tr><td data-l="Yang dihitung">Faktor koreksi</td><td data-l="Hitungannya">$\dfrac{11.481^2}{45} = \mathbf{2.929.185{,}8}$</td><td data-l="Angkanya dari mana">11.481 = jumlah ke-45 data</td></tr><tr><td data-l="Yang dihitung">SS stimulan</td><td data-l="Hitungannya">$\dfrac{2.511^2 + 4.452^2 + 4.518^2}{15} - CF = 3.102.516{,}6 - 2.929.185{,}8 = \mathbf{173.330{,}8}$</td><td data-l="Angkanya dari mana">jumlah dikuadratkan, dibagi 15</td></tr><tr><td data-l="Yang dihitung">Jumlah tiap otot</td><td data-l="Hitungannya">$2.676;\ 963;\ 2.898;\ 2.250;\ 2.694$</td><td data-l="Angkanya dari mana">masing-masing 3 stimulan × 3 mencit = <strong>9</strong> data</td></tr><tr><td data-l="Yang dihitung">SS otot</td><td data-l="Hitungannya">$\dfrac{2.676^2 + 963^2 + \dots + 2.694^2}{9} - CF = 3.200.765 - 2.929.185{,}8 = \mathbf{271.579{,}2}$</td><td data-l="Angkanya dari mana">jumlah dikuadratkan, dibagi 9</td></tr><tr><td data-l="Yang dihitung">df</td><td data-l="Hitungannya">stimulan $3 - 1 = \mathbf{2}$; otot $5 - 1 = \mathbf{4}$; interaksi $2 \times 4 = \mathbf{8}$; galat $15 \times (3-1) = \mathbf{30}$</td><td data-l="Angkanya dari mana">cek: 2 + 4 + 8 + 30 = 44 = 45 − 1 ✓</td></tr><tr><td data-l="Yang dihitung">MS galat</td><td data-l="Hitungannya">$75.570 \div 30 = \mathbf{2.519}$ mg²</td><td data-l="Angkanya dari mana">SS ÷ df</td></tr><tr><td data-l="Yang dihitung">F stimulan</td><td data-l="Hitungannya">$(173.330{,}8 \div 2) \div 2.519 = 86.665{,}4 \div 2.519 = \mathbf{34{,}41}$</td><td data-l="Angkanya dari mana">MS stimulan ÷ MS galat</td></tr><tr><td data-l="Yang dihitung">F interaksi</td><td data-l="Hitungannya">$(409.039{,}2 \div 8) \div 2.519 = 51.129{,}9 \div 2.519 = \mathbf{20{,}30}$</td><td data-l="Angkanya dari mana">MS interaksi ÷ MS galat</td></tr></tbody></table></div></div>
+
+    <h3 id="s1-jawaban-a">Jawaban (a) — Stimulan mana yang rata-ratanya tertinggi?</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Stimulan</th><th class="num">Rata-rata (mg)</th></tr></thead>
+        <tbody>
+          <tr><th>A</th><td class="num">167,40</td></tr>
+          <tr><th>B</th><td class="num">296,80</td></tr>
+          <tr><th>C</th><td class="num opt">301,20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Karena F stimulan $= 34{,}41 > 3{,}32$, ada perbedaan nyata. Tapi <em>mana</em> yang beda dengan mana?
+      Untuk itu dipakai <strong>uji Tukey</strong>:
+    </p>
+
+    <div class="fx">
+      $$HSD = q_{0,05;\,3;\,30}\sqrt{\frac{MS_E}{bn}} = 3{,}49 \times \sqrt{\frac{2519{,}0}{15}} = 3{,}49 \times 12{,}96 = 45{,}2$$
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Pasangan</th><th class="num">Selisih</th><th class="num">HSD</th><th>Kesimpulan</th></tr></thead>
+        <tbody>
+          <tr><td>C vs A</td><td class="num">133,80</td><td class="num">45,2</td><td class="opt">Berbeda nyata</td></tr>
+          <tr><td>B vs A</td><td class="num">129,40</td><td class="num">45,2</td><td class="opt">Berbeda nyata</td></tr>
+          <tr><td>C vs B</td><td class="num">4,40</td><td class="num">45,2</td><td>Tidak berbeda</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (a)</div>
+      <p style="margin-bottom:0">
+        <strong>Ya, ada perbedaan nyata antarstimulan</strong> ($F = 34{,}41$; $p &lt; 0{,}001$).
+        Stimulan <strong>B dan C sama-sama unggul</strong> (301,2 dan 296,8 mg — selisihnya hanya 4,4 mg,
+        jauh di bawah HSD 45,2 sehingga tidak berarti), dan keduanya <strong>jelas lebih baik
+        daripada stimulan A</strong> (167,4 mg).
+        <em>Catatan penting:</em> karena ada interaksi kuat, kesimpulan ini hanya berlaku
+        “rata-rata di seluruh jenis otot”. Untuk otot tertentu, ceritanya bisa berbeda — lihat jawaban (c).
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Dari mana HSD = 45,2?</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Data di balik tiap rata-rata</td><td data-l="Hitungannya">$5 \times 3 = 15$</td><td data-l="Angkanya dari mana">rata-rata stimulan dihitung dari 15 mencit-otot</td></tr><tr><td data-l="Yang dihitung">Galat baku</td><td data-l="Hitungannya">$\sqrt{2.519 \div 15} = \sqrt{167{,}93} = 12{,}96$ mg</td><td data-l="Angkanya dari mana">MS galat ÷ 15, lalu diakarkan</td></tr><tr><td data-l="Yang dihitung">q dari tabel Tukey</td><td data-l="Hitungannya">$q_{0{,}05}(3;\ 30) = 3{,}49$</td><td data-l="Angkanya dari mana">3 stimulan, df galat 30</td></tr><tr><td data-l="Yang dihitung"><strong>HSD</strong></td><td data-l="Hitungannya">$3{,}49 \times 12{,}96 = \mathbf{45{,}2}$ <strong>mg</strong></td><td data-l="Angkanya dari mana">selisih harus melebihi ini supaya dianggap nyata</td></tr></tbody></table></div></div>
+
+    <h3 id="s1-jawaban-b">Jawaban (b) — Kelompok otot mana yang paling sensitif?</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Kelompok otot</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr></thead>
+        <tbody>
+          <tr><th>Rata-rata (mg)</th><td class="num">297,33</td><td class="num bad">107,00</td><td class="num opt">322,00</td><td class="num">250,00</td><td class="num">299,33</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b)</div>
+      <p style="margin-bottom:0">
+        <strong>Ya</strong> ($F = 26{,}95 > 2{,}69$; $p &lt; 0{,}001$).
+        <strong>Otot 3 paling responsif</strong> (322,0 mg), disusul otot 5 (299,3) dan otot 1 (297,3)
+        yang praktis setara. Yang paling menonjol justru di ujung bawah:
+        <strong>otot 2 sangat tidak responsif</strong> (hanya 107,0 mg — kurang dari separuh yang lain).
+      </p>
+    </div>
+
+    <h3 id="s1-jawaban-c">Jawaban (c) — Apakah ada interaksi? (ini bagian terpenting)</h3>
+
+    <div class="plain">
+      <b>Apa itu interaksi, dalam bahasa manusia?</b> Interaksi artinya
+      <em>“tergantung”</em>. Tidak ada interaksi = obat terbaik tetap obat terbaik untuk semua otot.
+      Ada interaksi = obat terbaik untuk otot 3 belum tentu terbaik untuk otot 5.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi payung dan tabir surya.</b> Mana yang lebih berguna, payung atau tabir surya?
+      Jawabannya: <em>tergantung cuaca</em>. Saat hujan, payung menang telak. Saat terik,
+      tabir surya yang menang. Itulah interaksi antara “alat” dan “cuaca”.
+      Kalau ditanya “rata-rata mana yang lebih berguna”, jawabannya jadi tidak bermakna.
+    </div>
+
+    <p>Sekarang lihat tabel rata-rata tiap kotak — inilah bukti interaksinya:</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Rata-rata tiap kombinasi (mg). Hijau = tertinggi di baris itu, merah = terendah.</caption>
+        <thead><tr><th></th><th class="num">Otot 1</th><th class="num">Otot 2</th><th class="num">Otot 3</th><th class="num">Otot 4</th><th class="num">Otot 5</th></tr></thead>
+        <tbody>
+          <tr><th>Stimulan A</th><td class="num">258</td><td class="num bad">17</td><td class="num opt">370</td><td class="num">68</td><td class="num">124</td></tr>
+          <tr><th>Stimulan B</th><td class="num">346</td><td class="num bad">52</td><td class="num opt">440</td><td class="num">354</td><td class="num">292</td></tr>
+          <tr><th>Stimulan C</th><td class="num">288</td><td class="num">252</td><td class="num bad">156</td><td class="num">328</td><td class="num opt">482</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Lihat baik-baik: polanya terbalik!</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Stimulan A dan B</strong> punya pola yang <em>mirip</em>: tertinggi di otot 3 (370 dan 440), terendah di otot 2 (17 dan 52).</li>
+        <li><strong>Stimulan C</strong> polanya <em>kebalikannya</em>: otot 3 justru paling rendah (156), dan otot 5 melesat tertinggi (482). Otot 2 yang “mati” di A dan B, di C hidup (252).</li>
+      </ul>
+    </div>
+
+    <p>
+      Inilah yang membuat $SS_{AB} = 409.039$ begitu besar — bahkan lebih besar daripada kedua
+      efek utama. Secara grafis, kalau rata-rata tiap kotak digambar sebagai tiga garis
+      (satu garis per stimulan), <strong>garis C akan memotong silang garis A dan B</strong>,
+      bukan sejajar.
+    </p>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (c)</div>
+      <p>
+        <strong>Ya, interaksinya sangat kuat</strong> ($F = 20{,}30 > 2{,}27$; $p &lt; 0{,}001$).
+      </p>
+      <p><strong>Tafsirnya:</strong> stimulan A dan B bekerja lewat mekanisme yang tampaknya mirip —
+        keduanya sangat efektif pada otot 3 dan nyaris tidak berefek pada otot 2.
+        Stimulan C bekerja dengan cara yang berbeda sama sekali: ia justru unggul pada otot 5 dan
+        otot 4, sekaligus menjadi satu-satunya stimulan yang mampu menggerakkan otot 2.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Implikasi praktis:</strong> tidak ada “stimulan terbaik” secara umum.
+        Pemilihan stimulan harus disesuaikan dengan otot yang menjadi target —
+        pakai B untuk otot 1 dan 3, pakai C untuk otot 2, 4, dan 5.
+      </p>
+    </div>
+
+    <h3 id="s1-jawaban-d">Jawaban (d) — Untuk stimulan C, otot mana yang paling terbantu?</h3>
+
+    <p>Ambil baris stimulan C saja, urutkan dari besar ke kecil:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Peringkat</th><th>Kelompok otot</th><th class="num">Rata-rata (mg)</th><th class="num">Selisih dari Otot 5</th><th>vs HSD = 118,81</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Otot 5</strong></td><td class="num opt">482</td><td class="num">—</td><td>—</td></tr>
+          <tr><td>2</td><td>Otot 4</td><td class="num">328</td><td class="num">154</td><td class="opt">Berbeda nyata</td></tr>
+          <tr><td>3</td><td>Otot 1</td><td class="num">288</td><td class="num">194</td><td class="opt">Berbeda nyata</td></tr>
+          <tr><td>4</td><td>Otot 2</td><td class="num">252</td><td class="num">230</td><td class="opt">Berbeda nyata</td></tr>
+          <tr><td>5</td><td>Otot 3</td><td class="num">156</td><td class="num">326</td><td class="opt">Berbeda nyata</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fx">
+      $$HSD = q_{0,05;\,5;\,30}\sqrt{\frac{MS_E}{n}} = 4{,}10\times\sqrt{\frac{2519{,}0}{3}} = 4{,}10 \times 28{,}98 = 118{,}81$$
+      <div class="fx__cap">Perhatikan penyebutnya $n = 3$ (bukan 15), karena yang dibandingkan adalah rata-rata <em>sel</em>, masing-masing dari 3 data.</div>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (d)</div>
+      <p style="margin-bottom:0">
+        <strong>Kelompok otot 5</strong>, dengan rata-rata pertumbuhan <strong>482 mg</strong>.
+        Keunggulannya meyakinkan: selisih terhadap pesaing terdekat (otot 4) adalah 154 mg,
+        masih jauh di atas ambang Tukey 118,81 mg. Jadi otot 5 benar-benar terpisah sendiri
+        di puncak, bukan sekadar menang tipis.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Lupa df galat.</strong> Dengan replikasi, $df_E = ab(n-1) = 3\times5\times2 = 30$ — bukan $(a-1)(b-1) = 8$. Kalau tertukar, semua F salah.</li>
+        <li><strong>Menyimpulkan efek utama padahal interaksi signifikan.</strong> Harus diberi catatan “rata-rata di seluruh level faktor lain”.</li>
+        <li><strong>Memakai penyebut yang salah di Tukey.</strong> Membandingkan rata-rata stimulan → bagi $bn = 15$. Membandingkan rata-rata sel → bagi $n = 3$.</li>
+        <li><strong>Salah membaca tabel $q$.</strong> Parameternya jumlah rata-rata yang dibandingkan ($k$) dan df galat — di sini $k=3$ untuk bagian (a), $k=5$ untuk bagian (d).</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2 id="soal-2-menyaring-lima-faktor-dengan-separuh-percobaan">Soal 2 — Menyaring lima faktor dengan separuh percobaan</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli (waktu 09.50–10.05)</div>
+      <p>
+        Seorang peneliti ingin mencari faktor-faktor yang berpengaruh terhadap suatu variabel respons.
+        Dilakukan percobaan <strong>fraksional faktorial $2^{k-1}$ dengan lima faktor A s.d. E</strong>.
+        Hasilnya:
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead><tr><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">E</th><th class="num">Y</th>
+                     <th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">E</th><th class="num">Y</th></tr></thead>
+          <tbody>
+            <tr><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">1</td><td class="num">462</td>
+                <td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">1</td><td class="num">−1</td><td class="num">522</td></tr>
+            <tr><td class="num">1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">746</td>
+                <td class="num">1</td><td class="num">−1</td><td class="num">−1</td><td class="num">1</td><td class="num">1</td><td class="num">854</td></tr>
+            <tr><td class="num">−1</td><td class="num">1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">714</td>
+                <td class="num">−1</td><td class="num">1</td><td class="num">−1</td><td class="num">1</td><td class="num">1</td><td class="num">773</td></tr>
+            <tr><td class="num">1</td><td class="num">1</td><td class="num">−1</td><td class="num">−1</td><td class="num">1</td><td class="num">1070</td>
+                <td class="num">1</td><td class="num">1</td><td class="num">−1</td><td class="num">1</td><td class="num">−1</td><td class="num">1068</td></tr>
+            <tr><td class="num">−1</td><td class="num">−1</td><td class="num">1</td><td class="num">−1</td><td class="num">−1</td><td class="num">474</td>
+                <td class="num">−1</td><td class="num">−1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">572</td></tr>
+            <tr><td class="num">1</td><td class="num">−1</td><td class="num">1</td><td class="num">−1</td><td class="num">1</td><td class="num">832</td>
+                <td class="num">1</td><td class="num">−1</td><td class="num">1</td><td class="num">1</td><td class="num">−1</td><td class="num">831</td></tr>
+            <tr><td class="num">−1</td><td class="num">1</td><td class="num">1</td><td class="num">−1</td><td class="num">1</td><td class="num">764</td>
+                <td class="num">−1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">−1</td><td class="num">819</td></tr>
+            <tr><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">−1</td><td class="num">−1</td><td class="num">1087</td>
+                <td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1104</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0"><strong>Pertanyaan:</strong> (a) Tentukan <em>defining relation</em> dan hubungan alias yang ada. (b) Faktor dan interaksi apa yang berpengaruh terhadap <em>yield</em>?</p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Ada 5 tombol yang bisa diputar (A–E).
+      Idealnya kita coba semua kombinasi: $2^5 = 32$ percobaan. Tapi peneliti cuma punya
+      anggaran 16 percobaan — separuhnya. Pertanyaannya: (a) harga apa yang dibayar
+      karena memangkas separuh? (b) tombol mana yang sebenarnya penting?
+    </div>
+
+    <h3 id="s2-kenapa-harus-ada-harga-yang-dibayar">Kenapa harus ada harga yang dibayar</h3>
+
+    <div class="analogi">
+      <b>Analogi kembar identik.</b> Bayangkan Anda hanya punya 16 kursi, padahal ada 32 orang
+      yang ingin diukur tingginya. Solusinya: Anda “memasangkan” orang-orang itu jadi 16 pasang
+      kembar, lalu mengukur satu wakil per pasang. Hasilnya hemat — tapi Anda jadi
+      <strong>tidak bisa membedakan si kembar A dari si kembar B</strong>.
+      Dalam percobaan fraksional, pasangan-pasangan “kembar” inilah yang disebut <strong>alias</strong>.
+    </div>
+
+    <h3 id="s2-jawaban-a">Jawaban (a) — Defining relation dan alias</h3>
+
+    <p>
+      Langkah pertama: cari tahu bagaimana kolom E dibuat. Cek dengan mengalikan A×B×C×D
+      pada tiap baris:
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Baris</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">A·B·C·D</th><th class="num">E tertulis</th><th>Cocok?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">+1</td><td class="num">+1</td><td class="opt">✓</td></tr>
+          <tr><td>2</td><td class="num">+1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="opt">✓</td></tr>
+          <tr><td>8</td><td class="num">+1</td><td class="num">+1</td><td class="num">+1</td><td class="num">−1</td><td class="num">−1</td><td class="num">−1</td><td class="opt">✓</td></tr>
+          <tr><td>16</td><td class="num">+1</td><td class="num">+1</td><td class="num">+1</td><td class="num">+1</td><td class="num">+1</td><td class="num">+1</td><td class="opt">✓</td></tr>
+        </tbody>
+      </table>
+      <caption>Dicek untuk seluruh 16 baris — semuanya cocok.</caption>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Generator dan defining relation</div>
+      <div class="fx" style="margin:.4rem 0">
+        $$E = ABCD \quad\Longrightarrow\quad E \cdot E = ABCD \cdot E \quad\Longrightarrow\quad
+        \boxed{I = ABCDE}$$
+      </div>
+      <p style="margin-bottom:0">
+        Karena kata pembangunnya punya <strong>5 huruf</strong>, rancangan ini beresolusi
+        <strong>V (lima)</strong> — ditulis $2^{5-1}_{V}$. Ini resolusi yang bagus.
+      </p>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Cara mencari alias: kalikan saja dengan I</div>
+      <p>Aturan mainnya: huruf yang sama bila dikalikan saling meniadakan ($A \cdot A = I$). Jadi:</p>
+      <div class="fx" style="margin:.4rem 0">
+        $$A = A \cdot I = A \cdot ABCDE = A^2BCDE = BCDE$$
+      </div>
+      <p style="margin-bottom:0">Dengan cara yang sama untuk semua efek lainnya.</p>
+    </div>
+
+    <div class="vs">
+      <div>
+        <h4 style="margin-top:0">Efek utama ↔ interaksi 4 faktor</h4>
+        <ul style="margin-bottom:0;font-family:var(--font-mono);font-size:.86rem">
+          <li>A = BCDE</li>
+          <li>B = ACDE</li>
+          <li>C = ABDE</li>
+          <li>D = ABCE</li>
+          <li>E = ABCD</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Interaksi 2 faktor ↔ interaksi 3 faktor</h4>
+        <ul style="margin-bottom:0;font-family:var(--font-mono);font-size:.86rem">
+          <li>AB = CDE &nbsp;&nbsp; AC = BDE</li>
+          <li>AD = BCE &nbsp;&nbsp; AE = BCD</li>
+          <li>BC = ADE &nbsp;&nbsp; BD = ACE</li>
+          <li>BE = ACD &nbsp;&nbsp; CD = ABE</li>
+          <li>CE = ABD &nbsp;&nbsp; DE = ABC</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Kenapa resolusi V itu kabar baik</div>
+      <p style="margin-bottom:0">
+        Efek utama hanya bercampur dengan interaksi <strong>4 faktor</strong>, dan interaksi 2 faktor
+        hanya bercampur dengan interaksi <strong>3 faktor</strong>. Dalam praktik, interaksi 3 dan 4
+        faktor hampir selalu dapat diabaikan (prinsip <em>sparsity of effects</em>).
+        Artinya: <strong>semua efek utama dan semua interaksi 2 faktor dapat ditaksir dengan bersih.</strong>
+        Bandingkan dengan resolusi III, di mana efek utama tercampur interaksi 2 faktor — itu baru merepotkan.
+      </p>
+    </div>
+
+    <h3 id="s2-jawaban-b">Jawaban (b) — Faktor mana yang berpengaruh?</h3>
+
+    <p>Hitung efek tiap kolom: kalikan tanda kolom dengan Y, jumlahkan, bagi 8.</p>
+
+    <div class="fx">
+      $$\text{Efek} = \frac{\sum(\text{tanda} \times Y)}{n/2} = \frac{\text{kontras}}{8}$$
+      <div class="fx__cap">Artinya: rata-rata Y saat kolom bertanda “+” dikurangi rata-rata Y saat bertanda “−”.</div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Semua 15 efek, diurutkan dari yang terbesar nilai mutlaknya.</caption>
+        <thead><tr><th>Efek</th><th class="num">Estimasi</th><th>Alias</th><th class="num">SS</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><th>A</th><td class="num opt">311,50</td><td>BCDE</td><td class="num">388.129</td><td class="opt">Sangat dominan</td></tr>
+          <tr><th>B</th><td class="num opt">263,25</td><td>ACDE</td><td class="num">277.202</td><td class="opt">Sangat dominan</td></tr>
+          <tr><th>D</th><td class="num">49,25</td><td>ABCE</td><td class="num">9.702</td><td class="opt">Signifikan, kecil</td></tr>
+          <tr><th>C</th><td class="num">34,25</td><td>ABDE</td><td class="num">4.692</td><td class="opt">Signifikan, kecil</td></tr>
+          <tr><th>E</th><td class="num">21,25</td><td>ABCD</td><td class="num">1.806</td><td>Di batas</td></tr>
+          <tr><td>AD</td><td class="num">−18,75</td><td>BCE</td><td class="num">1.406</td><td>Tidak</td></tr>
+          <tr><td>BD</td><td class="num">−17,00</td><td>ACE</td><td class="num">1.156</td><td>Tidak</td></tr>
+          <tr><td>BE</td><td class="num">−15,50</td><td>ACD</td><td class="num">961</td><td>Tidak</td></tr>
+          <tr><td>AE</td><td class="num">10,75</td><td>BCD</td><td class="num">462</td><td>Tidak</td></tr>
+          <tr><td>CD</td><td class="num">−7,00</td><td>ABE</td><td class="num">196</td><td>Tidak</td></tr>
+          <tr><td>CE</td><td class="num">−6,00</td><td>ABD</td><td class="num">144</td><td>Tidak</td></tr>
+          <tr><td>DE</td><td class="num">−5,50</td><td>ABC</td><td class="num">121</td><td>Tidak</td></tr>
+          <tr><td>AC</td><td class="num">−5,25</td><td>BDE</td><td class="num">110</td><td>Tidak</td></tr>
+          <tr><td>AB</td><td class="num">3,25</td><td>CDE</td><td class="num">42</td><td>Tidak</td></tr>
+          <tr><td>BC</td><td class="num">3,00</td><td>ADE</td><td class="num">36</td><td>Tidak</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Masalahnya: tidak ada ulangan, jadi tidak ada galat</div>
+      <p style="margin-bottom:0">
+        Dengan 16 percobaan dan 15 efek yang ditaksir, derajat bebas habis — tidak ada sisa untuk
+        mengukur galat. Jadi kita tidak bisa langsung menghitung F. Ada dua jalan keluar yang lazim,
+        dan keduanya memberi kesimpulan yang serupa di sini.
+      </p>
+    </div>
+
+    <details class="solve">
+      <summary>Cara 1 — Metode Lenth (tidak perlu asumsi apa pun)</summary>
+      <div class="inner">
+        <p>Gagasannya: <em>sebagian besar efek pasti tidak nyata</em>. Jadi sebaran efek-efek kecil
+          itu sendiri bisa dipakai sebagai penggaris galat.</p>
+        <ol class="steps">
+          <li><strong>Taksiran awal.</strong> $s_0 = 1{,}5 \times \text{median}|\text{efek}| = 1{,}5 \times 15{,}5 = 23{,}25$</li>
+          <li><strong>Buang efek besar, hitung ulang.</strong> Ambil hanya efek dengan $|\text{efek}| &lt; 2{,}5 s_0 = 58{,}1$, lalu
+            $PSE = 1{,}5 \times \text{median}|\text{efek kecil}| = 1{,}5 \times 10{,}75 = 16{,}125$</li>
+          <li><strong>Ambang keputusan.</strong> Dengan $d = m/3 = 15/3 = 5$:
+            $$ME = t_{0,975;\,5} \times PSE = 2{,}571 \times 16{,}125 = 41{,}45$$</li>
+          <li><strong>Bandingkan.</strong> Efek yang $|\text{efek}| &gt; 41{,}45$: <strong>A (311,5), B (263,3), dan D (49,3)</strong>.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="solve">
+      <summary>Cara 2 — Gabungkan semua interaksi 2 faktor sebagai galat</summary>
+      <div class="inner">
+        <p>Dari tabel efek terlihat semua interaksi 2 faktor kecil (terbesar hanya 18,75, jauh di bawah
+          efek utama). Prinsip <em>sparsity of effects</em> membolehkan kita menganggapnya sebagai noise:</p>
+        <div class="fx">
+          $$MS_{\text{galat}} = \frac{\sum SS_{\text{interaksi 2 faktor}}}{10} = \frac{4.635}{10} = 463{,}5$$
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Efek</th><th class="num">SS</th><th class="num">F</th><th class="num">p</th><th>Keputusan</th></tr></thead>
+            <tbody>
+              <tr><th>A</th><td class="num">388.129</td><td class="num">837,4</td><td class="num">&lt; 0,0001</td><td class="opt">Signifikan</td></tr>
+              <tr><th>B</th><td class="num">277.202</td><td class="num">598,1</td><td class="num">&lt; 0,0001</td><td class="opt">Signifikan</td></tr>
+              <tr><th>D</th><td class="num">9.702</td><td class="num">20,9</td><td class="num">0,0010</td><td class="opt">Signifikan</td></tr>
+              <tr><th>C</th><td class="num">4.692</td><td class="num">10,1</td><td class="num">0,0098</td><td class="opt">Signifikan</td></tr>
+              <tr><th>E</th><td class="num">1.806</td><td class="num">3,9</td><td class="num">0,0766</td><td>Tidak</td></tr>
+            </tbody>
+          </table>
+          <caption>$F_{0,05;\,1;\,10} = 4{,}965$</caption>
+        </div>
+      </div>
+    </details>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b)</div>
+      <p>
+        <strong>Yang berpengaruh hanyalah efek utama — tidak ada satu pun interaksi yang berarti.</strong>
+      </p>
+      <ul>
+        <li><strong>A dan B mendominasi total.</strong> Keduanya menyumbang <strong>97%</strong> dari seluruh variasi
+          (A: 56,6%, B: 40,4%). Menaikkan A dari level rendah ke tinggi menambah yield rata-rata
+          <strong>311,5 satuan</strong>; menaikkan B menambah <strong>263,3 satuan</strong>.</li>
+        <li><strong>C dan D terdeteksi secara statistik tetapi kecil</strong> (34,3 dan 49,3 — hanya sekitar
+          sepersepuluh efek A). Signifikan belum tentu penting secara praktis.</li>
+        <li><strong>E tidak signifikan</strong> ($p = 0{,}077$) dan efeknya paling kecil (21,3).</li>
+        <li><strong>Semua interaksi 2 faktor dapat diabaikan</strong> — nilainya di bawah ambang pada kedua metode.</li>
+      </ul>
+      <p style="margin-bottom:0">
+        <strong>Rekomendasi:</strong> set A dan B pada level tinggi (+1). Tahap berikutnya,
+        lakukan percobaan lanjutan yang fokus pada A dan B saja (misalnya <em>response surface</em>
+        seperti pada Soal 3), sambil menetapkan C, D, E pada level yang paling murah atau paling praktis.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Salah membagi saat menghitung efek.</strong> Pembaginya $n/2 = 8$, bukan 16. Kalau dibagi 16 Anda mendapat <em>koefisien regresi</em>, yaitu separuh efek.</li>
+        <li><strong>Lupa menuliskan alias.</strong> Soal secara eksplisit meminta hubungan alias — ini poin tersendiri.</li>
+        <li><strong>Menyimpulkan “tidak ada interaksi” tanpa menyebut alias.</strong> Yang benar: “interaksi 2 faktor tidak signifikan, <em>dengan asumsi</em> interaksi 3 faktor dapat diabaikan”.</li>
+        <li><strong>Menyamakan signifikan dengan penting.</strong> C dan D lolos uji, tetapi efeknya kecil sekali dibanding A dan B.</li>
+      </ul>
+    </div>
+
+    <hr>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Simbol di Soal 2</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">Efek</td><td data-l="Cara membaca">—</td><td data-l="Artinya">Rata-rata Y di level tinggi − rata-rata Y di level rendah</td><td data-l="Satuan">satuan Y</td><td data-l="Di contoh ini">A: 311,5</td></tr><tr><td data-l="Simbol">$s_0$</td><td data-l="Cara membaca">"es nol"</td><td data-l="Artinya">Taksiran galat yang pertama, masih kasar</td><td data-l="Satuan">satuan Y</td><td data-l="Di contoh ini">23,25</td></tr><tr><td data-l="Simbol">PSE</td><td data-l="Cara membaca"><em>pseudo standard error</em></td><td data-l="Artinya">Taksiran galat sesudah efek besar dibuang</td><td data-l="Satuan">satuan Y</td><td data-l="Di contoh ini">16,125</td></tr><tr><td data-l="Simbol">ME</td><td data-l="Cara membaca"><em>margin of error</em></td><td data-l="Artinya">Batas keputusan</td><td data-l="Satuan">satuan Y</td><td data-l="Di contoh ini">41,45</td></tr><tr><td data-l="Simbol">$m$</td><td data-l="Cara membaca">"em"</td><td data-l="Artinya">Banyaknya efek</td><td data-l="Satuan">buah</td><td data-l="Di contoh ini">15</td></tr></tbody></table></div></div>
+<div class="jelas jelas--hitung"><div class="jelas__t">Dua baris yang paling sering ditanya</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Efek A</td><td data-l="Hitungannya">$\dfrac{746 + 854 + 1.070 + 1.068 + 832 + 831 + 1.087 + 1.104}{8} - \dfrac{462 + 522 + 714 + 773 + 474 + 572 + 764 + 819}{8}$</td><td data-l="Angkanya dari mana">8 percobaan dengan A = +1 dan 8 percobaan dengan A = −1</td></tr><tr><td data-l="Yang dihitung">=</td><td data-l="Hitungannya">$949{,}0 - 637{,}5 = \mathbf{311{,}5}$</td><td data-l="Angkanya dari mana">rata-rata tinggi − rata-rata rendah</td></tr><tr><td data-l="Yang dihitung">SS A</td><td data-l="Hitungannya">$\dfrac{16 \times 311{,}5^2}{4} = \mathbf{388.129}$</td><td data-l="Angkanya dari mana">rumus $n \times \text{efek}^2 \div 4$ dengan 16 percobaan. <a href="output-4-faktorial.html#asal-efek">Asalnya di sini</a></td></tr><tr><td data-l="Yang dihitung">Median semua efek</td><td data-l="Hitungannya">urutan ke-8 dari 15 efek (tanpa tanda) = $15{,}5$</td><td data-l="Angkanya dari mana">yaitu efek BE</td></tr><tr><td data-l="Yang dihitung">Median efek kecil</td><td data-l="Hitungannya">sisa 13 efek, urutan ke-7 = $10{,}75$</td><td data-l="Angkanya dari mana">yaitu efek AE. A dan B dibuang karena melebihi 58,1</td></tr><tr><td data-l="Yang dihitung">F untuk D</td><td data-l="Hitungannya">$9.702 \div 463{,}5 = \mathbf{20{,}9}$</td><td data-l="Angkanya dari mana">SS ÷ MS galat (df-nya 1, jadi MS = SS)</td></tr></tbody></table></div></div>
+
+    <h2 id="soal-3-mencari-resep-terbaik-dengan-permukaan-respons">Soal 3 — Mencari resep terbaik dengan permukaan respons</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli (waktu 10.05–10.35)</div>
+      <p>
+        Seorang peneliti mencari kombinasi terbaik antara <strong>temperatur</strong> dan
+        <strong>konsentrasi</strong> reaksi untuk menghasilkan zat aktif. Penelitian eksploratoris
+        menunjukkan daerah optimum ada di sekitar suhu 225 °C dan konsentrasi 20 persen.
+        Peneliti lalu memakai desain <strong>CCD</strong> dengan hasil:
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead><tr><th class="num">Temperatur (kode)</th><th class="num">Konsentrasi (kode)</th><th class="num">Hasil (gram)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">−1</td><td class="num">−1</td><td class="num">48</td></tr>
+            <tr><td class="num">1</td><td class="num">−1</td><td class="num">83</td></tr>
+            <tr><td class="num">−1</td><td class="num">1</td><td class="num">74</td></tr>
+            <tr><td class="num">1</td><td class="num">1</td><td class="num">78</td></tr>
+            <tr><td class="num">−2</td><td class="num">0</td><td class="num">53</td></tr>
+            <tr><td class="num">2</td><td class="num">0</td><td class="num">83</td></tr>
+            <tr><td class="num">0</td><td class="num">−2</td><td class="num">70</td></tr>
+            <tr><td class="num">0</td><td class="num">2</td><td class="num">79</td></tr>
+            <tr><td class="num">0</td><td class="num">0</td><td class="num">81</td></tr>
+            <tr><td class="num">0</td><td class="num">0</td><td class="num">84</td></tr>
+            <tr><td class="num">0</td><td class="num">0</td><td class="num">88</td></tr>
+            <tr><td class="num">0</td><td class="num">0</td><td class="num">86</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Catatan:</strong> +1 untuk temperatur adalah 250 °C dan untuk konsentrasi adalah 20 persen;
+        −1 untuk temperatur adalah 200 °C dan untuk konsentrasi adalah 15 persen.
+      </p>
+      <p style="margin-bottom:0"><strong>Pertanyaan:</strong> (a) Estimasi persamaan response surface orde 2. (b) Apakah diperlukan orde lebih tinggi? (c) Tentukan kombinasi yang memberikan ekspektasi hasil tertinggi.</p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Kita punya kompor (suhu) dan takaran bahan (konsentrasi).
+      Kita sudah mencoba 12 resep dan mencatat hasilnya. Sekarang: gambarkan “peta rasa” dari
+      seluruh kemungkinan resep, lalu tunjukkan di mana puncaknya.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi bukit berkabut.</b> Anda sedang mencari puncak bukit, tapi berkabut.
+      Yang bisa Anda lakukan: berdiri di 12 titik, ukur ketinggian masing-masing, lalu
+      <em>menebak bentuk bukitnya</em> dengan persamaan. Dari persamaan itu barulah puncaknya
+      diperkirakan. Response surface persis seperti itu — persamaan orde 2 adalah tebakan
+      berbentuk “mangkuk terbalik”.
+    </div>
+
+    <h3 id="s3-kenapa-pakai-kode">Kenapa pakai angka kode −2, −1, 0, 1, 2?</h3>
+
+    <div class="fx">
+      $$x_1 = \frac{\text{suhu} - 225}{25} \qquad\qquad x_2 = \frac{\text{konsentrasi} - 17{,}5}{2{,}5}$$
+      <div class="fx__cap">
+        Pusat: suhu 225 °C, konsentrasi 17,5 %. Satu langkah: 25 °C dan 2,5 %.
+      </div>
+    </div>
+
+    <p>
+      Dengan dikodekan, kedua faktor jadi “setara” sehingga koefisiennya bisa langsung dibandingkan —
+      tidak terganggu perbedaan satuan (derajat vs persen).
+    </p>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · ada ketidakkonsistenan kecil di soal</div>
+      <p style="margin-bottom:0">
+        Paragraf pembuka menyebut daerah optimum “sekitar konsentrasi 20 persen”, tetapi catatan di
+        bawah tabel menetapkan +1 = 20 % dan −1 = 15 %, yang berarti titik pusatnya 17,5 %.
+        Keduanya tidak bisa benar sekaligus. Yang dipakai di sini adalah
+        <strong>catatan di bawah tabel</strong>, karena itulah yang mendefinisikan rancangan percobaannya.
+        Kalau di ujian Anda menemui hal serupa, sebutkan saja asumsi yang Anda pilih — itu justru nilai plus.
+      </p>
+    </div>
+
+    <h3 id="s3-jawaban-a">Jawaban (a) — Persamaan orde 2</h3>
+
+    <p>Bentuk umum model orde 2 untuk dua faktor:</p>
+
+    <div class="fx">
+      $$\hat y = b_0 + b_1x_1 + b_2x_2 + b_{11}x_1^2 + b_{22}x_2^2 + b_{12}x_1x_2$$
+    </div>
+
+    <p>Enam koefisien ditaksir dengan kuadrat terkecil dari 12 data. Hasilnya:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Koefisien</th><th>Arti</th><th class="num">Estimasi</th><th class="num">Galat baku</th><th class="num">t</th><th class="num">p</th><th>Signifikan?</th></tr></thead>
+        <tbody>
+          <tr><th>$b_0$</th><td>Hasil di titik pusat</td><td class="num">82,333</td><td class="num">2,664</td><td class="num">30,90</td><td class="num">&lt;0,0001</td><td class="opt">Ya</td></tr>
+          <tr><th>$b_1$</th><td>Efek linier suhu</td><td class="num opt">8,250</td><td class="num">1,685</td><td class="num">4,90</td><td class="num">0,0027</td><td class="opt">Ya</td></tr>
+          <tr><th>$b_2$</th><td>Efek linier konsentrasi</td><td class="num">3,250</td><td class="num">1,685</td><td class="num">1,93</td><td class="num">0,1020</td><td>Tidak</td></tr>
+          <tr><th>$b_{11}$</th><td>Kelengkungan arah suhu</td><td class="num opt">−4,188</td><td class="num">1,264</td><td class="num">−3,31</td><td class="num">0,0161</td><td class="opt">Ya</td></tr>
+          <tr><th>$b_{22}$</th><td>Kelengkungan arah konsentrasi</td><td class="num">−2,563</td><td class="num">1,264</td><td class="num">−2,03</td><td class="num">0,0889</td><td>Tidak</td></tr>
+          <tr><th>$b_{12}$</th><td>Interaksi suhu × konsentrasi</td><td class="num opt">−7,750</td><td class="num">2,919</td><td class="num">−2,66</td><td class="num">0,0377</td><td class="opt">Ya</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (a) — persamaannya</div>
+      <div class="fx" style="margin:.4rem 0">
+        $$\hat y = 82{,}333 + 8{,}250\,x_1 + 3{,}250\,x_2 - 4{,}188\,x_1^2 - 2{,}563\,x_2^2 - 7{,}750\,x_1x_2$$
+      </div>
+      <p style="margin-bottom:0">
+        $R^2 = 0{,}886$ (model menjelaskan 88,6% variasi), $R^2_{\text{adj}} = 0{,}791$.
+        Yang paling menonjol: <strong>suhu punya efek linier terkuat</strong> (+8,25 per langkah),
+        dan <strong>ada interaksi negatif yang cukup besar</strong> (−7,75) — artinya menaikkan
+        suhu <em>dan</em> konsentrasi bersamaan justru merugikan.
+      </p>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Buktinya terlihat langsung di data mentah</div>
+      <p style="margin-bottom:0">
+        Lihat empat titik sudut. Saat konsentrasi rendah ($x_2=-1$), menaikkan suhu melonjakkan hasil:
+        <strong>48 → 83</strong> (naik 35). Tetapi saat konsentrasi tinggi ($x_2=+1$), menaikkan suhu
+        hampir tidak berguna: <strong>74 → 78</strong> (naik 4 saja). Perbedaan dua kenaikan inilah
+        interaksinya: $(4 - 35)/4 = -7{,}75$. ✓
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Tiga koefisien yang bisa dihitung dengan tangan</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">$b_1$ (suhu)</td><td data-l="Hitungannya">$\dfrac{\sum x_1 y}{\sum x_1^2} = \dfrac{-48 + 83 - 74 + 78 - 2(53) + 2(83)}{4 \times 1 + 2 \times 4} = \dfrac{99}{12} = \mathbf{8{,}25}$</td><td data-l="Angkanya dari mana">tiap hasil dikali kode suhunya. Penyebut = jumlah kuadrat kode suhu</td></tr><tr><td data-l="Yang dihitung">$b_2$ (konsentrasi)</td><td data-l="Hitungannya">$\dfrac{-48 - 83 + 74 + 78 - 2(70) + 2(79)}{12} = \dfrac{39}{12} = \mathbf{3{,}25}$</td><td data-l="Angkanya dari mana">sama, memakai kode konsentrasi</td></tr><tr><td data-l="Yang dihitung">$b_{12}$ (interaksi)</td><td data-l="Hitungannya">$\dfrac{48 - 83 - 74 + 78}{4} = \dfrac{-31}{4} = \mathbf{-7{,}75}$</td><td data-l="Angkanya dari mana">tiap sudut dikali kode suhu × kode konsentrasi</td></tr><tr><td data-l="Yang dihitung">$R^2$</td><td data-l="Hitungannya">$1 - \dfrac{204{,}42}{1.794{,}92} = \mathbf{0{,}886}$</td><td data-l="Angkanya dari mana">1 − SS sisa ÷ SS total</td></tr></tbody></table></div></div>
+<p>Koefisien $b_0$, $b_{11}$, dan $b_{22}$ saling terkait, jadi dihitung dengan perangkat lunak. Di ujian, angka-angka ini biasanya <strong>sudah diberikan</strong> di output.</p>
+
+    <h3 id="s3-jawaban-b">Jawaban (b) — Perlukah orde lebih tinggi?</h3>
+
+    <p>
+      Untuk menjawabnya dipakai <strong>uji lack of fit</strong>. Idenya: empat titik pusat
+      (0,0) diulang empat kali dengan hasil 81, 84, 88, 86. Keragaman di antara keempatnya
+      adalah <em>galat murni</em> — murni karena ketidaktepatan pengukuran, bukan karena modelnya salah.
+    </p>
+
+    <div class="fx">
+      $$SS_{\text{galat murni}} = \sum(y_c - \bar y_c)^2 = 26{,}75, \quad df = 3, \quad \bar y_c = 84{,}75$$
+      $$SS_{\text{lack of fit}} = SS_{\text{residual}} - SS_{\text{galat murni}} = 204{,}42 - 26{,}75 = 177{,}67, \quad df = 3$$
+      $$F = \frac{177{,}67/3}{26{,}75/3} = \frac{59{,}22}{8{,}92} = 6{,}64$$
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b)</div>
+      <p style="margin-bottom:0">
+        $F = 6{,}64$ dibandingkan $F_{0,05;\,3;\,3} = 9{,}28$ → $6{,}64 &lt; 9{,}28$, dengan $p = 0{,}077$.
+        <strong>Lack of fit tidak signifikan pada taraf 5%, sehingga model orde 2 masih memadai —
+        tidak perlu orde yang lebih tinggi.</strong>
+      </p>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        Tetapi jujur saja: ini <em>nyaris</em> lolos. Pada taraf 10% model ini sudah akan ditolak.
+        Tanda lainnya: model memprediksi hasil di titik pusat sebesar 82,33 padahal rata-rata
+        pengamatannya 84,75 — meleset 2,4 gram. Kesimpulan yang bijak:
+        <strong>model dipakai untuk menunjukkan arah, bukan untuk meramal nilai secara presisi.</strong>
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Uji lack of fit, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Rata-rata titik pusat</td><td data-l="Hitungannya">$(81 + 84 + 88 + 86) \div 4 = 84{,}75$ gram</td><td data-l="Angkanya dari mana">empat percobaan dengan setelan yang sama persis</td></tr><tr><td data-l="Yang dihitung">SS galat murni</td><td data-l="Hitungannya">$(-3{,}75)^2 + (-0{,}75)^2 + 3{,}25^2 + 1{,}25^2 = \mathbf{26{,}75}$</td><td data-l="Angkanya dari mana">jarak tiap hasil ke 84,75, dikuadratkan</td></tr><tr><td data-l="Yang dihitung">df galat murni</td><td data-l="Hitungannya">$4 - 1 = \mathbf{3}$</td><td data-l="Angkanya dari mana">4 titik pusat, satu rata-rata dikunci</td></tr><tr><td data-l="Yang dihitung">df sisa</td><td data-l="Hitungannya">$12 - 6 = 6$</td><td data-l="Angkanya dari mana">12 percobaan − 6 koefisien</td></tr><tr><td data-l="Yang dihitung">SS dan df <em>lack of fit</em></td><td data-l="Hitungannya">$204{,}42 - 26{,}75 = \mathbf{177{,}67}$ dan $6 - 3 = \mathbf{3}$</td><td data-l="Angkanya dari mana">sisa yang bukan galat murni</td></tr><tr><td data-l="Yang dihitung">F</td><td data-l="Hitungannya">$\dfrac{177{,}67 \div 3}{26{,}75 \div 3} = \dfrac{59{,}22}{8{,}92} = \mathbf{6{,}64}$</td><td data-l="Angkanya dari mana">MS <em>lack of fit</em> ÷ MS galat murni</td></tr></tbody></table></div></div>
+
+    <h3 id="s3-jawaban-c">Jawaban (c) — Kombinasi terbaik (bagian paling menarik)</h3>
+
+    <p>
+      Cara baku: cari titik di mana kemiringan permukaan nol ke segala arah (<em>titik stasioner</em>).
+      Caranya dengan menurunkan persamaan terhadap $x_1$ dan $x_2$, lalu menyamakan dengan nol:
+    </p>
+
+    <div class="fx">
+      $$\frac{\partial \hat y}{\partial x_1} = 8{,}250 - 8{,}375x_1 - 7{,}750x_2 = 0$$
+      $$\frac{\partial \hat y}{\partial x_2} = 3{,}250 - 5{,}125x_2 - 7{,}750x_1 = 0$$
+      $$\Longrightarrow\quad x_1 = -0{,}997,\qquad x_2 = 2{,}142,\qquad \hat y = 81{,}70$$
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Kejutan: titik ini BUKAN puncak!</div>
+      <p>
+        Untuk mengetahui jenis titik stasioner, periksa <em>eigenvalue</em> matriks kelengkungan
+        $\mathbf{B} = \begin{pmatrix} -4{,}188 & -3{,}875 \\ -3{,}875 & -2{,}563\end{pmatrix}$:
+      </p>
+      <div class="fx" style="margin:.4rem 0">
+        $$\lambda_1 = -7{,}33, \qquad \lambda_2 = +0{,}58$$
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Tandanya berbeda</strong> → ini <strong>titik pelana (saddle point)</strong>, bukan maksimum.
+        Kalau keduanya negatif barulah maksimum; kalau keduanya positif, minimum.
+        Selain itu $\hat y$ di titik itu hanya 81,70 — <em>lebih rendah</em> daripada beberapa titik
+        percobaan yang sudah ada (misalnya 83 dan 88). Jelas bukan puncak.
+      </p>
+    </div>
+
+    <div class="analogi">
+      <b>Apa itu titik pelana?</b> Bayangkan pelana kuda. Dari depan-belakang ia melengkung ke atas,
+      dari kiri-kanan melengkung ke bawah. Titik tengahnya datar, tapi bukan puncak dan bukan lembah —
+      ia puncak di satu arah dan lembah di arah lain. Kalau Anda ingin naik, Anda harus
+      <em>menjauh</em> dari titik itu ke arah yang tepat.
+    </div>
+
+    <p>
+      Karena puncaknya tidak ada di dalam, kita pakai <strong>ridge analysis</strong>:
+      cari nilai tertinggi pada lingkaran-lingkaran dengan jari-jari makin besar dari pusat.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Hasil terbaik pada tiap jarak $r$ dari titik pusat percobaan.</caption>
+        <thead><tr><th class="num">r</th><th class="num">$x_1$</th><th class="num">$x_2$</th><th class="num">$\hat y$</th><th class="num">Suhu (°C)</th><th class="num">Konsentrasi (%)</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0,5</td><td class="num">0,498</td><td class="num">−0,044</td><td class="num">85,4</td><td class="num">237,5</td><td class="num">17,39</td></tr>
+          <tr><td class="num">1,0</td><td class="num">0,912</td><td class="num">−0,411</td><td class="num">87,5</td><td class="num">247,8</td><td class="num">16,47</td></tr>
+          <tr><td class="num">1,5</td><td class="num">1,267</td><td class="num">−0,803</td><td class="num">89,7</td><td class="num">256,7</td><td class="num">15,49</td></tr>
+          <tr><td class="num opt">2,0</td><td class="num opt">1,603</td><td class="num opt">−1,196</td><td class="num opt">92,1</td><td class="num opt">265,1</td><td class="num opt">14,51</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (c)</div>
+      <p>
+        Di dalam daerah percobaan (jari-jari sampai $r = 2$, sejauh titik aksial), hasil tertinggi
+        diperkirakan pada:
+      </p>
+      <div class="fx" style="margin:.5rem 0">
+        $$x_1 = 1{,}60,\quad x_2 = -1{,}20 \quad\Longrightarrow\quad
+        \textbf{suhu} \approx 265\ ^\circ\text{C},\quad \textbf{konsentrasi} \approx 14{,}5\ \%$$
+        $$\hat y \approx 92\ \text{gram}$$
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Arahnya jelas: naikkan suhu, turunkan konsentrasi.</strong> Ini masuk akal mengingat
+        interaksi negatif yang kita temukan — suhu tinggi hanya menguntungkan bila konsentrasinya rendah.
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Kesimpulan yang paling bernilai: percobaan ini belum selesai</div>
+      <p>
+        Karena titik terbaik berada <strong>di tepi</strong> daerah percobaan (bukan di tengah),
+        itu adalah isyarat kuat bahwa <strong>puncak sesungguhnya masih di luar sana</strong>.
+        Analoginya: Anda mendaki sampai batas pagar, dan di pagar itu masih menanjak.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Rekomendasi:</strong> jalankan rangkaian percobaan baru dengan titik pusat digeser
+        ke sekitar <strong>260–265 °C dan 14–15 %</strong>, lalu ulangi CCD di sana.
+        Jangan langsung memakai hasil ekstrapolasi jauh (misalnya suhu 275 °C), karena model
+        hanya dapat dipercaya di dalam wilayah yang benar-benar dicoba.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Langsung menyebut titik stasioner sebagai “optimum”.</strong> Wajib dicek dulu jenisnya lewat eigenvalue. Di soal ini ternyata pelana.</li>
+        <li><strong>Lupa menguji lack of fit.</strong> Titik pusat yang diulang 4 kali itu ada justru untuk keperluan ini — pasti ditanya.</li>
+        <li><strong>Mengekstrapolasi jauh di luar daerah percobaan.</strong> Model orde 2 hanya tebakan lokal; jauh di luar wilayah percobaan ia tidak dapat dipercaya.</li>
+        <li><strong>Lupa mengubah kembali ke satuan asli.</strong> Jawaban “$x_1 = 1{,}6$” belum menjawab pertanyaan; yang ditanya suhu dalam °C.</li>
+      </ul>
+    </div>
+
+    <hr>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Titik stasioner dan eigenvalue, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Dua persamaan</td><td data-l="Hitungannya">$8{,}375x_1 + 7{,}75x_2 = 8{,}25$ dan $7{,}75x_1 + 5{,}125x_2 = 3{,}25$</td><td data-l="Angkanya dari mana">turunan disamakan nol. 8,375 = 2 × 4,188 dan 5,125 = 2 × 2,563</td></tr><tr><td data-l="Yang dihitung">Penyebut bersama</td><td data-l="Hitungannya">$8{,}375 \times 5{,}125 - 7{,}75^2 = 42{,}92 - 60{,}06 = -17{,}14$</td><td data-l="Angkanya dari mana">cara silang untuk dua persamaan</td></tr><tr><td data-l="Yang dihitung">$x_1$</td><td data-l="Hitungannya">$\dfrac{8{,}25 \times 5{,}125 - 7{,}75 \times 3{,}25}{-17{,}14} = \dfrac{17{,}09}{-17{,}14} = \mathbf{-0{,}997}$</td><td data-l="Angkanya dari mana">kode suhu</td></tr><tr><td data-l="Yang dihitung">$x_2$</td><td data-l="Hitungannya">$\dfrac{8{,}375 \times 3{,}25 - 7{,}75 \times 8{,}25}{-17{,}14} = \dfrac{-36{,}72}{-17{,}14} = \mathbf{2{,}142}$</td><td data-l="Angkanya dari mana">kode konsentrasi</td></tr><tr><td data-l="Yang dihitung">Eigenvalue</td><td data-l="Hitungannya">$\dfrac{-4{,}188 - 2{,}563}{2} \pm \sqrt{0{,}8125^2 + 3{,}875^2} = -3{,}38 \pm 3{,}96$</td><td data-l="Angkanya dari mana">0,8125 = setengah selisih koefisien kuadrat, 3,875 = setengah koefisien interaksi. <a href="anstat-7-rsm.html#jenis-titik">Rumusnya di Bab 7</a></td></tr><tr><td data-l="Yang dihitung">Hasilnya</td><td data-l="Hitungannya">$\mathbf{-7{,}33}$ dan $\mathbf{+0{,}58}$</td><td data-l="Angkanya dari mana">tandanya berbeda → pelana</td></tr><tr><td data-l="Yang dihitung">Kode ke satuan asli</td><td data-l="Hitungannya">$225 + 1{,}603 \times 25 = \mathbf{265}$ °C dan $17{,}5 - 1{,}196 \times 2{,}5 = \mathbf{14{,}5\%}$</td><td data-l="Angkanya dari mana">tengah + kode × satu langkah</td></tr></tbody></table></div></div>
+
+    <h2 id="soal-4-membandingkan-empat-lem-secara-adil">Soal 4 — Membandingkan empat lem secara adil</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli (waktu 10.35–10.55)</div>
+      <p>
+        Empat formulasi lem diuji kekuatannya ($y$ dalam psi) dalam merekatkan dua lempengan
+        ($x$ dalam mm). Hasilnya:
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead>
+            <tr><th colspan="2">Formulasi 1</th><th colspan="2">Formulasi 2</th><th colspan="2">Formulasi 3</th><th colspan="2">Formulasi 4</th></tr>
+            <tr><th class="num">y</th><th class="num">x</th><th class="num">y</th><th class="num">x</th><th class="num">y</th><th class="num">x</th><th class="num">y</th><th class="num">x</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">46,5</td><td class="num">13</td><td class="num">48,7</td><td class="num">12</td><td class="num">46,3</td><td class="num">15</td><td class="num">44,7</td><td class="num">16</td></tr>
+            <tr><td class="num">45,9</td><td class="num">14</td><td class="num">49,0</td><td class="num">10</td><td class="num">47,1</td><td class="num">14</td><td class="num">43,0</td><td class="num">15</td></tr>
+            <tr><td class="num">49,8</td><td class="num">12</td><td class="num">50,1</td><td class="num">11</td><td class="num">48,9</td><td class="num">11</td><td class="num">51,0</td><td class="num">10</td></tr>
+            <tr><td class="num">46,1</td><td class="num">12</td><td class="num">48,5</td><td class="num">12</td><td class="num">48,2</td><td class="num">11</td><td class="num">48,1</td><td class="num">12</td></tr>
+            <tr><td class="num">44,3</td><td class="num">14</td><td class="num">45,2</td><td class="num">14</td><td class="num">50,3</td><td class="num">10</td><td class="num">48,6</td><td class="num">11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0"><strong>Pertanyaan:</strong> Apakah keempat formulasi itu memiliki kekuatan yang sama? Formulasi manakah yang paling baik?</p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Ada 4 merek lem. Kita ingin tahu mana yang paling kuat.
+      Masalahnya: tiap lem diuji pada jarak lempengan ($x$) yang berbeda-beda, padahal
+      jarak itu sendiri memengaruhi kekuatan. Jadi pertandingannya tidak adil — kita harus
+      <strong>menyetarakan kondisinya dulu</strong>.
+    </div>
+
+    <h3 id="s4-kenapa-anova-biasa-tidak-cukup">Kenapa ANOVA biasa tidak cukup</h3>
+
+    <div class="analogi">
+      <b>Analogi lomba lari dengan angin.</b> Empat pelari berlomba, tapi masing-masing berlari
+      di waktu berbeda dengan kecepatan angin berbeda. Si A kebetulan dapat angin dari belakang
+      (untung), si B melawan angin (rugi). Kalau kita cuma membandingkan catatan waktu mentah,
+      hasilnya tidak adil. Yang benar: <em>koreksi dulu</em> catatan waktu masing-masing ke kondisi
+      “angin nol”, baru dibandingkan.
+    </div>
+
+    <p>
+      Dalam soal ini, “angin”-nya adalah jarak lempengan $x$. Inilah yang disebut
+      <strong>kovariat</strong>, dan tekniknya disebut <strong>ANCOVA</strong>
+      (Analysis of Covariance) — gabungan ANOVA dan regresi.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Formulasi</th><th class="num">Rata-rata $y$ (mentah)</th><th class="num">Rata-rata $x$</th><th>Catatan</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="num">46,52</td><td class="num">13,00</td><td>Diuji pada jarak paling lebar → dirugikan</td></tr>
+          <tr><th>2</th><td class="num">48,30</td><td class="num">11,80</td><td>Diuji pada jarak paling sempit → diuntungkan</td></tr>
+          <tr><th>3</th><td class="num">48,16</td><td class="num">12,20</td><td>Sedikit diuntungkan</td></tr>
+          <tr><th>4</th><td class="num">47,08</td><td class="num">12,80</td><td>Sedikit dirugikan</td></tr>
+        </tbody>
+      </table>
+      <caption>Rata-rata $x$ keseluruhan = 12,45 mm. Perhatikan: formulasi yang rata-rata $x$-nya kecil cenderung punya $y$ besar — pertandingannya memang belum adil.</caption>
+    </div>
+
+    <h3 id="s4-langkah-perhitungan">Langkah perhitungan</h3>
+
+    <details class="solve">
+      <summary>Lihat perhitungan jumlah kuadrat dan hasil kali</summary>
+      <div class="inner">
+        <p>ANCOVA butuh tiga besaran untuk <em>total</em> dan tiga untuk <em>galat</em>:</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Sumber</th><th class="num">$S_{xx}$</th><th class="num">$S_{yy}$</th><th class="num">$S_{xy}$</th></tr></thead>
+            <tbody>
+              <tr><th>Total (T)</th><td class="num">62,950</td><td class="num">91,585</td><td class="num">−65,835</td></tr>
+              <tr><th>Galat (E)</th><td class="num">58,400</td><td class="num">80,528</td><td class="num">−58,980</td></tr>
+              <tr><th>Perlakuan (A)</th><td class="num">4,550</td><td class="num">11,058</td><td class="num">−6,855</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Kemiringan regresi dalam kelompok:</p>
+        <div class="fx">$$b = \frac{E_{xy}}{E_{xx}} = \frac{-58{,}980}{58{,}400} = -1{,}010$$</div>
+        <p>Lalu bersihkan pengaruh $x$ dari jumlah kuadrat:</p>
+        <div class="fx">
+          $$SS_{E(\text{disesuaikan})} = E_{yy} - \frac{E_{xy}^2}{E_{xx}} = 80{,}528 - \frac{(-58{,}98)^2}{58{,}40} = 20{,}962$$
+          $$SS_{T(\text{disesuaikan})} = T_{yy} - \frac{T_{xy}^2}{T_{xx}} = 91{,}585 - \frac{(-65{,}835)^2}{62{,}95} = 22{,}733$$
+          $$SS_{A(\text{disesuaikan})} = 22{,}733 - 20{,}962 = 1{,}771$$
+        </div>
+      </div>
+    </details>
+
+    <div class="box box--inti">
+      <div class="box__t">Apa arti $b = -1{,}010$?</div>
+      <p style="margin-bottom:0">
+        Setiap tambahan <strong>1 mm</strong> jarak lempengan menurunkan kekuatan rekat
+        sekitar <strong>1,01 psi</strong>. Masuk akal secara fisik: makin jauh jarak yang harus
+        dijembatani lem, makin lemah rekatannya. Tanda negatif inilah yang menjelaskan mengapa
+        formulasi yang kebetulan diuji pada $x$ kecil tampak lebih kuat.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Tabel ANCOVA.</caption>
+        <thead><tr><th>Sumber</th><th class="num">SS</th><th class="num">df</th><th class="num">MS</th><th class="num">F</th><th class="num">p</th><th>Keputusan</th></tr></thead>
+        <tbody>
+          <tr><th>Formulasi (disesuaikan)</th><td class="num">1,771</td><td class="num">3</td><td class="num">0,590</td><td class="num">0,422</td><td class="num">0,7397</td><td>Tidak signifikan</td></tr>
+          <tr><th>Galat (disesuaikan)</th><td class="num">20,962</td><td class="num">15</td><td class="num">1,397</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+          <tr><th>Total (disesuaikan)</th><td class="num">22,733</td><td class="num">18</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <caption>$F_{0,05;\,3;\,15} = 3{,}287$. Karena $0{,}422 &lt; 3{,}287$, $H_0$ gagal ditolak.</caption>
+    </div>
+
+    <p>Apakah kovariatnya memang perlu? Diuji dengan:</p>
+
+    <div class="fx">
+      $$F_{\beta} = \frac{E_{xy}^2/E_{xx}}{MS_{E(\text{disesuaikan})}} = \frac{59{,}566}{1{,}397} = 42{,}62,
+      \qquad p &lt; 0{,}0001$$
+      <div class="fx__cap">Sangat signifikan → kovariat $x$ <strong>wajib</strong> dimasukkan ke model.</div>
+    </div>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Simbol di Soal 4</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">$y$ dan $x$</td><td data-l="Cara membaca">"ye" dan "eks"</td><td data-l="Artinya">Kekuatan lem dan jarak lempengan (kovariat)</td><td data-l="Satuan">psi dan mm</td><td data-l="Di contoh ini">46,5 dan 13</td></tr><tr><td data-l="Simbol">$E_{xx},\ E_{yy},\ E_{xy}$</td><td data-l="Cara membaca">"e eks-eks", dst.</td><td data-l="Artinya">Jumlah kuadrat x, jumlah kuadrat y, dan jumlah hasil kali, dihitung <strong>di dalam</strong> tiap formulasi</td><td data-l="Satuan">mm², psi², mm × psi</td><td data-l="Di contoh ini">58,40; 80,53; −58,98</td></tr><tr><td data-l="Simbol">$b$</td><td data-l="Cara membaca">"be"</td><td data-l="Artinya">Perubahan kekuatan setiap jarak bertambah 1 mm</td><td data-l="Satuan">psi per mm</td><td data-l="Di contoh ini">−1,010</td></tr></tbody></table></div></div>
+<div class="jelas jelas--hitung"><div class="jelas__t">Dari mana baris galat, dan langkah ke nilai F</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">$E_{xx}$</td><td data-l="Hitungannya">$4{,}0 + 8{,}8 + 18{,}8 + 26{,}8 = \mathbf{58{,}40}$</td><td data-l="Angkanya dari mana">dari formulasi 1 sampai 4. Contoh formulasi 1 (rata-rata x = 13): 0² + 1² + 1² + 1² + 1² = 4</td></tr><tr><td data-l="Yang dihitung">$E_{xy}$</td><td data-l="Hitungannya">$-5{,}70 - 9{,}40 - 12{,}76 - 31{,}12 = \mathbf{-58{,}98}$</td><td data-l="Angkanya dari mana">selisih x dikali selisih y, dijumlahkan per formulasi</td></tr><tr><td data-l="Yang dihitung">Kemiringan</td><td data-l="Hitungannya">$-58{,}98 \div 58{,}40 = \mathbf{-1{,}010}$</td><td data-l="Angkanya dari mana">$E_{xy} \div E_{xx}$</td></tr><tr><td data-l="Yang dihitung">Yang dijelaskan jarak</td><td data-l="Hitungannya">$(-58{,}98)^2 \div 58{,}40 = \mathbf{59{,}57}$</td><td data-l="Angkanya dari mana">dikeluarkan dari galat</td></tr><tr><td data-l="Yang dihitung">MS formulasi</td><td data-l="Hitungannya">$1{,}771 \div 3 = \mathbf{0{,}590}$</td><td data-l="Angkanya dari mana">df = 4 formulasi − 1</td></tr><tr><td data-l="Yang dihitung">MS galat</td><td data-l="Hitungannya">$20{,}962 \div 15 = \mathbf{1{,}397}$</td><td data-l="Angkanya dari mana">df = 20 data − 4 formulasi − 1 kemiringan</td></tr><tr><td data-l="Yang dihitung">F</td><td data-l="Hitungannya">$0{,}590 \div 1{,}397 = \mathbf{0{,}422}$</td><td data-l="Angkanya dari mana">jauh di bawah 3,287</td></tr></tbody></table></div></div>
+<p><a href="anstat-8-ancova.html#koreksi">Asal rumus ANCOVA dijelaskan pelan-pelan di Bab 8</a>.</p>
+
+    <h3 id="s4-rata-rata-terkoreksi">Rata-rata terkoreksi — hasil pertandingan yang adil</h3>
+
+    <div class="fx">
+      $$\bar y_{i(\text{adj})} = \bar y_i - b(\bar x_i - \bar x)$$
+      <div class="fx__cap">Artinya: “seandainya semua formulasi diuji pada jarak yang sama, yaitu 12,45 mm, berapa kekuatannya?”</div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Formulasi</th><th class="num">$\bar y$ mentah</th><th class="num">$\bar x$</th><th class="num">Koreksi</th><th class="num">$\bar y$ terkoreksi</th><th class="num">Peringkat</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="num">46,52</td><td class="num">13,00</td><td class="num">+0,56</td><td class="num">47,08</td><td class="num">4</td></tr>
+          <tr><th>2</th><td class="num">48,30</td><td class="num">11,80</td><td class="num">−0,66</td><td class="num">47,64</td><td class="num">2</td></tr>
+          <tr><th>3</th><td class="num">48,16</td><td class="num">12,20</td><td class="num">−0,25</td><td class="num opt">47,91</td><td class="num opt">1</td></tr>
+          <tr><th>4</th><td class="num">47,08</td><td class="num">12,80</td><td class="num">+0,35</td><td class="num">47,43</td><td class="num">3</td></tr>
+        </tbody>
+      </table>
+      <caption>Contoh Formulasi 1: $46{,}52 - (-1{,}010)(13{,}00 - 12{,}45) = 46{,}52 + 0{,}56 = 47{,}08$.</caption>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Perhatikan efek koreksinya</div>
+      <p style="margin-bottom:0">
+        Sebelum dikoreksi, jarak antara yang tertinggi (48,30) dan terendah (46,52) adalah
+        <strong>1,78 psi</strong>. Setelah dikoreksi, jaraknya menyusut menjadi hanya
+        <strong>0,83 psi</strong> (47,91 vs 47,08). Artinya: hampir separuh perbedaan yang tadinya
+        terlihat itu ternyata bukan karena lemnya, melainkan karena jarak lempengan yang kebetulan berbeda.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban</div>
+      <p>
+        <strong>1. Apakah keempat formulasi sama kuat? Ya — secara statistik tidak ada perbedaan.</strong>
+        $F = 0{,}422$ jauh di bawah $F_{\text{tabel}} = 3{,}287$ ($p = 0{,}74$). Setelah pengaruh jarak
+        lempengan dibersihkan, keempat formulasi tidak dapat dibedakan kekuatannya.
+      </p>
+      <p>
+        <strong>2. Formulasi mana yang paling baik? Formulasi 3</strong>, dengan rata-rata terkoreksi
+        tertinggi <strong>47,91 psi</strong>, disusul Formulasi 2 (47,64), Formulasi 4 (47,43),
+        dan Formulasi 1 (47,08).
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Tetapi harus jujur:</strong> keunggulan Formulasi 3 ini <em>tidak bermakna secara statistik</em>.
+        Jika percobaan diulang, urutannya sangat mungkin berubah. Rekomendasi yang jujur:
+        pilih berdasarkan pertimbangan lain — harga, ketersediaan, kemudahan pemakaian — karena
+        dari sisi kekuatan keempatnya setara.
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Nilai tambah: sebutkan perbandingan dengan ANOVA biasa</div>
+      <p style="margin-bottom:0">
+        Tanpa kovariat, ANOVA satu arah biasa memberi $F = 0{,}732$ dengan $p = 0{,}548$ —
+        juga tidak signifikan. Jadi di soal ini kesimpulan akhirnya kebetulan sama.
+        Namun ANCOVA tetap lebih unggul karena <strong>MS galatnya jauh lebih kecil</strong>
+        (1,397 dibanding 5,033 pada ANOVA biasa). Artinya ANCOVA jauh lebih peka —
+        seandainya memang ada perbedaan kecil antarformulasi, ANCOVA-lah yang punya peluang
+        menemukannya. Menyebutkan hal ini di lembar jawaban menunjukkan pemahaman yang dalam.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Mengerjakannya sebagai ANOVA biasa.</strong> Begitu soal menyebut variabel pengiring seperti $x$, itu sinyal ANCOVA.</li>
+        <li><strong>Salah df galat.</strong> $df = N - k - 1 = 20 - 4 - 1 = 15$, bukan 16. Satu df “dipakai” untuk menaksir kemiringan $b$.</li>
+        <li><strong>Melaporkan rata-rata mentah sebagai jawaban.</strong> Yang dibandingkan harus rata-rata <em>terkoreksi</em>.</li>
+        <li><strong>Menyatakan formulasi 3 “terbukti terbaik”.</strong> Uji F-nya tidak signifikan, jadi klaim itu terlalu kuat. Kata yang tepat: “tertinggi, namun tidak berbeda nyata”.</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2 id="ringkasan-anstat">Ringkasan kilat Analisis Statistika</h2>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Soal</th><th>Teknik</th><th>Kapan dipakai</th><th>Jawaban akhir</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td><td>ANOVA 2 faktor + replikasi</td>
+            <td>Dua faktor, tiap kombinasi diulang</td>
+            <td>Ketiganya signifikan. B≈C &gt; A. Otot 3 paling responsif, otot 2 paling tidak. <strong>Interaksi kuat</strong> — stimulan C polanya terbalik. Untuk C, otot 5 terbaik (482 mg).</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td><td>Fractional factorial $2^{5-1}_V$</td>
+            <td>Banyak faktor, anggaran percobaan terbatas</td>
+            <td>$I = ABCDE$, resolusi V. Hanya <strong>A dan B</strong> yang penting (97% variasi); C dan D signifikan tapi kecil; E tidak; tidak ada interaksi.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td><td>Response surface (CCD)</td>
+            <td>Mencari kombinasi optimum dua faktor kontinu</td>
+            <td>$\hat y = 82{,}33 + 8{,}25x_1 + 3{,}25x_2 - 4{,}19x_1^2 - 2{,}56x_2^2 - 7{,}75x_1x_2$. Lack of fit tidak signifikan. Titik stasioner = <strong>pelana</strong>; optimum di tepi: <strong>265 °C, 14,5 %</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td><td>ANCOVA</td>
+            <td>Membandingkan kelompok yang kondisinya tak setara</td>
+            <td>$F = 0{,}422$, $p = 0{,}74$ → <strong>keempat formulasi setara</strong>. Tertinggi (tidak nyata) Formulasi 3 dengan 47,91 psi.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--ingat box--jawab">
+      <div class="box__t">Tiga kalimat yang merangkum semuanya</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Kalau interaksi signifikan, jangan baca efek utama sendirian.</strong></li>
+        <li><strong>Signifikan ≠ penting.</strong> Selalu lihat juga besarnya efek, bukan cuma nilai p.</li>
+        <li><strong>Titik stasioner belum tentu puncak.</strong> Cek eigenvalue sebelum menyebutnya optimum.</li>
+      </ol>
+    </div>
+<p class="sumber"><strong>Sumber bab ini:</strong> soal UAS 2021. Teorinya ada di <a href="anstat-3-uji-lanjut.html">uji lanjut</a>, <a href="anstat-6-dua-pangkat-k.html">faktorial fraksional</a>, <a href="anstat-7-rsm.html">permukaan respons</a>, dan <a href="anstat-8-ancova.html">ANCOVA</a>.</p>
+<div class="selesai"><p>Sudah paham halaman ini? Tandai supaya kemajuan belajar terlihat di beranda. (Tersimpan di perangkat ini saja.)</p><button type="button" id="tandai" data-hal="anstat-uas.html" aria-pressed="false">Tandai sudah dipelajari</button></div>
+<nav class="pagenav" aria-label="Navigasi halaman"><a href="anstat-soal.html"><span>Sebelumnya</span><b>← Pembahasan contoh soal</b></a><a class="next" href="anstat-esai.html"><span>Selanjutnya</span><b>Latihan esai (bentuk UAS) →</b></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in"><div class="c-ps"><h4>Pemodelan Sistem</h4><ul><li><a href="pemsis-1-sistem.html">Berpikir sistem &amp; model</a></li><li><a href="pemsis-2-diagram.html">Menggambar sistem</a></li><li><a href="pemsis-3-metodologi.html">Langkah memodelkan</a></li><li><a href="pemsis-4-linear.html">Pemrograman linear</a></li><li><a href="pemsis-5-bulat.html">Bilangan bulat &amp; biner</a></li><li><a href="pemsis-6-heuristik.html">Heuristik &amp; metaheuristik</a></li><li><a href="pemsis-7-ssm.html">SSM &amp; multimetodologi</a></li><li><a href="pemsis-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="pemsis-uas.html">Pembahasan UAS 2020 &amp; 2022</a></li><li><a href="pemsis-latihan.html">Latihan soal</a></li></ul></div><div class="c-as"><h4>Analisis Statistik</h4><ul><li><a href="anstat-1-dasar.html">Dasar percobaan</a></li><li><a href="anstat-2-anova.html">ANOVA satu faktor</a></li><li><a href="anstat-3-uji-lanjut.html">Kontras &amp; uji lanjut</a></li><li><a href="anstat-4-blok.html">Blok &amp; bujur sangkar Latin</a></li><li><a href="anstat-5-faktorial.html">Percobaan faktorial</a></li><li><a href="anstat-6-dua-pangkat-k.html">Faktorial 2ᵏ &amp; fraksional</a></li><li><a href="anstat-7-rsm.html">Permukaan respons (RSM)</a></li><li><a href="anstat-8-ancova.html">ANCOVA</a></li><li><a href="output-1-cara.html">Baca output: caranya</a></li><li><a href="output-2-fondasi.html">Baca output: fondasi</a></li><li><a href="output-3-anova.html">Baca output: ANOVA</a></li><li><a href="output-4-faktorial.html">Baca output: faktorial</a></li><li><a href="output-5-regresi.html">Baca output: regresi, RSM, ANCOVA</a></li><li><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="anstat-soal.html">Pembahasan contoh soal</a></li><li><a href="anstat-uas.html">Pembahasan UAS 2021</a></li><li><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a></li><li><a href="output-latihan.html">Latihan membaca output</a></li><li><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></li></ul></div><div class="c-mp"><h4>Metodologi Penelitian</h4><ul><li><a href="metlit-1-hakikat.html">Hakikat penelitian</a></li><li><a href="metlit-2-ilmiah.html">Metode &amp; filsafat ilmu</a></li><li><a href="metlit-3-masalah.html">Proses &amp; perumusan masalah</a></li><li><a href="metlit-4-literatur.html">Literatur &amp; kerangka teori</a></li><li><a href="metlit-5-rancangan.html">Rancangan penelitian</a></li><li><a href="metlit-6-digital.html">Etika &amp; transformasi digital</a></li><li><a href="metlit-latihan.html">Latihan soal</a></li></ul></div></div>
+  <div class="footer__bot"><span>Belajar UAS · Pemodelan Sistem, Analisis Statistik, Metodologi Penelitian</span><span>Angka contoh dihitung ulang dengan Python</span></div>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cari" id="cari" role="dialog" aria-modal="true" aria-label="Cari materi" data-src="assets/cari.js?v=f0c5fbd8"><div class="cari__k"><input type="search" placeholder="Cari istilah atau topik…" aria-label="Kata kunci" autocomplete="off"><div class="cari__h"></div></div></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=f0c5fbd8"></script>
+<script src="assets/peta.js?v=f0c5fbd8"></script>
+</body>
+</html>

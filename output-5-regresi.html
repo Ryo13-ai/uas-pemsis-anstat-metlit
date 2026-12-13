@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membaca output regresi, RSM, dan ANCOVA — Belajar UAS</title>
+<meta name="description" content="Ketiganya memakai kerangka yang sama: tabel koefisien ditambah tabel ANOVA. Di sinilah muncul dua jebakan klasik: R² tinggi yang menipu dan koefisien yang tidak nyata karena prediktornya saling berimpit.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 50H52M52 50L74 26M52 50H76M52 50L74 74' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='28' cy='50' r='12' fill='white'/><circle cx='76' cy='25' r='8' fill='white'/><circle cx='78' cy='50' r='8' fill='white'/><circle cx='76' cy='75' r='8' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=f0c5fbd8">
+</head>
+<body class="c-as">
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html"><span class="brand__mark">UAS</span><span>Belajar UAS <span class="brand__sub">· Pemsis, Anstat, Metlit</span></span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Navigasi utama">
+      <div class="dd c-ps"><button type="button" aria-expanded="false">Pemodelan Sistem</button><div class="dd__p"><a href="pemsis-1-sistem.html"><i>1</i><span>Berpikir sistem &amp; model</span></a><a href="pemsis-2-diagram.html"><i>2</i><span>Menggambar sistem</span></a><a href="pemsis-3-metodologi.html"><i>3</i><span>Langkah memodelkan</span></a><a href="pemsis-4-linear.html"><i>4</i><span>Pemrograman linear</span></a><a href="pemsis-5-bulat.html"><i>5</i><span>Bilangan bulat &amp; biner</span></a><a href="pemsis-6-heuristik.html"><i>6</i><span>Heuristik &amp; metaheuristik</span></a><a href="pemsis-7-ssm.html"><i>7</i><span>SSM &amp; multimetodologi</span></a><a href="pemsis-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="pemsis-uas.html"><i>U</i><span>Pembahasan UAS 2020 &amp; 2022</span></a><a href="pemsis-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <div class="dd c-as here"><button type="button" aria-expanded="false">Analisis Statistik</button><div class="dd__p"><a href="anstat-1-dasar.html"><i>1</i><span>Dasar percobaan</span></a><a href="anstat-2-anova.html"><i>2</i><span>ANOVA satu faktor</span></a><a href="anstat-3-uji-lanjut.html"><i>3</i><span>Kontras &amp; uji lanjut</span></a><a href="anstat-4-blok.html"><i>4</i><span>Blok &amp; bujur sangkar Latin</span></a><a href="anstat-5-faktorial.html"><i>5</i><span>Percobaan faktorial</span></a><a href="anstat-6-dua-pangkat-k.html"><i>6</i><span>Faktorial 2ᵏ &amp; fraksional</span></a><a href="anstat-7-rsm.html"><i>7</i><span>Permukaan respons (RSM)</span></a><a href="anstat-8-ancova.html"><i>8</i><span>ANCOVA</span></a><a href="output-1-cara.html"><i>9</i><span>Baca output: caranya</span></a><a href="output-2-fondasi.html"><i>10</i><span>Baca output: fondasi</span></a><a href="output-3-anova.html"><i>11</i><span>Baca output: ANOVA</span></a><a href="output-4-faktorial.html"><i>12</i><span>Baca output: faktorial</span></a><a href="output-5-regresi.html" aria-current="page"><i>13</i><span>Baca output: regresi, RSM, ANCOVA</span></a><a href="anstat-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="anstat-soal.html"><i>S</i><span>Pembahasan contoh soal</span></a><a href="anstat-uas.html"><i>U</i><span>Pembahasan UAS 2021</span></a><a href="anstat-esai.html"><i>E</i><span>Latihan esai (bentuk UAS)</span></a><a href="output-latihan.html"><i>L</i><span>Latihan membaca output</span></a><a href="anstat-latihan.html"><i>L</i><span>Latihan hitungan &amp; konsep</span></a></div></div>
+      <div class="dd c-mp"><button type="button" aria-expanded="false">Metodologi Penelitian</button><div class="dd__p"><a href="metlit-1-hakikat.html"><i>1</i><span>Hakikat penelitian</span></a><a href="metlit-2-ilmiah.html"><i>2</i><span>Metode &amp; filsafat ilmu</span></a><a href="metlit-3-masalah.html"><i>3</i><span>Proses &amp; perumusan masalah</span></a><a href="metlit-4-literatur.html"><i>4</i><span>Literatur &amp; kerangka teori</span></a><a href="metlit-5-rancangan.html"><i>5</i><span>Rancangan penelitian</span></a><a href="metlit-6-digital.html"><i>6</i><span>Etika &amp; transformasi digital</span></a><a href="metlit-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <a href="peta.html">Peta konsep</a>
+    </nav>
+    <button class="btn-cari" id="bukaCari" type="button" aria-label="Cari materi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Cari</span></button>
+    <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="subnav" aria-label="Bab mata kuliah ini"><div class="subnav__in"><a href="anstat-1-dasar.html">1. Dasar percobaan</a><a href="anstat-2-anova.html">2. ANOVA satu faktor</a><a href="anstat-3-uji-lanjut.html">3. Kontras &amp; uji lanjut</a><a href="anstat-4-blok.html">4. Blok &amp; bujur sangkar Latin</a><a href="anstat-5-faktorial.html">5. Percobaan faktorial</a><a href="anstat-6-dua-pangkat-k.html">6. Faktorial 2ᵏ &amp; fraksional</a><a href="anstat-7-rsm.html">7. Permukaan respons (RSM)</a><a href="anstat-8-ancova.html">8. ANCOVA</a><a href="output-1-cara.html">9. Baca output: caranya</a><a href="output-2-fondasi.html">10. Baca output: fondasi</a><a href="output-3-anova.html">11. Baca output: ANOVA</a><a href="output-4-faktorial.html">12. Baca output: faktorial</a><a href="output-5-regresi.html" aria-current="page">13. Baca output: regresi, RSM, ANCOVA</a><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a><a href="anstat-soal.html">Pembahasan contoh soal</a><a href="anstat-uas.html">Pembahasan UAS 2021</a><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a><a href="output-latihan.html">Latihan membaca output</a><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></div></nav>
+<div class="shell">
+  <details class="toc__wrap" open><summary>Daftar isi halaman</summary><aside class="toc"><div class="toc__title">Di halaman ini</div><nav id="toc" aria-label="Daftar isi"></nav></aside></details>
+  <main class="content" id="content">
+<div class="phero"><div class="phero__eyebrow">Baca output · Bagian 4</div><h1>Membaca output regresi, RSM, dan ANCOVA</h1><p class="phero__lead">Ketiganya memakai kerangka yang sama: tabel koefisien ditambah tabel ANOVA. Di sinilah muncul dua jebakan klasik: <strong>R² tinggi yang menipu</strong> dan <strong>koefisien yang tidak nyata karena prediktornya saling berimpit</strong>.</p><div class="phero__meta"><span class="chip"><strong>3 output</strong> dibedah penuh</span><span class="chip"><strong>VIF</strong> &amp; multikolinearitas</span><span class="chip"><strong>Lack of fit</strong> dibahas tuntas</span></div></div>
+<h2 id="regresi-berganda">Regresi berganda</h2>
+
+    <div class="soal">
+      <div class="soal__t">Konteks</div>
+      <p style="margin-bottom:0">
+        Nilai UAS 15 mahasiswa dihubungkan dengan tiga hal:
+        <strong>jam belajar per minggu</strong>, <strong>persen kehadiran</strong>, dan
+        <strong>jam kerja sambilan per minggu</strong>.
+      </p>
+    </div>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — Regression Analysis</div>
+<pre>Regression Analysis: Nilai versus Jam belajar; Kehadiran; Jam kerja
+
+The regression equation is
+Nilai = 7,08 + 0,597 Jam belajar + 0,690 Kehadiran - 0,0138 Jam kerja
+
+Predictor        Coef   SE Coef       T      P    VIF
+Constant        7,082    10,711    0,66  0,522
+Jam belajar    0,5965    0,0945    6,31  0,000  18,31
+Kehadiran      0,6902    0,1065    6,48  0,000  55,62
+Jam kerja     -0,0138    0,1511   -0,09  0,929  74,37
+
+S = 0,523537   R-Sq = 99,81%   R-Sq(adj) = 99,75%
+
+Analysis of Variance
+
+Source          DF        SS        MS        F      P
+Regression       3  1560,586   520,195  1898,47  0,000
+Residual Error  11     3,014     0,274
+Total           14  1563,600</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Persamaan regresi di baris atas</b> adalah ringkasan seluruh output.
+        Bacanya: setiap tambahan 1 jam belajar menaikkan nilai <strong>0,597 poin</strong>,
+        <em>dengan menganggap prediktor lain tetap</em>. Anak kalimat terakhir itu
+        wajib disebut — itulah arti koefisien dalam regresi berganda.</li>
+
+      <li><b>Kolom Coef dan SE Coef.</b> SE Coef adalah ketidakpastian taksiran koefisien.
+        Koefisien <em>Jam kerja</em> $= -0{,}0138$ dengan SE $= 0{,}1511$ —
+        <strong>ketidakpastiannya sebelas kali lebih besar daripada taksirannya sendiri</strong>.
+        Tanda bahaya pertama.</li>
+
+      <li><b>$T = \text{Coef} \div \text{SE Coef}$.</b> Jam belajar: $0{,}5965/0{,}0945 = 6{,}31$ ✓
+        Kira-kira, $|T| &gt; 2$ berarti nyata (untuk df sedang).
+        Di sini $T_{\text{jam kerja}} = -0{,}09$ — praktis nol.</li>
+
+      <li><b>Kolom P untuk tiap prediktor</b> menguji $H_0: \beta_j = 0$.
+        Jam belajar dan Kehadiran nyata ($P = 0{,}000$); Jam kerja tidak ($P = 0{,}929$).</li>
+
+      <li><b>$df$ Residual Error $= n - p - 1 = 15 - 3 - 1 = 11$.</b> Tiga prediktor
+        <em>ditambah</em> satu konstanta, itulah mengapa dikurangi 4.
+        Periksa: $3 + 11 = 14 = df_{\text{total}}$ ✓</li>
+
+      <li><b>Uji $F$ keseluruhan: $F = 1898{,}47$, $P = 0{,}000$.</b> Ini menguji
+        <em>seluruh</em> model sekaligus: “apakah ketiga prediktor bersama-sama berguna?”
+        Jawabannya sangat ya.</li>
+
+      <li><b>$S = 0{,}5235 = \sqrt{0{,}274}$.</b> Ramalan nilai rata-rata meleset
+        hanya setengah poin — sangat teliti untuk data nilai ujian.</li>
+
+      <li><b>Kolom VIF: 18,31 · 55,62 · 74,37.</b> Inilah bagian terpenting dari output ini,
+        dan dibahas di bawah.</li>
+    </ol>
+
+<h3 id="asal-regresi">Arti simbol dan asal angkanya</h3>
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">Coef ($b$)</td><td data-l="Cara membaca">"koefisien"</td><td data-l="Artinya">Perubahan nilai UAS kalau prediktor itu naik <strong>satu satuan</strong>, yang lain tetap</td><td data-l="Satuan">poin per jam, poin per persen</td><td data-l="Di contoh ini">0,5965</td></tr><tr><td data-l="Simbol">SE Coef</td><td data-l="Cara membaca"><em>standard error</em></td><td data-l="Artinya"><strong>Ketidakpastian</strong> koefisien</td><td data-l="Satuan">sama dengan Coef</td><td data-l="Di contoh ini">0,0945</td></tr><tr><td data-l="Simbol">T</td><td data-l="Cara membaca">"ti"</td><td data-l="Artinya">Berapa kali koefisien melebihi ketidakpastiannya</td><td data-l="Satuan">—</td><td data-l="Di contoh ini">6,31</td></tr><tr><td data-l="Simbol">P</td><td data-l="Cara membaca">"pe"</td><td data-l="Artinya">Peluang mendapat T sebesar itu kalau prediktornya sebenarnya tidak berguna</td><td data-l="Satuan">—</td><td data-l="Di contoh ini">0,000</td></tr><tr><td data-l="Simbol">VIF</td><td data-l="Cara membaca"><em>variance inflation factor</em></td><td data-l="Artinya">Pembengkakan ragam koefisien karena prediktornya mirip satu sama lain</td><td data-l="Satuan">—</td><td data-l="Di contoh ini">18,31</td></tr><tr><td data-l="Simbol">$n$ dan $p$</td><td data-l="Cara membaca">"en" dan "pe"</td><td data-l="Artinya">Banyaknya data dan banyaknya <strong>prediktor</strong></td><td data-l="Satuan">buah</td><td data-l="Di contoh ini">15 dan 3</td></tr></tbody></table></div></div>
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">T jam belajar</td><td data-l="Hitungannya">$0{,}5965 \div 0{,}0945 = \mathbf{6{,}31}$</td><td data-l="Angkanya dari mana">Coef ÷ SE Coef</td></tr><tr><td data-l="Yang dihitung">Selang 95% jam belajar</td><td data-l="Hitungannya">$0{,}5965 \pm 2{,}201 \times 0{,}0945 = \mathbf{0{,}39}$ <strong>sampai</strong> $\mathbf{0{,}80}$</td><td data-l="Angkanya dari mana">2,201 = $t_{0{,}025;\,11}$. Nol tidak termasuk, jadi nyata</td></tr><tr><td data-l="Yang dihitung">MS Regression</td><td data-l="Hitungannya">$1.560{,}586 \div 3 = \mathbf{520{,}195}$</td><td data-l="Angkanya dari mana">SS ÷ banyaknya prediktor</td></tr><tr><td data-l="Yang dihitung">MS Error</td><td data-l="Hitungannya">$3{,}014 \div 11 = \mathbf{0{,}274}$</td><td data-l="Angkanya dari mana">df Error = 15 data − 3 prediktor − 1 konstanta</td></tr><tr><td data-l="Yang dihitung">F</td><td data-l="Hitungannya">$520{,}195 \div 0{,}274 = \mathbf{1.898{,}5}$</td><td data-l="Angkanya dari mana">MS Regression ÷ MS Error</td></tr><tr><td data-l="Yang dihitung">R-Sq</td><td data-l="Hitungannya">$1.560{,}586 \div 1.563{,}600 = \mathbf{99{,}81\%}$</td><td data-l="Angkanya dari mana">SS Regression ÷ SS Total</td></tr><tr><td data-l="Yang dihitung">R-Sq(adj)</td><td data-l="Hitungannya">$1 - \dfrac{0{,}274}{1.563{,}6 \div 14} = 1 - \dfrac{0{,}274}{111{,}69} = \mathbf{99{,}75\%}$</td><td data-l="Angkanya dari mana">1 − (MS Error ÷ MS Total)</td></tr></tbody></table></div></div>
+<p><strong>Contoh memakai persamaannya.</strong> Mahasiswa belajar 20 jam, hadir 90%, bekerja 5 jam: $7{,}08 + 0{,}597(20) + 0{,}690(90) - 0{,}0138(5) = 7{,}08 + 11{,}94 + 62{,}10 - 0{,}07 = \mathbf{81{,}05}$ poin.</p>
+
+    <h3 id="vif">Jebakan nomor satu: VIF dan multikolinearitas</h3>
+
+    <div class="cek">
+      <div class="cek__t">Coba pikirkan dulu</div>
+      <p style="margin-bottom:0">
+        Model ini menjelaskan <strong>99,81%</strong> keragaman nilai dan uji $F$-nya
+        $1898{,}47$ — luar biasa bagus. Tetapi salah satu prediktornya punya
+        $P = 0{,}929$, seolah sama sekali tidak berguna.
+        <strong>Bagaimana mungkin keduanya benar sekaligus?</strong>
+      </p>
+    </div>
+
+    <div class="analogi">
+      <b>Analogi tiga orang mendorong mobil.</b> Tiga orang mendorong mobil bersama-sama,
+      dan mobilnya melaju kencang — jelas dorongan mereka berguna ($F$ besar).
+      Tetapi kalau ketiganya <em>mendorong di titik yang sama persis</em>, mustahil
+      menentukan siapa yang menyumbang berapa. Tanyakan “berapa sumbangan orang ketiga,
+      setelah dua yang lain diperhitungkan?” — jawabannya “tidak jelas, bisa nol”.
+      Itulah persis yang terjadi pada <em>Jam kerja</em>.
+    </div>
+
+    <div class="out">
+      <div class="out__t">Korelasi antarprediktor — penyebabnya terlihat jelas di sini</div>
+<pre>Correlations
+
+                  Jam belajar   Kehadiran
+Kehadiran              0,963
+Jam kerja             -0,972      -0,991
+
+Semua korelasi antarprediktor di atas 0,96 (nilai mutlak).</pre>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Membaca VIF — <em>Variance Inflation Factor</em></div>
+      <p style="margin-bottom:.5rem">
+        VIF menjawab: “berapa kali lipat <em>ragam</em> (kuadrat ketidakpastian) koefisien ini membengkak,
+        gara-gara prediktornya bisa ditebak dari prediktor lain?”
+      </p>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th class="num">VIF</th><th>Artinya</th><th>Tindakan</th></tr></thead>
+          <tbody>
+            <tr><td class="num opt">1</td><td>Prediktor sama sekali tidak berkaitan dengan yang lain</td><td>Ideal, tidak perlu apa-apa</td></tr>
+            <tr><td class="num opt">&lt; 5</td><td>Keterkaitan ringan</td><td>Aman</td></tr>
+            <tr><td class="num">5 – 10</td><td>Mulai mengganggu</td><td>Waspadai, periksa korelasi</td></tr>
+            <tr><td class="num bad">&gt; 10</td><td><strong>Multikolinearitas serius</strong></td><td>Buang salah satu prediktor, atau gabungkan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Di output kita: <strong>18,31 · 55,62 · 74,37</strong> — ketiganya jauh di atas 10.
+        VIF 74 berarti ragam koefisien <em>Jam kerja</em> membengkak
+        <strong>74 kali lipat</strong>, sehingga SE-nya √74 ≈ <strong>8,6 kali</strong> lebih besar dibanding kalau prediktor itu berdiri sendiri.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Kesimpulan yang benar untuk output ini</div>
+      <p>
+        <strong>Model secara keseluruhan sangat baik</strong> ($F = 1898{,}47$; $P = 0{,}000$;
+        $R^2 = 99{,}81\%$), tetapi <strong>koefisien masing-masing prediktor tidak dapat
+        ditafsirkan secara terpisah</strong> karena terjadi multikolinearitas berat
+        (semua VIF &gt; 18, semua korelasi antarprediktor di atas 0,96).
+      </p>
+      <p style="margin-bottom:0">
+        $P = 0{,}929$ pada <em>Jam kerja</em> <strong>bukan</strong> berarti jam kerja tidak
+        memengaruhi nilai. Artinya: setelah jam belajar dan kehadiran diperhitungkan,
+        jam kerja tidak menambah informasi baru — karena mahasiswa yang banyak bekerja
+        memang hampir selalu yang jarang hadir dan sedikit belajar.
+        <strong>Saran:</strong> buang satu atau dua prediktor dan jalankan ulang modelnya;
+        model dengan satu prediktor saja kemungkinan besar sudah hampir sebagus ini.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Pola “F besar tetapi t kecil” adalah soal favorit</div>
+      <p style="margin-bottom:0">
+        Kalau Anda melihat <strong>uji $F$ sangat nyata tetapi hampir semua koefisien
+        tidak nyata</strong>, jawabannya hampir pasti <strong>multikolinearitas</strong>.
+        Dua uji itu menanyakan hal yang berbeda: $F$ bertanya “apakah prediktor-prediktor ini
+        <em>bersama-sama</em> berguna?”, sedangkan $t$ bertanya “apakah prediktor ini
+        menambah sesuatu <em>setelah</em> yang lain diperhitungkan?”.
+      </p>
+    </div>
+
+<details class="jelas jelas--asal" open><summary class="jelas__t">Dari mana angka VIF?</summary><div class="jelas__b"><ol><li>Coba ramalkan <strong>Jam kerja</strong> hanya dari dua prediktor lainnya. Catat seberapa berhasil, dengan ukuran $R^2_j$ ("er kuadrat untuk prediktor ke-$j$").</li><li>$\text{VIF} = \dfrac{1}{1 - R^2_j}$. Kalau prediktor itu sama sekali tidak bisa diramalkan ($R^2_j = 0$), VIF = 1. Makin mudah diramalkan, penyebutnya makin kecil dan VIF makin besar.</li><li>Dibalik: VIF 74,37 berarti $R^2_j = 1 - \frac{1}{74{,}37} = 0{,}987$. Jadi <strong>98,7%</strong> naik-turunnya jam kerja sudah bisa ditebak dari jam belajar dan kehadiran. Tidak heran ia tidak menambah informasi.</li><li>Batas 10 yang biasa dipakai setara dengan $R^2_j = 90\%$.</li></ol></div></details>
+
+    <h3 id="r-kuadrat">Jebakan nomor dua: keluarga $R^2$</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Ukuran</th><th>Menjawab</th><th>Sifat</th><th>Kapan dipercaya</th></tr></thead>
+        <tbody>
+          <tr><td><strong>R-Sq</strong></td>
+            <td>Berapa persen keragaman respons yang dijelaskan model?</td>
+            <td class="bad"><strong>Selalu naik</strong> setiap prediktor ditambah, bahkan prediktor asal-asalan</td>
+            <td>Untuk membandingkan model dengan jumlah prediktor <em>sama</em></td></tr>
+          <tr><td><strong>R-Sq(adj)</strong></td>
+            <td>Sama, tetapi sudah dihukum untuk banyaknya prediktor</td>
+            <td class="opt"><strong>Bisa turun</strong> kalau prediktor yang ditambah tidak berguna</td>
+            <td>Untuk membandingkan model dengan jumlah prediktor <em>berbeda</em></td></tr>
+          <tr><td><strong>S</strong></td>
+            <td>Ramalan meleset rata-rata berapa satuan?</td>
+            <td class="opt">Dalam satuan asli data — paling mudah dirasakan</td>
+            <td>Untuk menilai apakah ketelitiannya cukup secara praktis</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Cara cepat mencurigai model yang kegemukan</div>
+      <p style="margin-bottom:0">
+        Lihat <strong>selisih R-Sq dan R-Sq(adj)</strong>.
+        Kalau selisihnya kecil (di bawah ~3 poin), modelnya sehat.
+        Kalau menganga lebar — misalnya R-Sq 95% tetapi R-Sq(adj) 70% —
+        berarti model memuat banyak prediktor yang sebenarnya tidak berguna.
+        Pada contoh kita: $99{,}81\%$ vs $99{,}75\%$, selisih hanya 0,06 poin. Sehat.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">$R^2$ tinggi tidak berarti model benar</div>
+      <p style="margin-bottom:0">
+        $R^2$ hanya mengukur <em>seberapa dekat</em> titik ke garis, bukan
+        <em>apakah bentuk garisnya tepat</em>. Data yang jelas melengkung bisa saja
+        memberi $R^2 = 95\%$ bila dipasangi garis lurus — dan tetap salah model.
+        Yang memeriksa bentuk model adalah <strong>plot residual</strong> dan
+        <strong>uji lack of fit</strong>, bukan $R^2$. Contohnya ada di bagian berikut.
+      </p>
+    </div>
+
+    <hr>
+    <h2 id="rsm">Response surface (permukaan respons)</h2>
+
+    <div class="soal">
+      <div class="soal__t">Konteks</div>
+      <p style="margin-bottom:0">
+        Sebuah proses kimia diteliti untuk mencari kombinasi <strong>suhu ($x_1$)</strong> dan
+        <strong>waktu ($x_2$)</strong> yang memberi <strong>hasil (%) tertinggi</strong>.
+        Dipakai rancangan <em>central composite</em> dengan 13 percobaan, termasuk
+        <strong>5 pengulangan di titik pusat</strong>.
+      </p>
+    </div>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — Response Surface Regression</div>
+<pre>Response Surface Regression: Hasil versus x1; x2
+
+Estimated Regression Coefficients for Hasil
+
+Term          Coef  SE Coef        T      P
+Constant   84,1199   0,4579   183,70  0,000
+x1          4,4230   0,3620    12,22  0,000
+x2          1,9793   0,3620     5,47  0,001
+x1*x1      -5,1794   0,3883   -13,34  0,000
+x2*x2      -5,0294   0,3883   -12,95  0,000
+x1*x2      -0,5250   0,5120    -1,03  0,339
+
+S = 1,02390   R-Sq = 98,58%   R-Sq(adj) = 97,57%
+
+Analysis of Variance for Hasil
+
+Source          DF        SS        MS       F      P
+Regression       5   509,592   101,918   97,21  0,000
+  Linear         2   187,819    93,910   89,61  0,000
+  Square         2   320,670   160,335  152,99  0,000
+  Interaction    1     1,102     1,102    1,05  0,339
+Residual Error   7     7,339     1,048
+  Lack-of-Fit    3     6,411     2,137    9,21  0,029
+  Pure Error     4     0,928     0,232
+Total           12   516,931</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Kelima suku model orde dua</b> terbaca langsung dari nama Term:
+        dua suku linear ($x_1$, $x_2$), dua suku kuadrat ($x_1x_1$, $x_2x_2$),
+        dan satu suku interaksi ($x_1x_2$).</li>
+
+      <li><b>Kedua suku kuadrat bertanda negatif dan sangat nyata.</b>
+        $-5{,}18$ dan $-5{,}03$ dengan $P = 0{,}000$ — inilah tanda bahwa permukaannya
+        <strong>melengkung ke bawah seperti kubah</strong>, yang berarti
+        ada puncak di suatu tempat. Kalau kedua suku kuadrat tidak nyata,
+        permukaannya datar miring dan tidak ada puncak.</li>
+
+      <li><b>Suku interaksi tidak nyata</b> ($T = -1{,}03$; $P = 0{,}339$).
+        Artinya pengaruh suhu tidak bergantung pada waktu. Secara geometris:
+        sumbu kubahnya sejajar dengan sumbu $x_1$ dan $x_2$ — tidak miring.</li>
+
+      <li><b>$df$ Residual Error $= 13 - 6 = 7$.</b> Ada 6 suku yang ditaksir
+        (konstanta + 5 suku). Periksa: $5 + 7 = 12 = df_{\text{total}} = n-1$ ✓</li>
+
+      <li><b>Baris Linear / Square / Interaction</b> mengelompokkan suku-suku sejenis.
+        Perhatikan <em>Square</em> menyumbang $SS = 320{,}67$ — jauh lebih besar daripada
+        <em>Linear</em> (187,82). Permukaannya memang didominasi lengkungan.</li>
+
+      <li><b>$R^2 = 98{,}58\%$ dan $R^2_{\text{adj}} = 97{,}57\%$</b> — tinggi dan berdekatan.
+        Kelihatannya sempurna. Tetapi lihat baris berikutnya…</li>
+
+      <li><b>Lack-of-Fit: $F = 9{,}21$, $P = 0{,}029$.</b> Di bawah 0,05, jadi
+        <strong>signifikan</strong> — dan itu <em>kabar buruk</em>. Dibahas di bawah.</li>
+    </ol>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Dari mana angka-angka di output RSM?</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">df Regression</td><td data-l="Hitungannya">$2 + 2 + 1 = \mathbf{5}$</td><td data-l="Angkanya dari mana">2 suku lurus, 2 suku kuadrat, 1 interaksi</td></tr><tr><td data-l="Yang dihitung">df Error</td><td data-l="Hitungannya">$13 - 5 - 1 = \mathbf{7}$</td><td data-l="Angkanya dari mana">13 percobaan − 5 suku − 1 konstanta</td></tr><tr><td data-l="Yang dihitung">MS dan F</td><td data-l="Hitungannya">$509{,}592 \div 5 = 101{,}92$; $\ 7{,}339 \div 7 = 1{,}048$; $\ F = \mathbf{97{,}2}$</td><td data-l="Angkanya dari mana">SS ÷ df, lalu dibagi MS Error</td></tr><tr><td data-l="Yang dihitung">R-Sq</td><td data-l="Hitungannya">$509{,}592 \div 516{,}931 = \mathbf{98{,}58\%}$</td><td data-l="Angkanya dari mana">SS Regression ÷ SS Total</td></tr><tr><td data-l="Yang dihitung">R-Sq(adj)</td><td data-l="Hitungannya">$1 - \dfrac{1{,}048}{516{,}931 \div 12} = 1 - \dfrac{1{,}048}{43{,}08} = \mathbf{97{,}57\%}$</td><td data-l="Angkanya dari mana">1 − (MS Error ÷ MS Total)</td></tr><tr><td data-l="Yang dihitung">T suku x1\*x1</td><td data-l="Hitungannya">$-5{,}1794 \div 0{,}3883 = \mathbf{-13{,}34}$</td><td data-l="Angkanya dari mana">Coef ÷ SE Coef. Yang dilihat besarnya, bukan tandanya</td></tr></tbody></table></div></div>
+
+    <h3 id="lack-of-fit">Uji lack of fit — satu-satunya uji yang “baik kalau tidak signifikan”</h3>
+
+    <div class="analogi">
+      <b>Analogi dua jenis kesalahan menjahit.</b> Baju yang tidak pas bisa karena dua sebab:
+      <em>(a)</em> tangan penjahitnya gemetar sedikit — tak terhindarkan, itulah
+      <strong>galat murni</strong>; atau <em>(b)</em> polanya memang salah bentuk —
+      itulah <strong>lack of fit</strong>. Uji ini membandingkan keduanya: kalau
+      ketidakcocokan jauh melebihi gemetar tangan, berarti polanya yang salah.
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Dari mana datangnya dua baris itu</div>
+      <ul style="margin-bottom:.6rem">
+        <li><strong>Pure Error</strong> dihitung dari <em>titik yang diulang</em> — di sini
+          5 titik pusat. Karena pengaturannya persis sama, selisih hasilnya murni
+          keberisikan alat. $df_{PE} = 5 - 1 = \mathbf{4}$.</li>
+        <li><strong>Lack of Fit</strong> adalah sisanya:
+          $df_{LOF} = df_{\text{sisa}} - df_{PE} = 7 - 4 = \mathbf{3}$, dan
+          $SS_{LOF} = 7{,}339 - 0{,}928 = \mathbf{6{,}411}$.</li>
+      </ul>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$F = \frac{MS_{LOF}}{MS_{PE}} = \frac{6{,}411/3}{0{,}928/4}
+        = \frac{2{,}137}{0{,}232} = \textbf{9,21}$$
+      </div>
+      <p style="margin-bottom:0" class="tx-s">
+        Bandingkan dengan $F_{0,05;3;4} = 6{,}59$. Karena $9{,}21 &gt; 6{,}59$, lack of fit nyata.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Arah keputusannya terbalik dari uji lain — ini sering tertukar</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Hasil uji</th><th>Pada uji biasa</th><th class="bad">Pada lack of fit</th></tr></thead>
+          <tbody>
+            <tr><td>$P &lt; 0{,}05$</td><td class="opt">Bagus — ada pengaruh</td><td class="bad">Buruk — <strong>model belum tepat</strong></td></tr>
+            <tr><td>$P &gt; 0{,}05$</td><td>Tidak ada temuan</td><td class="opt">Bagus — <strong>model sudah memadai</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Pada lack of fit, $H_0$ berbunyi “<em>bentuk model sudah tepat</em>”.
+        Jadi yang kita <em>harapkan</em> justru gagal menolak $H_0$.
+        Inilah satu-satunya baris pada output statistik yang nilai $P$ besarnya menggembirakan.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Kesimpulan jujur untuk output RSM ini</div>
+      <p>
+        Meskipun $R^2 = 98{,}58\%$ terlihat sangat meyakinkan, uji <em>lack of fit</em>
+        nyata ($F = 9{,}21$; $P = 0{,}029 &lt; 0{,}05$). Artinya masih ada pola sistematis
+        dalam data yang <strong>tidak tertangkap oleh model orde dua</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Tindak lanjut:</strong> periksa plot residual untuk melihat bentuk polanya;
+        pertimbangkan menambah suku orde tiga, melakukan transformasi respons,
+        atau mempersempit daerah percobaan. Model yang ada tetap boleh dipakai sebagai
+        <em>penunjuk arah</em>, tetapi jangan dipakai meramalkan nilai secara presisi.
+        <strong>Inilah contoh nyata bahwa $R^2$ tinggi tidak menjamin model yang benar.</strong>
+      </p>
+    </div>
+
+    <h3 id="titik-stasioner">Titik stasioner dan eigenvalue</h3>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — Response Surface Analysis</div>
+<pre>Stationary point for Hasil
+
+Solution:
+            x1 =  0,418107
+            x2 =  0,175013
+
+Predicted Response at stationary point = 85,2177
+
+Eigenanalysis
+Eigenvalues    -5,3774   -4,8314
+Eigenvectors
+      x1        0,9222    0,3867
+      x2        0,3867   -0,9222
+
+The stationary point is a MAXIMUM.</pre>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Membaca tanda eigenvalue — ini hanya perlu <em>melihat tanda</em>, bukan menghitung.</caption>
+        <thead><tr><th>Tanda kedua eigenvalue</th><th>Jenis titik</th><th>Artinya</th><th>Tindak lanjut</th></tr></thead>
+        <tbody>
+          <tr><td class="opt">Keduanya <strong>negatif</strong></td><td class="opt">Maksimum</td>
+            <td>Permukaan berbentuk kubah; titik stasioner adalah puncaknya</td>
+            <td class="opt">Pakai kombinasi itu</td></tr>
+          <tr><td>Keduanya <strong>positif</strong></td><td>Minimum</td>
+            <td>Permukaan berbentuk mangkuk; titik stasioner adalah dasarnya</td>
+            <td>Baik bila responsnya ingin diminimumkan (misalnya cacat)</td></tr>
+          <tr><td class="bad">Tandanya <strong>berbeda</strong></td><td class="bad">Titik pelana</td>
+            <td>Naik di satu arah, turun di arah lain — bukan puncak maupun dasar</td>
+            <td class="bad">Perlu <em>ridge analysis</em>; optimum ada di tepi daerah percobaan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 0 420 350" role="img" aria-label="Plot kontur permukaan respons dengan maksimum">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M70 300H330M70 235H330M70 170H330M70 105H330M70 40H330"></path>
+          <path d="M70 40V300M135 40V300M200 40V300M265 40V300M330 40V300"></path>
+        </g>
+        <g fill="none" stroke-width="1.8">
+          <circle cx="236" cy="155" r="150" stroke="var(--blue)" opacity=".35"></circle>
+          <circle cx="236" cy="155" r="123" stroke="var(--blue)" opacity=".5"></circle>
+          <circle cx="236" cy="155" r="88"  stroke="var(--c-anstat)" opacity=".7"></circle>
+          <circle cx="236" cy="155" r="55"  stroke="var(--c-anstat)"></circle>
+          <circle cx="236" cy="155" r="20"  stroke="var(--green)" stroke-width="2.4"></circle>
+        </g>
+        <path d="M236 145 L236 165 M226 155 L246 155" stroke="var(--green)" stroke-width="2.6"></path>
+        <g class="tx-s" fill="var(--ink-3)">
+          <text x="100" y="62">70</text><text x="124" y="92">75</text>
+          <text x="162" y="122">80</text><text x="196" y="146">83</text>
+        </g>
+        <text x="250" y="150" class="tx-s" font-weight="700" fill="var(--green)">85,2</text>
+        <text x="250" y="166" class="tx-s" fill="var(--ink-2)">(0,42 ; 0,18)</text>
+        <path d="M70 40V300H330" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="70" y="318">−1,5</text><text x="135" y="318">−0,75</text><text x="200" y="318">0</text>
+          <text x="265" y="318">0,75</text><text x="330" y="318">1,5</text>
+          <text x="58" y="304" text-anchor="end">−1,5</text><text x="58" y="174" text-anchor="end">0</text>
+          <text x="58" y="44" text-anchor="end">1,5</text>
+        </g>
+        <text x="200" y="338" class="tx" text-anchor="middle">x₁ (suhu, satuan kode)</text>
+        <text x="18" y="170" class="tx" text-anchor="middle" transform="rotate(-90 18 170)">x₂ (waktu)</text>
+      </svg>
+      <div class="fig__cap">
+        Kontur berbentuk <b>lingkaran tertutup mengerucut ke satu titik</b> — ciri khas maksimum.
+        Kalau kontur berbentuk hiperbola yang terbuka ke dua arah, itu titik pelana.
+      </div>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Kesimpulan bagian RSM</div>
+      <p style="margin-bottom:0">
+        Titik stasioner berada pada $x_1 = 0{,}42$ dan $x_2 = 0{,}18$ (satuan kode),
+        dengan ramalan hasil <strong>85,2%</strong>. Karena kedua eigenvalue
+        <strong>bertanda negatif</strong> ($-5{,}38$ dan $-4{,}83$), titik ini adalah
+        <strong>maksimum sesungguhnya</strong> — dan letaknya di dalam daerah percobaan
+        (keduanya di antara −1,5 dan +1,5), sehingga rekomendasinya dapat dipercaya.
+        <em>Dengan catatan</em> uji lack of fit tadi: pakailah angka ini sebagai arah,
+        lalu buktikan dengan beberapa percobaan konfirmasi di sekitar titik itu.
+      </p>
+    </div>
+
+    <hr>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Memeriksa titik stasionernya sendiri</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Turunkan ke $x_1$, samakan nol</td><td data-l="Hitungannya">$4{,}423 - 10{,}359x_1 - 0{,}525x_2 = 0$</td><td data-l="Angkanya dari mana">koefisien kuadrat dikali 2: 2 × 5,1794</td></tr><tr><td data-l="Yang dihitung">Turunkan ke $x_2$, samakan nol</td><td data-l="Hitungannya">$1{,}979 - 0{,}525x_1 - 10{,}059x_2 = 0$</td><td data-l="Angkanya dari mana">2 × 5,0294</td></tr><tr><td data-l="Yang dihitung">Selesaikan</td><td data-l="Hitungannya">$x_1 = \mathbf{0{,}418}$ dan $x_2 = \mathbf{0{,}175}$</td><td data-l="Angkanya dari mana">sama dengan output. <a href="anstat-7-rsm.html#titik-stasioner">Caranya di Bab 7</a></td></tr><tr><td data-l="Yang dihitung">Ramalan di sana</td><td data-l="Hitungannya">$84{,}12 + \tfrac12(4{,}423 \times 0{,}418 + 1{,}979 \times 0{,}175) = \mathbf{85{,}22}$</td><td data-l="Angkanya dari mana">konstanta + setengah dari jumlah suku lurusnya</td></tr></tbody></table></div></div>
+
+    <h2 id="ancova">ANCOVA</h2>
+
+    <div class="plain">
+      <b>Kapan ANCOVA dipakai:</b> ketika kelompok-kelompok yang dibandingkan
+      <strong>tidak berangkat dari garis start yang sama</strong>. Satu variabel pengiring
+      (kovariat) dipakai untuk menyetarakan kondisi mereka lebih dulu,
+      baru perbandingannya dilakukan.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi lomba lari dengan angin.</b> Tiga pelari berlomba di waktu berbeda,
+      dengan kecepatan angin berbeda. Membandingkan catatan waktu mentah jelas tidak adil.
+      Yang benar: koreksi dulu setiap catatan ke kondisi “angin nol”, baru dibandingkan.
+      ANCOVA melakukan koreksi itu secara matematis.
+    </div>
+
+    <div class="soal">
+      <div class="soal__t">Konteks</div>
+      <p style="margin-bottom:0">
+        Tiga program diet dibandingkan berdasarkan <strong>penurunan berat (kg)</strong>
+        selama sebulan, masing-masing pada 5 peserta. Masalahnya: peserta Diet B
+        kebetulan punya <strong>berat awal</strong> jauh lebih besar — dan orang yang lebih berat
+        memang cenderung turun lebih banyak. Berat awal dipakai sebagai kovariat.
+      </p>
+    </div>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — General Linear Model (ANCOVA)</div>
+<pre>General Linear Model: Turun versus Diet; Berat awal
+
+Analysis of Variance for Turun, using Adjusted SS for Tests
+
+Source        DF   Seq SS   Adj SS   Adj MS       F      P
+Berat awal     1  11,8331   4,0709   4,0709  844,10  0,000
+Diet           2   0,4231   0,4231   0,2116   43,87  0,000
+Error         11   0,0531   0,0531   0,0048
+Total         14  12,3093
+
+S = 0,0695   R-Sq = 99,57%   R-Sq(adj) = 99,45%
+
+Term            Coef   SE Coef       T      P
+Berat awal   0,11712   0,004031   29,05  0,000
+
+Least Squares Means for Turun
+
+Diet       Mean    SE Mean      Rata-rata mentah
+A        6,2343    0,03423              5,680
+B        6,7929    0,04045              7,480
+C        6,5527    0,03146              6,420
+
+Rata-rata berat awal keseluruhan = 86,33 kg</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Baris “Berat awal” diuji lebih dulu.</b> $F = 844{,}10$ dengan $P = 0{,}000$ —
+        kovariatnya sangat berpengaruh. <strong>Ini membenarkan pemakaian ANCOVA:</strong>
+        kalau kovariatnya ternyata tidak nyata, ANCOVA tidak perlu dan ANOVA biasa sudah cukup.</li>
+
+      <li><b>$df$ Error $= N - k - 1 = 15 - 3 - 1 = 11$.</b> Satu derajat bebas
+        “dipakai” untuk menaksir kemiringan kovariat. <strong>Ini jebakan df paling sering
+        di ANCOVA</strong> — jangan tulis 12.</li>
+
+      <li><b>Koefisien kovariat $b = 0{,}11712$.</b> Artinya setiap tambahan 1 kg berat awal
+        menambah penurunan berat sebesar 0,117 kg. Masuk akal secara fisik — dan ini yang
+        membuat Diet B tampak unggul sebelum dikoreksi.</li>
+
+      <li><b>Bandingkan dua kolom terakhir — inilah inti ANCOVA.</b>
+        Rata-rata mentah Diet B adalah 7,48 kg, tetapi setelah dikoreksi tinggal
+        <strong>6,79 kg</strong>. Sebaliknya Diet A naik dari 5,68 menjadi 6,23 kg.
+        <strong>Jarak antara yang tertinggi dan terendah menyusut dari 1,80 kg menjadi
+        hanya 0,56 kg</strong> — sebagian besar keunggulan Diet B ternyata berasal dari
+        berat awal pesertanya, bukan dari dietnya.</li>
+
+      <li><b>$F$ Diet $= 43{,}87$ dengan $P = 0{,}000$.</b> Meski selisihnya menyusut,
+        perbedaannya <em>tetap</em> nyata. Alasannya: $MS$ galat turun drastis
+        menjadi 0,0048, sehingga uji menjadi sangat peka.</li>
+    </ol>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 580 330" role="img" aria-label="Diagram pencar ANCOVA dengan tiga garis regresi sejajar">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M80 260H520M80 207.5H520M80 155H520M80 102.5H520M80 50H520"></path>
+        </g>
+        <g fill="none" stroke-width="2.2">
+          <path d="M111.4 244.8 L488.5 97.1" stroke="var(--blue)"></path>
+          <path d="M111.4 215.4 L488.5 67.9" stroke="var(--rose)"></path>
+          <path d="M111.4 228.1 L488.5 82.5" stroke="var(--violet)"></path>
+        </g>
+        <g fill="var(--blue)">
+          <circle cx="174.3" cy="223.3" r="4.4"/><circle cx="284.3" cy="176.0" r="4.4"/>
+          <circle cx="111.4" cy="244.3" r="4.4"/><circle cx="252.8" cy="186.5" r="4.4"/>
+          <circle cx="331.4" cy="160.2" r="4.4"/>
+        </g>
+        <g fill="var(--rose)">
+          <circle cx="362.8" cy="123.5" r="4.4"/><circle cx="300.0" cy="139.3" r="4.4"/>
+          <circle cx="441.4" cy="81.5" r="4.4"/><circle cx="394.2" cy="107.8" r="4.4"/>
+          <circle cx="488.5" cy="65.8" r="4.4"/>
+        </g>
+        <g fill="var(--violet)">
+          <circle cx="268.5" cy="165.5" r="4.4"/><circle cx="205.7" cy="191.8" r="4.4"/>
+          <circle cx="347.1" cy="134.0" r="4.4"/><circle cx="237.1" cy="176.0" r="4.4"/>
+          <circle cx="378.5" cy="128.8" r="4.4"/>
+        </g>
+        <path d="M305.1 40V275" stroke="var(--green)" stroke-width="2" stroke-dasharray="6 4"></path>
+        <g>
+          <circle cx="305.1" cy="168.9" r="6" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="305.1" cy="152.3" r="6" fill="var(--violet)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="305.1" cy="139.6" r="6" fill="var(--rose)" stroke="var(--surface)" stroke-width="2"/>
+        </g>
+        <path d="M80 40V275H520" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="end">
+          <text x="72" y="264">4,5</text><text x="72" y="211">5,5</text>
+          <text x="72" y="159">6,5</text><text x="72" y="106">7,5</text><text x="72" y="54">8,5</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="111" y="292">74</text><text x="268" y="292">84</text>
+          <text x="425" y="292">94</text><text x="520" y="292">100</text>
+        </g>
+        <g class="tx-s" font-weight="700">
+          <text x="498" y="92" fill="var(--rose)" text-anchor="end">Diet B</text>
+          <text x="498" y="108" fill="var(--violet)" text-anchor="end">Diet C</text>
+          <text x="498" y="124" fill="var(--blue)" text-anchor="end">Diet A</text>
+          <text x="310" y="36" fill="var(--green)">x̄ = 86,33 kg</text>
+        </g>
+        <text x="300" y="312" class="tx" text-anchor="middle">Berat awal (kg) — kovariat</text>
+        <text x="18" y="160" class="tx-s" text-anchor="middle" transform="rotate(-90 18 160)">Penurunan berat (kg)</text>
+      </svg>
+      <div class="fig__cap">
+        Tiga garis regresi <b>sejajar</b> (kemiringannya sama, 0,117) — itulah asumsi utama ANCOVA.
+        Rata-rata terkoreksi adalah <b>tinggi tiap garis pada garis putus-putus hijau</b>,
+        yaitu di berat awal rata-rata 86,33 kg. Perhatikan betapa rapatnya ketiga titik itu
+        dibanding sebaran titik mentahnya.
+      </div>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Bandingkan: apa jadinya kalau kovariat diabaikan?</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th></th><th class="num">ANOVA biasa<br>(tanpa kovariat)</th><th class="num">ANCOVA<br>(dengan kovariat)</th></tr></thead>
+          <tbody>
+            <tr><th>$SS$ Diet</th><td class="num">8,1853</td><td class="num">0,4231</td></tr>
+            <tr><th>$df$ galat</th><td class="num">12</td><td class="num">11</td></tr>
+            <tr><th>$MS$ galat</th><td class="num bad">0,3437</td><td class="num opt">0,0048</td></tr>
+            <tr><th>$F$ Diet</th><td class="num">11,91</td><td class="num opt">43,87</td></tr>
+            <tr><th>$P$</th><td class="num">0,0014</td><td class="num opt">0,0000</td></tr>
+            <tr><th>Selisih tertinggi–terendah</th><td class="num">1,80 kg</td><td class="num">0,56 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Dua hal terjadi sekaligus, dan keduanya penting untuk dijelaskan:
+        <strong>(1) selisih antardiet menyusut</strong> menjadi sepertiganya, karena sebagian
+        besar tadinya hanyalah pengaruh berat awal; tetapi
+        <strong>(2) ujinya justru jadi jauh lebih peka</strong> ($F$ naik dari 11,91 menjadi 43,87),
+        karena keberisikan yang disebabkan berat awal sudah dibersihkan dari galat.
+        <em>ANCOVA membuat perbandingan lebih adil sekaligus lebih tajam.</em>
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Dari mana rata-rata terkoreksi?</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Rumusnya</td><td data-l="Hitungannya">rata-rata mentah $-\ b \times$ (berat awal kelompok $-$ berat awal semua)</td><td data-l="Angkanya dari mana">$b = 0{,}11712$ kg turun per kg berat awal</td></tr><tr><td data-l="Yang dihitung">Diet A</td><td data-l="Hitungannya">$5{,}680 - 0{,}11712 \times (81{,}6 - 86{,}33) = 5{,}680 + 0{,}554 = \mathbf{6{,}23}$ kg</td><td data-l="Angkanya dari mana">pesertanya <strong>lebih ringan</strong> dari rata-rata, jadi nilainya dinaikkan</td></tr><tr><td data-l="Yang dihitung">Diet B</td><td data-l="Hitungannya">$7{,}480 - 0{,}11712 \times (92{,}2 - 86{,}33) = 7{,}480 - 0{,}687 = \mathbf{6{,}79}$ kg</td><td data-l="Angkanya dari mana">pesertanya <strong>lebih berat</strong>, jadi nilainya diturunkan</td></tr><tr><td data-l="Yang dihitung">Diet C</td><td data-l="Hitungannya">$6{,}420 - 0{,}11712 \times (85{,}2 - 86{,}33) = 6{,}420 + 0{,}133 = \mathbf{6{,}55}$ kg</td><td data-l="Angkanya dari mana">hampir sama dengan rata-rata, koreksinya kecil</td></tr><tr><td data-l="Yang dihitung">MS Error</td><td data-l="Hitungannya">$0{,}0531 \div 11 = \mathbf{0{,}00483}$</td><td data-l="Angkanya dari mana">df Error = 15 − 3 − 1 = 11</td></tr><tr><td data-l="Yang dihitung">F Diet</td><td data-l="Hitungannya">$(0{,}4231 \div 2) \div 0{,}00483 \approx \mathbf{43{,}8}$</td><td data-l="Angkanya dari mana">sedikit berbeda dari 43,87 karena angka di output sudah dibulatkan</td></tr></tbody></table></div></div>
+
+    <div class="box box--awas">
+      <div class="box__t">Asumsi yang wajib disebut: kemiringan sejajar</div>
+      <p style="margin-bottom:0">
+        ANCOVA mengandaikan <strong>hubungan antara kovariat dan respons sama untuk semua
+        kelompok</strong> — tiga garis pada grafik di atas harus sejajar.
+        Kalau tidak sejajar (ada interaksi Diet × Berat awal), rata-rata terkoreksi
+        kehilangan maknanya, karena “siapa yang terbaik” jadi bergantung pada berat awal.
+        Di output, asumsi ini diperiksa dengan menambahkan suku interaksi dan memastikan
+        suku itu <em>tidak</em> nyata.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Kesimpulan bagian ANCOVA</div>
+      <p style="margin-bottom:0">
+        Berat awal berpengaruh sangat nyata ($F = 844{,}10$; $P = 0{,}000$), sehingga wajib
+        dibersihkan. Setelah dikoreksi, <strong>jenis diet tetap berpengaruh nyata</strong>
+        ($F = 43{,}87$; $P = 0{,}000$). Rata-rata terkoreksi tertinggi dimiliki
+        <strong>Diet B (6,79 kg)</strong>, disusul Diet C (6,55 kg) dan Diet A (6,23 kg).
+        Perlu dicatat bahwa keunggulan Diet B jauh lebih kecil daripada yang tampak dari
+        data mentah (0,56 kg, bukan 1,80 kg) — selisih yang hilang itu sebenarnya
+        milik berat awal peserta, bukan milik dietnya.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="ringkas-regresi">Ringkasan halaman ini</h2>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Yang dilihat</th><th>Pertanyaannya</th><th>Jawaban kilat</th></tr></thead>
+        <tbody>
+          <tr><td>Kolom T dan P tiap prediktor</td><td>Prediktor ini berguna?</td>
+            <td>$T = \text{Coef}/\text{SE}$; $|T| &gt; 2$ kira-kira berarti nyata</td></tr>
+          <tr><td>Kolom VIF</td><td>Koefisiennya boleh ditafsirkan?</td>
+            <td>VIF &gt; 10 → multikolinearitas, koefisien tidak dapat dipercaya sendiri-sendiri</td></tr>
+          <tr><td>$F$ besar tetapi $t$ kecil semua</td><td>Kenapa bertentangan?</td>
+            <td>Hampir pasti multikolinearitas</td></tr>
+          <tr><td>R-Sq vs R-Sq(adj)</td><td>Modelnya kegemukan?</td>
+            <td>Selisih lebar → banyak prediktor tak berguna</td></tr>
+          <tr><td>Lack of fit</td><td>Bentuk modelnya tepat?</td>
+            <td class="bad">$P &lt; 0{,}05$ → <strong>tidak tepat</strong> (arahnya terbalik!)</td></tr>
+          <tr><td>Tanda suku kuadrat</td><td>Ada puncak atau tidak?</td>
+            <td>Negatif &amp; nyata → kubah, ada maksimum</td></tr>
+          <tr><td>Tanda eigenvalue</td><td>Titik stasioner jenis apa?</td>
+            <td>Negatif semua → maksimum; positif semua → minimum; campur → pelana</td></tr>
+          <tr><td>ANCOVA: rata-rata terkoreksi</td><td>Siapa yang benar-benar terbaik?</td>
+            <td>Bandingkan kolom <em>Least Squares Means</em>, bukan rata-rata mentah</td></tr>
+          <tr><td>ANCOVA: df galat</td><td>Berapa?</td><td>$N - k - 1$, bukan $N-k$</td></tr>
+        </tbody>
+      </table>
+    </div>
+<div class="selesai"><p>Sudah paham halaman ini? Tandai supaya kemajuan belajar terlihat di beranda. (Tersimpan di perangkat ini saja.)</p><button type="button" id="tandai" data-hal="output-5-regresi.html" aria-pressed="false">Tandai sudah dipelajari</button></div>
+<nav class="pagenav" aria-label="Navigasi halaman"><a href="output-4-faktorial.html"><span>Sebelumnya</span><b>← Baca output: faktorial</b></a><a class="next" href="anstat-rumus.html"><span>Selanjutnya</span><b>Kamus rumus &amp; simbol →</b></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in"><div class="c-ps"><h4>Pemodelan Sistem</h4><ul><li><a href="pemsis-1-sistem.html">Berpikir sistem &amp; model</a></li><li><a href="pemsis-2-diagram.html">Menggambar sistem</a></li><li><a href="pemsis-3-metodologi.html">Langkah memodelkan</a></li><li><a href="pemsis-4-linear.html">Pemrograman linear</a></li><li><a href="pemsis-5-bulat.html">Bilangan bulat &amp; biner</a></li><li><a href="pemsis-6-heuristik.html">Heuristik &amp; metaheuristik</a></li><li><a href="pemsis-7-ssm.html">SSM &amp; multimetodologi</a></li><li><a href="pemsis-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="pemsis-uas.html">Pembahasan UAS 2020 &amp; 2022</a></li><li><a href="pemsis-latihan.html">Latihan soal</a></li></ul></div><div class="c-as"><h4>Analisis Statistik</h4><ul><li><a href="anstat-1-dasar.html">Dasar percobaan</a></li><li><a href="anstat-2-anova.html">ANOVA satu faktor</a></li><li><a href="anstat-3-uji-lanjut.html">Kontras &amp; uji lanjut</a></li><li><a href="anstat-4-blok.html">Blok &amp; bujur sangkar Latin</a></li><li><a href="anstat-5-faktorial.html">Percobaan faktorial</a></li><li><a href="anstat-6-dua-pangkat-k.html">Faktorial 2ᵏ &amp; fraksional</a></li><li><a href="anstat-7-rsm.html">Permukaan respons (RSM)</a></li><li><a href="anstat-8-ancova.html">ANCOVA</a></li><li><a href="output-1-cara.html">Baca output: caranya</a></li><li><a href="output-2-fondasi.html">Baca output: fondasi</a></li><li><a href="output-3-anova.html">Baca output: ANOVA</a></li><li><a href="output-4-faktorial.html">Baca output: faktorial</a></li><li><a href="output-5-regresi.html">Baca output: regresi, RSM, ANCOVA</a></li><li><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="anstat-soal.html">Pembahasan contoh soal</a></li><li><a href="anstat-uas.html">Pembahasan UAS 2021</a></li><li><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a></li><li><a href="output-latihan.html">Latihan membaca output</a></li><li><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></li></ul></div><div class="c-mp"><h4>Metodologi Penelitian</h4><ul><li><a href="metlit-1-hakikat.html">Hakikat penelitian</a></li><li><a href="metlit-2-ilmiah.html">Metode &amp; filsafat ilmu</a></li><li><a href="metlit-3-masalah.html">Proses &amp; perumusan masalah</a></li><li><a href="metlit-4-literatur.html">Literatur &amp; kerangka teori</a></li><li><a href="metlit-5-rancangan.html">Rancangan penelitian</a></li><li><a href="metlit-6-digital.html">Etika &amp; transformasi digital</a></li><li><a href="metlit-latihan.html">Latihan soal</a></li></ul></div></div>
+  <div class="footer__bot"><span>Belajar UAS · Pemodelan Sistem, Analisis Statistik, Metodologi Penelitian</span><span>Angka contoh dihitung ulang dengan Python</span></div>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cari" id="cari" role="dialog" aria-modal="true" aria-label="Cari materi" data-src="assets/cari.js?v=f0c5fbd8"><div class="cari__k"><input type="search" placeholder="Cari istilah atau topik…" aria-label="Kata kunci" autocomplete="off"><div class="cari__h"></div></div></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=f0c5fbd8"></script>
+<script src="assets/peta.js?v=f0c5fbd8"></script>
+</body>
+</html>

@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembahasan UAS Pemodelan Sistem 2020 &amp; 2022 — Belajar UAS</title>
+<meta name="description" content="Mata kuliah ini mengajarkan satu alur berpikir, lalu memintanya dipakai pada kasus yang berbeda-beda: kemiskinan, pengiriman pasta cabai, pabrik kabinet, pabrik truk, dermaga kapal. Kalau alurnya sudah terpegang, semua soal terasa mirip.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 50H52M52 50L74 26M52 50H76M52 50L74 74' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='28' cy='50' r='12' fill='white'/><circle cx='76' cy='25' r='8' fill='white'/><circle cx='78' cy='50' r='8' fill='white'/><circle cx='76' cy='75' r='8' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=f0c5fbd8">
+</head>
+<body class="c-ps">
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html"><span class="brand__mark">UAS</span><span>Belajar UAS <span class="brand__sub">· Pemsis, Anstat, Metlit</span></span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Navigasi utama">
+      <div class="dd c-ps here"><button type="button" aria-expanded="false">Pemodelan Sistem</button><div class="dd__p"><a href="pemsis-1-sistem.html"><i>1</i><span>Berpikir sistem &amp; model</span></a><a href="pemsis-2-diagram.html"><i>2</i><span>Menggambar sistem</span></a><a href="pemsis-3-metodologi.html"><i>3</i><span>Langkah memodelkan</span></a><a href="pemsis-4-linear.html"><i>4</i><span>Pemrograman linear</span></a><a href="pemsis-5-bulat.html"><i>5</i><span>Bilangan bulat &amp; biner</span></a><a href="pemsis-6-heuristik.html"><i>6</i><span>Heuristik &amp; metaheuristik</span></a><a href="pemsis-7-ssm.html"><i>7</i><span>SSM &amp; multimetodologi</span></a><a href="pemsis-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="pemsis-uas.html" aria-current="page"><i>U</i><span>Pembahasan UAS 2020 &amp; 2022</span></a><a href="pemsis-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <div class="dd c-as"><button type="button" aria-expanded="false">Analisis Statistik</button><div class="dd__p"><a href="anstat-1-dasar.html"><i>1</i><span>Dasar percobaan</span></a><a href="anstat-2-anova.html"><i>2</i><span>ANOVA satu faktor</span></a><a href="anstat-3-uji-lanjut.html"><i>3</i><span>Kontras &amp; uji lanjut</span></a><a href="anstat-4-blok.html"><i>4</i><span>Blok &amp; bujur sangkar Latin</span></a><a href="anstat-5-faktorial.html"><i>5</i><span>Percobaan faktorial</span></a><a href="anstat-6-dua-pangkat-k.html"><i>6</i><span>Faktorial 2ᵏ &amp; fraksional</span></a><a href="anstat-7-rsm.html"><i>7</i><span>Permukaan respons (RSM)</span></a><a href="anstat-8-ancova.html"><i>8</i><span>ANCOVA</span></a><a href="output-1-cara.html"><i>9</i><span>Baca output: caranya</span></a><a href="output-2-fondasi.html"><i>10</i><span>Baca output: fondasi</span></a><a href="output-3-anova.html"><i>11</i><span>Baca output: ANOVA</span></a><a href="output-4-faktorial.html"><i>12</i><span>Baca output: faktorial</span></a><a href="output-5-regresi.html"><i>13</i><span>Baca output: regresi, RSM, ANCOVA</span></a><a href="anstat-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="anstat-soal.html"><i>S</i><span>Pembahasan contoh soal</span></a><a href="anstat-uas.html"><i>U</i><span>Pembahasan UAS 2021</span></a><a href="anstat-esai.html"><i>E</i><span>Latihan esai (bentuk UAS)</span></a><a href="output-latihan.html"><i>L</i><span>Latihan membaca output</span></a><a href="anstat-latihan.html"><i>L</i><span>Latihan hitungan &amp; konsep</span></a></div></div>
+      <div class="dd c-mp"><button type="button" aria-expanded="false">Metodologi Penelitian</button><div class="dd__p"><a href="metlit-1-hakikat.html"><i>1</i><span>Hakikat penelitian</span></a><a href="metlit-2-ilmiah.html"><i>2</i><span>Metode &amp; filsafat ilmu</span></a><a href="metlit-3-masalah.html"><i>3</i><span>Proses &amp; perumusan masalah</span></a><a href="metlit-4-literatur.html"><i>4</i><span>Literatur &amp; kerangka teori</span></a><a href="metlit-5-rancangan.html"><i>5</i><span>Rancangan penelitian</span></a><a href="metlit-6-digital.html"><i>6</i><span>Etika &amp; transformasi digital</span></a><a href="metlit-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <a href="peta.html">Peta konsep</a>
+    </nav>
+    <button class="btn-cari" id="bukaCari" type="button" aria-label="Cari materi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Cari</span></button>
+    <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="subnav" aria-label="Bab mata kuliah ini"><div class="subnav__in"><a href="pemsis-1-sistem.html">1. Berpikir sistem &amp; model</a><a href="pemsis-2-diagram.html">2. Menggambar sistem</a><a href="pemsis-3-metodologi.html">3. Langkah memodelkan</a><a href="pemsis-4-linear.html">4. Pemrograman linear</a><a href="pemsis-5-bulat.html">5. Bilangan bulat &amp; biner</a><a href="pemsis-6-heuristik.html">6. Heuristik &amp; metaheuristik</a><a href="pemsis-7-ssm.html">7. SSM &amp; multimetodologi</a><a href="pemsis-rumus.html">Kamus rumus &amp; simbol</a><a href="pemsis-uas.html" aria-current="page">Pembahasan UAS 2020 &amp; 2022</a><a href="pemsis-latihan.html">Latihan soal</a></div></nav>
+<div class="shell">
+  <details class="toc__wrap" open><summary>Daftar isi halaman</summary><aside class="toc"><div class="toc__title">Di halaman ini</div><nav id="toc" aria-label="Daftar isi"></nav></aside></details>
+  <main class="content" id="content">
+<div class="phero"><div class="phero__eyebrow">Pemodelan Sistem · Soal UAS tahun sebelumnya</div><h1>Pembahasan UAS Pemodelan Sistem 2020 &amp; 2022</h1><p class="phero__lead">Mata kuliah ini mengajarkan <strong>satu alur berpikir</strong>, lalu memintanya dipakai pada kasus yang berbeda-beda: kemiskinan, pengiriman pasta cabai, pabrik kabinet, pabrik truk, dermaga kapal. Kalau alurnya sudah terpegang, semua soal terasa mirip.</p><div class="phero__meta"><span class="chip"><strong>8 soal</strong> dari dua tahun</span><span class="chip"><strong>8 diagram</strong> siap ditiru</span><span class="chip"><strong>1 koreksi</strong> penting di PINECAMP</span></div></div>
+<h2 id="alur-berpikir">Alur berpikir yang dipakai di semua soal</h2>
+
+    <div class="analogi">
+      <b>Bayangkan Anda dokter.</b> Pasien datang mengeluh pusing. Anda tidak langsung memberi obat.
+      Urutannya: (1) dengarkan dan gambarkan keluhannya, (2) tentukan bagian tubuh mana yang
+      akan ditangani, (3) rumuskan diagnosisnya, (4) buat model/perkiraan tentang sebab-akibatnya,
+      (5) baru tentukan tindakan. Mata kuliah ini mengajarkan hal yang sama, tetapi
+      “pasiennya” berupa organisasi atau masyarakat.
+    </div>
+
+    <div class="flow">
+      <span class="step">1. Gambarkan situasi masalah<br><em>rich picture</em></span>
+      <span class="arr">→</span>
+      <span class="step">2. Rumuskan masalah<br><em>6 elemen</em></span>
+      <span class="arr">→</span>
+      <span class="step">3. Tentukan sistem relevan<br><em>CATWOE</em></span>
+      <span class="arr">→</span>
+      <span class="step">4. Model konseptual<br><em>CLD / input-output / influence</em></span>
+      <span class="arr">→</span>
+      <span class="step hi">5. Model matematis &amp; solusi<br><em>LP / antrean / DP</em></span>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Kenapa urutannya penting</div>
+      <p style="margin-bottom:0">
+        Kesalahan paling mahal dalam pemecahan masalah bukan salah hitung, melainkan
+        <strong>menghitung masalah yang salah</strong>. Empat langkah pertama memastikan kita
+        menghitung hal yang benar. Di ujian, empat langkah pertama inilah yang paling sering
+        ditanya — dan paling sering dijawab seadanya.
+      </p>
+    </div>
+
+    <h3 id="enam-elemen-masalah">Enam elemen masalah — hafalkan ini</h3>
+
+    <p>
+      Hampir setiap soal Pemsis meminta “sebutkan 6 elemen masalahnya”. Ini poin gratis
+      kalau Anda tahu polanya. Isinya selalu enam baris berikut:
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Elemen</th><th>Pertanyaan penuntun</th><th>Bentuk jawabannya</th></tr></thead>
+        <tbody>
+          <tr><th>Decision maker</th><td>Siapa yang <em>berwenang</em> memutuskan?</td><td>Sebuah <strong>jabatan</strong> (manajer X, kepala divisi Y) — bukan perusahaan, bukan orang banyak.</td></tr>
+          <tr><th>Objective</th><td>Apa yang ingin dicapai?</td><td>Kalimat <strong>“me-…-kan”</strong>: meminimumkan biaya, memaksimumkan laba.</td></tr>
+          <tr><th>Performance measure</th><td>Dengan angka apa keberhasilan diukur?</td><td>Sebuah <strong>besaran terukur</strong>: total biaya (Rp), laba (Rp/minggu), waktu tunggu (jam).</td></tr>
+          <tr><th>Decision criterion</th><td>Angka itu mau diapakan?</td><td><strong>Arah</strong>-nya: minimum / maksimum / tidak melebihi batas tertentu.</td></tr>
+          <tr><th>Alternative course of action</th><td>Apa yang boleh diubah?</td><td><strong>Variabel keputusan</strong>: banyaknya truk, jumlah unit produksi, jumlah dermaga.</td></tr>
+          <tr><th>Context</th><td>Di mana batas perhatiannya?</td><td><strong>NSoI</strong> (yang ditangani langsung) dan <strong>WSoI</strong> (lingkungan yang lebih luas).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Beda “objective”, “performance measure”, dan “decision criterion”</div>
+      <p style="margin-bottom:0">
+        Ini tiga hal yang paling sering tertukar. Bedanya begini:
+        <strong>objective</strong> = niatnya (“menghemat biaya kirim”),
+        <strong>performance measure</strong> = alat ukurnya (“total biaya kirim per tahun dalam rupiah”),
+        <strong>decision criterion</strong> = aturan memilihnya (“pilih yang totalnya paling kecil”).
+        Niat → alat ukur → aturan memilih.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="uas-2020">UAS 2020</h2>
+
+    <h2 id="2020-soal-1-berpikir-sistem">Soal 1 (2020) — Apa itu berpikir sistem?</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p style="margin-bottom:0">
+        (a) Jelaskan apa yang dimaksud dengan berpikir sistem (<em>systems thinking</em>)!<br>
+        (b) Bagaimana penerapannya dalam pemecahan masalah?<br>
+        (c) Apa manfaat penerapan berpikir sistem dalam pemecahan masalah?
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Soal teori murni. Yang diuji: apakah Anda bisa
+      menjelaskan cara pandang “sistem” dengan kalimat sendiri, menyebut langkah-langkahnya
+      berurutan, dan mengatakan kapan cara pandang ini berguna.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi kemacetan.</b> Jalan di depan sekolah macet setiap pagi.
+      <em>Cara pandang biasa:</em> “jalannya terlalu sempit, lebarkan saja.”
+      <em>Cara pandang sistem:</em> jalan itu bagian dari sesuatu yang lebih besar — jam masuk sekolah,
+      kebiasaan orang tua mengantar, ketiadaan angkutan sekolah, letak gerbang, parkir liar.
+      Melebarkan jalan mungkin malah membuat lebih banyak orang membawa mobil, sehingga
+      setahun kemudian macet lagi — bahkan lebih parah. Berpikir sistem adalah kebiasaan
+      <strong>melihat jaring-jaringnya dulu</strong> sebelum menarik satu helai.
+    </div>
+
+    <h3 id="s1-2020-jawaban-a">Jawaban (a) — Pengertiannya</h3>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (a)</div>
+      <p>
+        <strong>Berpikir sistem adalah cara pandang yang melihat suatu hal bukan sebagai benda
+        yang berdiri sendiri, melainkan sebagai bagian dari sebuah sistem</strong> — yaitu kumpulan
+        unsur yang saling terhubung, saling memengaruhi, dan bersama-sama menghasilkan perilaku
+        yang tidak dimiliki oleh unsur-unsurnya secara terpisah.
+      </p>
+      <p style="margin-bottom:0">Tiga ciri yang membedakannya dari cara pandang biasa:</p>
+      <ul style="margin-bottom:0">
+        <li><strong>Memandang keseluruhan, bukan potongan.</strong> Yang diperhatikan bukan hanya
+          unsur-unsurnya, tetapi terutama <em>hubungan</em> di antara unsur-unsur itu.</li>
+        <li><strong>Menyadari adanya batas yang kita pilih sendiri.</strong> Garis antara “yang kita
+          urus” dan “yang kita anggap lingkungan” bukan pemberian alam — kita yang menetapkannya,
+          dan pilihan itu menentukan solusi apa yang mungkin muncul.</li>
+        <li><strong>Mengakui adanya banyak sudut pandang.</strong> Satu situasi yang sama dapat
+          dibaca sangat berbeda oleh pihak yang berbeda, dan semuanya sah.</li>
+      </ul>
+    </div>
+
+    <h3 id="s1-2020-jawaban-b">Jawaban (b) — Cara menerapkannya</h3>
+
+    <p>Penerapannya berbentuk siklus — bukan garis lurus sekali jalan:</p>
+
+    <ol class="steps">
+      <li><strong>Pahami dan gambarkan situasi masalah.</strong>
+        Identifikasi pihak-pihak yang terlibat, kepentingan masing-masing, dan bagaimana mereka
+        saling memengaruhi. Alat yang lazim: <em>rich picture</em>. Pada tahap ini belum ada
+        “masalah” yang dirumuskan — baru <em>situasi</em> yang berantakan.</li>
+      <li><strong>Tetapkan sistem relevan.</strong>
+        Dari situasi yang luas itu, pilih bagian mana yang akan ditangani. Di sini ditentukan
+        NSoI (<em>narrow system of interest</em>, yang digarap langsung) dan WSoI
+        (<em>wider system of interest</em>, lingkungan yang ikut terpengaruh). Alat: CATWOE.</li>
+      <li><strong>Rumuskan masalahnya.</strong>
+        Nyatakan enam elemen masalah: siapa pengambil keputusan, apa tujuannya, apa ukuran kinerjanya,
+        apa kriteria memilihnya, apa saja yang boleh diubah, dan apa konteksnya.</li>
+      <li><strong>Bangun model konseptual.</strong>
+        Gambarkan sebab-akibatnya dalam bentuk yang bisa diperiksa orang lain:
+        <em>causal loop diagram</em>, model input-output, atau <em>influence diagram</em>.</li>
+      <li><strong>Uji model terhadap dunia nyata.</strong>
+        Bandingkan perilaku model dengan kenyataan yang diketahui. Jika belum cocok, perbaiki
+        modelnya dan ulangi — bukan memaksakan kenyataan agar cocok dengan model.</li>
+      <li><strong>Cari perubahan yang layak dan diinginkan.</strong>
+        Dari model yang sudah dipercaya, turunkan model matematis bila perlu, lalu cari
+        perubahan yang <em>mungkin dilakukan</em> (layak secara teknis dan politis) sekaligus
+        <em>benar-benar memperbaiki keadaan</em>.</li>
+      <li><strong>Terapkan, lalu pantau.</strong>
+        Jalankan perubahannya, amati akibatnya, dan kembali ke langkah 1 bila situasinya bergeser.</li>
+    </ol>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · dua kata yang harus muncul di jawaban (b)</div>
+      <p style="margin-bottom:0">
+        <strong>“Iteratif”</strong> dan <strong>“batas sistem”</strong>. Jawaban yang hanya
+        menyebut langkah 1→7 sebagai garis lurus kehilangan inti berpikir sistem: modelnya
+        selalu diuji ulang, dan batas sistemnya bisa digeser bila ternyata terlalu sempit.
+      </p>
+    </div>
+
+    <h3 id="s1-2020-jawaban-c">Jawaban (c) — Manfaatnya</h3>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (c)</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Mencegah solusi yang justru memperburuk keadaan.</strong> Karena rantai
+          sebab-akibatnya digambar lebih dulu, akibat samping dan akibat jangka panjang
+          terlihat sebelum keputusan diambil.</li>
+        <li><strong>Menemukan titik yang paling berpengaruh (<em>leverage point</em>).</strong>
+          Dalam sistem yang rumit, tindakan kecil di tempat yang tepat sering jauh lebih
+          ampuh daripada tindakan besar di tempat yang salah.</li>
+        <li><strong>Menampung perbedaan kepentingan.</strong> Karena sudut pandang setiap pihak
+          dipetakan secara terbuka, solusinya lebih mungkin diterima bersama — bukan
+          dipaksakan oleh satu pihak.</li>
+        <li><strong>Membuat asumsi menjadi terlihat.</strong> Model yang digambar bisa
+          diperdebatkan dan diperbaiki; asumsi yang hanya ada di kepala tidak bisa.</li>
+        <li><strong>Berguna justru pada masalah yang paling sulit</strong> — yaitu masalah dengan
+          saling-ketergantungan tinggi, tujuan yang berbenturan, dan banyak pemangku kepentingan,
+          di mana pendekatan satu-rumus-satu-jawaban selalu gagal.</li>
+      </ol>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Satu contoh singkat akan menaikkan nilai jawaban ini</div>
+      <p style="margin-bottom:0">
+        Jawaban teori terasa jauh lebih kuat kalau ditutup dengan satu contoh dua baris. Misalnya:
+        <em>“Pelebaran jalan untuk mengatasi kemacetan sering gagal karena menaikkan jumlah
+        pengguna mobil (induced demand); berpikir sistem akan menemukan hal ini lebih dulu
+        melalui causal loop diagram, lalu mengarahkan intervensi ke jam sekolah atau angkutan
+        bersama.”</em>
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="2020-soal-2-lingkaran-setan-kemiskinan">Soal 2 (2020) — Lingkaran setan kemiskinan</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Banyak negara berkembang terjebak dalam <strong>lingkaran setan kemiskinan</strong>
+        (<em>vicious circle of poverty</em>) yang menghambat kemajuan ekonomi. Reitsma dan
+        Kleinpenning (1985) menggambarkannya sebagai lingkaran yang terdiri atas
+        <strong>4 sub-lingkaran yang saling mengunci</strong>: (a) <em>low income</em>,
+        (b) <em>high population growth</em>, (c) <em>poor nutrition</em>, dan (d) <em>poor housing</em>.
+      </p>
+      <p style="margin-bottom:0">
+        (a) Gunakan <em>tools</em> yang telah saudara pelajari untuk menggambarkan situasi
+            permasalahan dalam kasus lingkaran setan kemiskinan tersebut, khususnya di Indonesia!<br>
+        (b) Pilih satu sub-lingkaran yang ingin diselesaikan lebih dahulu, formulasikan masalahnya,
+            dan sebutkan 6 elemen masalahnya!<br>
+        (c) Deskripsikan sistem relevan yang terkait dengan permasalahan tersebut!<br>
+        (d) Intervensi apa yang dapat dilakukan pada sistem relevan tersebut untuk memutus
+            sub-lingkaran yang dipilih? Intervensi harus didasarkan pada model yang menjelaskan
+            dampaknya secara komprehensif. Berikan ilustrasi kuantitatifnya!
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Kemiskinan itu berputar: miskin → tidak bisa sekolah →
+      tidak dapat kerja bagus → tetap miskin. Soal ini meminta Anda: (a) menggambar putaran itu,
+      (b) memilih satu titik untuk ditangani, (c) menjelaskan sistem apa yang akan Anda garap,
+      (d) mengusulkan cara memutus putarannya — lengkap dengan hitungan angka.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi roda yang terjebak di lumpur.</b> Semakin roda berputar, semakin dalam ia
+      menggali kubangannya sendiri, sehingga semakin sulit keluar — dan ini membuatnya berputar
+      lebih keras lagi. Inilah <em>lingkaran yang memperkuat</em>. Untuk keluar, Anda tidak boleh
+      menambah gas; Anda harus <strong>memasukkan sesuatu dari luar</strong> — papan, batu, atau
+      tarikan dari mobil lain. Beasiswa dan pelatihan gratis adalah “papan” itu.
+    </div>
+
+    <h3 id="s2-2020-jawaban-a">Jawaban (a) — Menggambarkan situasi masalah</h3>
+
+    <p>
+      Alat yang tepat untuk tahap ini ada dua, dan keduanya sebaiknya dipakai:
+      <strong>rich picture</strong> untuk menangkap keruwetan dan kepentingan yang berbenturan,
+      lalu <strong>causal loop diagram</strong> untuk menunjukkan putaran sebab-akibatnya.
+    </p>
+
+    <div class="box box--inti">
+      <div class="box__t">Isi wajib sebuah rich picture</div>
+      <p>
+        Rich picture digambar dengan tangan, sengaja informal, dan tidak punya aturan baku.
+        Tetapi pemeriksa mencari lima hal berikut. Pastikan kelimanya ada:
+      </p>
+      <ol style="margin-bottom:0">
+        <li><strong>Pelaku-pelakunya,</strong> digambar sebagai orang/lembaga: keluarga miskin,
+          sekolah, lembaga pelatihan, perusahaan pencari tenaga kerja, pemerintah daerah,
+          bank/pemberi pinjaman, pemilik rumah kontrakan.</li>
+        <li><strong>Isi kepala mereka,</strong> dalam balon pikiran:
+          keluarga → <em>“anak saya lebih berguna bekerja daripada sekolah”</em>;
+          perusahaan → <em>“tidak ada pelamar yang terampil”</em>;
+          pemerintah → <em>“anggaran bantuan sudah besar, kenapa angkanya tidak turun?”</em></li>
+        <li><strong>Hubungan dan arus</strong> di antara mereka: arus uang, arus tenaga kerja,
+          arus bantuan sosial.</li>
+        <li><strong>Titik-titik konflik,</strong> ditandai simbol petir/silang:
+          biaya pelatihan vs daya beli; kebutuhan uang sekarang vs manfaat pendidikan nanti;
+          upah minimum vs kemampuan usaha kecil.</li>
+        <li><strong>Struktur yang melingkupi:</strong> harga pangan, sewa rumah, suku bunga,
+          ketersediaan angkutan ke tempat kerja.</li>
+      </ol>
+    </div>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 760 330" role="img" aria-label="Peta pelaku dan hubungan dalam situasi kemiskinan">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g class="tx" text-anchor="middle">
+          <rect class="nd-r" x="20"  y="130" width="150" height="62" rx="10"></rect>
+          <text x="95" y="155">Keluarga</text><text x="95" y="172">berpenghasilan rendah</text>
+
+          <rect class="nd" x="235" y="24"  width="150" height="56" rx="10"></rect>
+          <text x="310" y="48">Sekolah &amp;</text><text x="310" y="65">lembaga pelatihan</text>
+
+          <rect class="nd" x="235" y="240" width="150" height="56" rx="10"></rect>
+          <text x="310" y="264">Pemerintah</text><text x="310" y="281">daerah</text>
+
+          <rect class="nd-b" x="450" y="130" width="150" height="62" rx="10"></rect>
+          <text x="525" y="155">Perusahaan</text><text x="525" y="172">pencari tenaga kerja</text>
+
+          <rect class="nd" x="620" y="24"  width="130" height="56" rx="10"></rect>
+          <text x="685" y="48">Pemberi</text><text x="685" y="65">pinjaman</text>
+
+          <rect class="nd" x="620" y="240" width="130" height="56" rx="10"></rect>
+          <text x="685" y="264">Pemilik</text><text x="685" y="281">rumah kontrakan</text>
+        </g>
+        <g color="var(--ink-3)">
+          <path class="ln" marker-end="url(#ah)" d="M160 128 Q200 90 233 70"></path>
+          <path class="ln" marker-end="url(#ah)" d="M233 60 Q200 110 168 134" opacity=".5"></path>
+          <path class="ln" marker-end="url(#ah)" d="M387 60 Q450 95 495 128"></path>
+          <path class="ln" marker-end="url(#ah)" d="M450 170 L172 170"></path>
+          <path class="ln" marker-end="url(#ah)" d="M310 238 L310 82"></path>
+          <path class="ln" marker-end="url(#ah)" d="M160 185 Q210 250 233 262"></path>
+          <path class="ln" marker-end="url(#ah)" d="M618 62 Q580 100 560 128"></path>
+          <path class="ln" marker-end="url(#ah)" d="M618 262 Q520 240 172 190"></path>
+        </g>
+        <g class="tx-s" text-anchor="middle">
+          <text x="176" y="96">biaya sekolah</text>
+          <text x="455" y="86">lulusan terampil</text>
+          <text x="310" y="160">upah (rendah bila tak terampil)</text>
+          <text x="176" y="258">bantuan sosial</text>
+          <text x="630" y="110">kredit modal</text>
+          <text x="400" y="222">sewa &amp; harga pangan</text>
+        </g>
+        <g>
+          <text x="208" y="118" class="sg sg-n" text-anchor="middle">⚡</text>
+          <text x="405" y="196" class="sg sg-n" text-anchor="middle">⚡</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        <b>Rangka rich picture.</b> Di ujian gambar ini dibuat dengan tangan dan diberi balon
+        pikiran tiap pelaku. Simbol ⚡ menandai titik konflik: biaya pendidikan vs daya beli,
+        dan tuntutan keterampilan vs upah yang ditawarkan.
+      </div>
+    </div>
+
+    <p>
+      Setelah pelaku-pelakunya terpetakan, barulah putarannya digambar. Di bawah ini satu
+      sub-lingkaran <em>low income</em> yang akan dipakai sepanjang jawaban:
+    </p>
+
+    <div class="fig">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Causal loop diagram lingkaran kemiskinan sebelum intervensi">
+        <defs>
+          <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g color="var(--rose)">
+          <path class="ln-r" marker-end="url(#ah2)" d="M215 54 L475 54"></path>
+          <path class="ln-r" marker-end="url(#ah2)" d="M570 82 L570 218"></path>
+          <path class="ln-r" marker-end="url(#ah2)" d="M475 246 L215 246"></path>
+          <path class="ln-r" marker-end="url(#ah2)" d="M130 218 L130 82"></path>
+        </g>
+        <g class="tx" text-anchor="middle">
+          <rect class="nd-r" x="40"  y="28"  width="175" height="52" rx="10"></rect>
+          <text x="127" y="59">Tingkat kemiskinan</text>
+          <rect class="nd" x="475" y="28"  width="175" height="52" rx="10"></rect>
+          <text x="562" y="59">Tingkat pendidikan</text>
+          <rect class="nd" x="475" y="220" width="175" height="52" rx="10"></rect>
+          <text x="562" y="251">Peluang kerja</text>
+          <rect class="nd" x="40"  y="220" width="175" height="52" rx="10"></rect>
+          <text x="127" y="251">Tingkat penghasilan</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="345" y="42" class="sg sg-n">−</text>
+          <text x="588" y="155" class="sg sg-p">+</text>
+          <text x="345" y="268" class="sg sg-p">+</text>
+          <text x="112" y="155" class="sg sg-n">−</text>
+        </g>
+        <circle cx="345" cy="150" r="34" fill="none" stroke="var(--rose)" stroke-width="1.6" stroke-dasharray="4 4"></circle>
+        <text x="345" y="147" class="lbl" text-anchor="middle" fill="var(--rose)">R</text>
+        <text x="345" y="163" class="tx-s" text-anchor="middle">memperkuat</text>
+      </svg>
+      <div class="fig__cap">
+        <b>Sub-lingkaran <em>low income</em> sebelum intervensi.</b>
+        Banyaknya tanda minus = <b>2 (genap)</b> → lingkaran <b>reinforcing</b>: sekali berputar,
+        keadaan makin memburuk dengan sendirinya.
+      </div>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Aturan tanda dan jenis lingkaran — ini sering keluar</div>
+      <ul>
+        <li><strong>Panah bertanda +</strong> berarti searah: A naik → B naik, A turun → B turun.</li>
+        <li><strong>Panah bertanda −</strong> berarti berlawanan: A naik → B turun.</li>
+      </ul>
+      <p style="margin-bottom:0">
+        Lalu hitung jumlah tanda minus dalam satu putaran penuh:
+        <strong>genap (termasuk nol) → reinforcing (R)</strong>, keadaan menggelinding makin jauh;
+        <strong>ganjil → balancing (B)</strong>, keadaan menarik dirinya kembali ke titik seimbang.
+        Lingkaran setan kemiskinan selalu bertanda minus genap — itulah sebabnya ia disebut “setan”.
+      </p>
+    </div>
+
+    <p>Cara membacanya, satu panah pada satu waktu:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Panah</th><th>Tanda</th><th>Bacaan dalam bahasa sehari-hari</th></tr></thead>
+        <tbody>
+          <tr><td>Kemiskinan → Pendidikan</td><td class="bad">−</td><td>Makin miskin, makin sulit melanjutkan sekolah: uangnya dibutuhkan hari ini, bukan untuk sepuluh tahun lagi.</td></tr>
+          <tr><td>Pendidikan → Peluang kerja</td><td class="opt">+</td><td>Makin rendah pendidikan/keterampilan, makin sedikit lowongan yang bisa dimasuki.</td></tr>
+          <tr><td>Peluang kerja → Penghasilan</td><td class="opt">+</td><td>Makin sedikit peluang, makin rendah penghasilan yang diterima.</td></tr>
+          <tr><td>Penghasilan → Kemiskinan</td><td class="bad">−</td><td>Makin rendah penghasilan, makin tinggi tingkat kemiskinan. Putarannya tertutup.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s2-2020-jawaban-b">Jawaban (b) — Memilih sub-lingkaran dan merumuskan masalahnya</h3>
+
+    <p>
+      Sub-lingkaran yang dipilih: <strong>(a) low income</strong>, dengan titik serang yang
+      paling konkret yaitu <strong>rendahnya akses pendidikan dan pelatihan keterampilan</strong>.
+    </p>
+
+    <div class="box box--tips">
+      <div class="box__t">Kenapa memilih titik ini?</div>
+      <p style="margin-bottom:0">
+        Karena di sinilah ada pihak yang <strong>benar-benar punya wewenang bertindak</strong>
+        dan hasilnya <strong>dapat diukur dalam hitungan bulan</strong>. Memilih
+        “pertumbuhan penduduk” atau “gizi buruk” juga sah, tetapi pengambil keputusannya
+        menjadi kabur dan dampaknya baru terukur dalam belasan tahun. Di ujian, pilihlah
+        sub-lingkaran yang membuat <em>decision maker</em>-nya jelas — jawaban Anda akan
+        otomatis lebih tajam.
+      </p>
+    </div>
+
+    <p><strong>Rumusan masalahnya:</strong> sebuah lembaga pendidikan dan pelatihan ingin
+      membantu warga berpenghasilan rendah memperoleh pekerjaan yang layak, tetapi calon peserta
+      yang paling membutuhkan justru tidak mampu membayar biaya pelatihan di muka. Sementara itu,
+      perusahaan di wilayah yang sama kekurangan tenaga kerja terampil. Masalahnya:
+      <em>skema akses apa yang harus dibuka agar kedua kebutuhan ini bertemu?</em></p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Enam elemen masalah.</caption>
+        <thead><tr><th>Elemen</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><th>Decision maker</th><td>Kepala lembaga pendidikan/pelatihan keterampilan di wilayah tersebut</td></tr>
+          <tr><th>Objective</th><td>Membantu warga berpenghasilan rendah memperoleh pekerjaan yang layak dan memadai</td></tr>
+          <tr><th>Performance measure</th><td>Besaran gaji bulanan yang diterima lulusan, dan persentase lulusan yang terserap kerja dalam 6 bulan</td></tr>
+          <tr><th>Decision criterion</th><td>Gaji lulusan tidak kurang dari upah minimum regional, dan penyerapan kerja dimaksimumkan dengan anggaran yang tersedia</td></tr>
+          <tr><th>Alternative course of action</th><td>Pilihan skema pembiayaan akses: (1) beasiswa penuh, (2) penundaan biaya yang dibayar setelah bekerja, (3) subsidi bersama dengan perusahaan mitra, (4) tetap bayar di muka (keadaan sekarang) — beserta kuota peserta tiap skema</td></tr>
+          <tr><th>Context</th><td><strong>NSoI:</strong> satu lembaga pendidikan/pelatihan beserta program dan peserta didiknya.<br><strong>WSoI:</strong> interaksi lembaga itu dengan perusahaan mitra, pemerintah daerah, dan masyarakat berpenghasilan rendah di wilayah tersebut.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s2-2020-jawaban-c">Jawaban (c) — Sistem relevan lewat CATWOE</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">CATWOE itu apa, sebenarnya?</div>
+      <p style="margin-bottom:0">
+        Enam pertanyaan untuk memastikan sebuah “sistem” didefinisikan dengan lengkap:
+        <strong>C</strong>ustomer (siapa yang terkena akibatnya),
+        <strong>A</strong>ctor (siapa yang menjalankan),
+        <strong>T</strong>ransformation (apa yang diubah — <em>masukan menjadi keluaran</em>),
+        <strong>W</strong>orldview (keyakinan yang membuat sistem ini dianggap masuk akal),
+        <strong>O</strong>wner (siapa yang bisa menghentikannya),
+        <strong>E</strong>nvironment (apa yang tidak bisa diubah oleh sistem).
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Unsur</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><th>Customer</th><td>Warga berpenghasilan rendah yang menjadi peserta; secara tidak langsung juga perusahaan mitra yang memperoleh tenaga terampil</td></tr>
+          <tr><th>Actor</th><td>Pengelola program dan instruktur lembaga pelatihan</td></tr>
+          <tr><th>Transformation</th><td><strong>Warga tak terampil dan tak mampu membayar di muka → warga terampil dan bekerja dengan upah di atas UMR</strong>, melalui pelatihan dengan skema pembiayaan tertunda</td></tr>
+          <tr><th>Worldview</th><td>Keterampilan yang terbukti dibutuhkan pasar kerja adalah jalan keluar paling cepat dari kemiskinan, dan hambatan utamanya bukan kemauan melainkan uang di muka</td></tr>
+          <tr><th>Owner</th><td>Kepala/yayasan lembaga pendidikan dan pelatihan (pihak yang berwenang menghentikan program)</td></tr>
+          <tr><th>Environment</th><td>Upah minimum regional, kondisi pasar kerja setempat, regulasi pelatihan dan ketenagakerjaan, tingkat bunga, serta daya beli masyarakat — semuanya di luar kendali sistem</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (c) — pernyataan sistem relevan</div>
+      <p style="margin-bottom:0">
+        “Sebuah sistem yang dimiliki oleh yayasan dan dijalankan oleh pengelola lembaga
+        pendidikan/pelatihan, yang <strong>mengubah warga berpenghasilan rendah tanpa keterampilan
+        menjadi tenaga kerja terampil yang bekerja dengan upah di atas UMR</strong>, melalui
+        pelatihan dengan skema pembiayaan tertunda atau beasiswa, bagi warga berpenghasilan rendah
+        dan perusahaan mitra, dengan keyakinan bahwa hambatan utama adalah ketiadaan biaya di muka,
+        dan di dalam lingkungan upah minimum, pasar kerja setempat, serta regulasi ketenagakerjaan
+        yang tidak dapat diubah oleh sistem.”
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Pola kalimat sistem relevan yang selalu diterima</div>
+      <p style="margin-bottom:0" class="dl">
+        “Sebuah sistem yang <strong>dimiliki oleh</strong> [O] dan <strong>dijalankan oleh</strong> [A]
+        untuk <strong>mengubah</strong> [T: dari apa → menjadi apa] <strong>bagi</strong> [C],
+        <strong>dengan keyakinan bahwa</strong> [W], <strong>di dalam lingkungan</strong> [E].”
+        Hafalkan kerangka ini, lalu tinggal diisi.
+      </p>
+    </div>
+
+    <h3 id="s2-2020-jawaban-d">Jawaban (d) — Intervensi, modelnya, dan hitungannya</h3>
+
+    <p>
+      Intervensi yang diusulkan: <strong>membuka akses pelatihan tanpa pembayaran di muka</strong>,
+      melalui beasiswa atau — yang lebih dapat dibiayai sendiri — <strong>skema penundaan biaya</strong>:
+      peserta dilatih dan dibantu mencari kerja terlebih dahulu, baru membayar biaya pelatihan
+      secara bertahap dari gajinya setelah bekerja.
+    </p>
+
+    <p>Inilah model yang menjelaskan mengapa intervensi itu bekerja:</p>
+
+    <div class="fig">
+      <svg viewBox="0 0 700 330" role="img" aria-label="Causal loop diagram setelah intervensi beasiswa atau penundaan biaya">
+        <defs>
+          <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g color="var(--green)">
+          <path class="ln-g" marker-end="url(#ah3)" d="M182 58 L278 58"></path>
+          <path class="ln-g" marker-end="url(#ah3)" d="M422 58 L518 58"></path>
+          <path class="ln-g" marker-end="url(#ah3)" d="M590 86 L590 246"></path>
+          <path class="ln-g" marker-end="url(#ah3)" d="M518 274 L182 274"></path>
+          <path class="ln-g" marker-end="url(#ah3)" d="M110 246 L110 86"></path>
+        </g>
+        <g class="tx" text-anchor="middle">
+          <rect class="nd-r" x="40"  y="32"  width="142" height="52" rx="10"></rect>
+          <text x="111" y="63">Kemiskinan</text>
+          <rect class="nd-g" x="278" y="32"  width="144" height="52" rx="10"></rect>
+          <text x="350" y="55">Akses beasiswa /</text><text x="350" y="71">penundaan biaya</text>
+          <rect class="nd" x="518" y="32"  width="142" height="52" rx="10"></rect>
+          <text x="589" y="63">Pendidikan</text>
+          <rect class="nd" x="518" y="248" width="142" height="52" rx="10"></rect>
+          <text x="589" y="279">Peluang kerja</text>
+          <rect class="nd" x="40"  y="248" width="142" height="52" rx="10"></rect>
+          <text x="111" y="279">Penghasilan</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="230" y="46" class="sg sg-p">+</text>
+          <text x="470" y="46" class="sg sg-p">+</text>
+          <text x="608" y="170" class="sg sg-p">+</text>
+          <text x="350" y="296" class="sg sg-p">+</text>
+          <text x="92" y="170" class="sg sg-n">−</text>
+        </g>
+        <circle cx="350" cy="166" r="34" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="4 4"></circle>
+        <text x="350" y="163" class="lbl" text-anchor="middle" fill="var(--green)">B</text>
+        <text x="350" y="179" class="tx-s" text-anchor="middle">menyeimbang</text>
+      </svg>
+      <div class="fig__cap">
+        <b>Setelah intervensi.</b> Panah langsung “kemiskinan → pendidikan” yang bertanda negatif
+        kini <b>dilangkahi</b>: justru karena miskin, seseorang memenuhi syarat beasiswa/penundaan biaya,
+        sehingga tetap bisa dilatih. Tanda minus dalam lingkaran tinggal <b>1 (ganjil)</b> →
+        lingkaran berubah menjadi <b>balancing</b>: ia kini meredam kemiskinan, bukan memperkuatnya.
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Sebelum intervensi</th><th>Sesudah intervensi</th></tr></thead>
+        <tbody>
+          <tr><th>Rantai sebab-akibat</th>
+              <td>Kemiskinan −→ Pendidikan +→ Peluang kerja +→ Penghasilan −→ Kemiskinan</td>
+              <td>Kemiskinan +→ Beasiswa +→ Pendidikan +→ Peluang kerja +→ Penghasilan −→ Kemiskinan</td></tr>
+          <tr><th>Jumlah tanda minus</th><td class="bad">2 (genap)</td><td class="opt">1 (ganjil)</td></tr>
+          <tr><th>Jenis lingkaran</th><td class="bad">Reinforcing (R)</td><td class="opt">Balancing (B)</td></tr>
+          <tr><th>Perilaku jangka panjang</th><td class="bad">Kemiskinan memperdalam dirinya sendiri</td><td class="opt">Kemiskinan menurun dan mencari titik seimbang baru</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Inilah inti jawaban (d), dalam satu kalimat</div>
+      <p style="margin-bottom:0">
+        Intervensi yang baik tidak menambah tenaga pada putaran yang ada, melainkan
+        <strong>mengubah tanda salah satu panahnya</strong> — sehingga lingkaran yang tadinya
+        memperkuat berubah menjadi menyeimbangkan. Di sini satu panah negatif
+        (“miskin → tak bisa sekolah”) diganti menjadi dua panah positif lewat skema pembiayaan.
+      </p>
+    </div>
+
+    <h4 id="s2-2020-ilustrasi-kuantitatif">Ilustrasi kuantitatif</h4>
+
+    <p>Ambil contoh pelatihan keterampilan pemrograman, dengan angka berikut:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Besaran</th><th class="num">Nilai</th></tr></thead>
+        <tbody>
+          <tr><td>Biaya pelatihan (3 bulan)</td><td class="num">Rp 20.000.000</td></tr>
+          <tr><td>Upah minimum regional</td><td class="num">Rp 3.000.000/bulan</td></tr>
+          <tr><td>Gaji lulusan di perusahaan mitra</td><td class="num">Rp 4.000.000/bulan</td></tr>
+          <tr><td>Kebutuhan hidup bulanan (diasumsikan setara UMR)</td><td class="num">Rp 3.000.000/bulan</td></tr>
+          <tr><td>Sisa yang dapat disisihkan untuk mengangsur</td><td class="num opt">Rp 1.000.000/bulan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol class="steps">
+      <li><strong>Lama pengembalian, cara sederhana (tanpa bunga).</strong>
+        <div class="fx" style="margin:.5rem 0">$$n = \frac{20{.}000{.}000}{1{.}000{.}000} = 20\ \text{bulan} \approx 1\ \text{tahun}\ 8\ \text{bulan}$$
+        <div class="fx__cap">20.000.000 = biaya pelatihan. 1.000.000 = sisa gaji per bulan, yaitu gaji 4.000.000 dikurangi kebutuhan hidup 3.000.000. Utang dibagi angsuran = berapa kali mengangsur.</div></div>
+      </li>
+      <li><strong>Lama pengembalian, cara lebih teliti (dengan bunga 12% per tahun = 1% per bulan).</strong>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">$P$</td><td data-l="Cara membaca">"pe", <em>principal</em> (pokok utang)</td><td data-l="Artinya">Biaya pelatihan yang dibayar belakangan</td><td data-l="Satuan">rupiah</td><td data-l="Di contoh ini">20.000.000</td></tr><tr><td data-l="Simbol">$A$</td><td data-l="Cara membaca">"a", angsuran</td><td data-l="Artinya">Yang dibayar setiap bulan</td><td data-l="Satuan">rupiah per bulan</td><td data-l="Di contoh ini">1.000.000</td></tr><tr><td data-l="Simbol">$i$</td><td data-l="Cara membaca">"i", <em>interest</em> (bunga)</td><td data-l="Artinya">Bunga <strong>per bulan</strong>, bukan per tahun</td><td data-l="Satuan">per bulan</td><td data-l="Di contoh ini">12% setahun ÷ 12 bulan = 1% = 0,01</td></tr><tr><td data-l="Simbol">$n$</td><td data-l="Cara membaca">"en"</td><td data-l="Artinya">Berapa kali mengangsur. <strong>Dicari</strong></td><td data-l="Satuan">bulan</td><td data-l="Di contoh ini">?</td></tr><tr><td data-l="Simbol">$\ln$</td><td data-l="Cara membaca">"el-en", logaritma natural</td><td data-l="Artinya">Tombol kalkulator untuk <strong>mencari pangkat</strong></td><td data-l="Satuan">—</td><td data-l="Di contoh ini">$\ln 1{,}25 = 0{,}2231$</td></tr></tbody></table></div></div>
+<p>Cara termudah memahaminya: ikuti sisa utangnya bulan demi bulan.</p>
+<div class="jelas jelas--hitung"><div class="jelas__t">Bulan demi bulan</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Bulan 1</td><td data-l="Hitungannya">$20.000.000 + 200.000 - 1.000.000 = 19.200.000$</td><td data-l="Angkanya dari mana">utang + bunga 1% − angsuran</td></tr><tr><td data-l="Yang dihitung">Bulan 2</td><td data-l="Hitungannya">$19.200.000 + 192.000 - 1.000.000 = 18.392.000$</td><td data-l="Angkanya dari mana">bunganya mengecil karena sisa utang mengecil</td></tr><tr><td data-l="Yang dihitung">Bulan 3 sampai 22</td><td data-l="Hitungannya">… sisa $422.700$</td><td data-l="Angkanya dari mana">diteruskan dengan cara yang sama</td></tr><tr><td data-l="Yang dihitung">Bulan 23</td><td data-l="Hitungannya">$422.700 + 4.227 = 426.927$</td><td data-l="Angkanya dari mana">angsuran terakhir, lalu <strong>lunas</strong></td></tr></tbody></table></div></div>
+<p>Menghitung 23 baris itu lama. Karena itu ada rumus cepatnya.</p>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Dari mana rumus cepatnya?</summary><div class="jelas__b"><ol><li>Uang Rp 1 juta yang baru diterima <strong>bulan depan</strong> nilainya hari ini kurang dari Rp 1 juta, karena uang hari ini bisa dibungakan 1%. Nilainya $\frac{1}{1{,}01}$ juta. Yang diterima dua bulan lagi nilainya $\frac{1}{1{,}01^2}$ juta, dan seterusnya.</li><li>Jumlahkan nilai hari ini dari semua angsuran, sebut $S$: $\;S = \frac{1}{1{,}01} + \frac{1}{1{,}01^2} + \dots + \frac{1}{1{,}01^n}$.</li><li>Kalikan $S$ dengan 1,01. Setiap suku maju satu tempat: $\;1{,}01\,S = 1 + \frac{1}{1{,}01} + \dots + \frac{1}{1{,}01^{n-1}}$.</li><li>Kurangkan baris 3 dengan baris 2. Hampir semuanya saling menghapus, tersisa $\;0{,}01\,S = 1 - \frac{1}{1{,}01^n}$.</li><li>Bagi dengan 0,01: $\;S = \dfrac{1 - (1{,}01)^{-n}}{0{,}01}$. Nilai ini harus menutup utang 20 juta. (Pangkat minus artinya "satu dibagi".)</li></ol></div></details>
+<div class="jelas jelas--hitung"><div class="jelas__t">Mencari n</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Samakan dengan utang</td><td data-l="Hitungannya">$\dfrac{1-(1{,}01)^{-n}}{0{,}01} = 20$</td><td data-l="Angkanya dari mana">utang 20 juta ÷ angsuran 1 juta = 20</td></tr><tr><td data-l="Yang dihitung">Kalikan 0,01</td><td data-l="Hitungannya">$1 - (1{,}01)^{-n} = 0{,}2$</td><td data-l="Angkanya dari mana">20 × 0,01</td></tr><tr><td data-l="Yang dihitung">Pindahkan</td><td data-l="Hitungannya">$(1{,}01)^{-n} = 0{,}8$</td><td data-l="Angkanya dari mana">1 − 0,2</td></tr><tr><td data-l="Yang dihitung">Balik pecahannya</td><td data-l="Hitungannya">$(1{,}01)^{n} = 1{,}25$</td><td data-l="Angkanya dari mana">1 ÷ 0,8</td></tr><tr><td data-l="Yang dihitung">Cari pangkatnya</td><td data-l="Hitungannya">$n = \dfrac{\ln 1{,}25}{\ln 1{,}01} = \dfrac{0{,}2231}{0{,}00995} = 22{,}4$</td><td data-l="Angkanya dari mana">"1,01 harus dipangkatkan berapa supaya menjadi 1,25?"</td></tr><tr><td data-l="Yang dihitung">Bulatkan <strong>ke atas</strong></td><td data-l="Hitungannya">$\mathbf{23}$ <strong>bulan</strong></td><td data-l="Angkanya dari mana">setelah bulan 22 utangnya belum habis</td></tr></tbody></table></div></div>
+        Jadi bunga hanya menambah sekitar 3 bulan — skemanya tetap masuk akal.
+      </li>
+      <li><strong>Manfaat bagi peserta.</strong> Tambahan penghasilan Rp 1 juta/bulan di atas UMR.
+        Setelah angsuran lunas pada bulan ke-23, seluruh tambahan itu menjadi milik peserta.
+        Dalam 10 tahun kerja (10 × 12 = 120 bulan): $120 \times \text{Rp }1\text{ juta} = \text{Rp }120\text{ juta}$
+        dibanding biaya Rp 20 juta — <strong>rasio manfaat-biaya sekitar 6 : 1</strong>.
+      </li>
+      <li><strong>Manfaat bagi lembaga.</strong> Biaya kembali penuh dalam ±2 tahun, sehingga
+        dana yang sama dapat diputar untuk angkatan berikutnya. Dengan dana awal Rp 200 juta
+        (10 peserta), setelah ±2 tahun dana itu melatih 10 peserta baru tanpa tambahan modal —
+        inilah yang membuat skema ini berkelanjutan, berbeda dari bantuan tunai sekali pakai.
+      </li>
+      <li><strong>Titik aman (kapan skema ini gagal).</strong> Skema hanya jalan bila
+        gaji lulusan melebihi kebutuhan hidup. Bila gaji turun ke Rp 3,5 juta, sisa angsuran
+        hanya Rp 500 ribu/bulan dan lama pengembalian melar menjadi
+        sekitar <strong>51 bulan</strong>. (Utang 20 juta ÷ angsuran 0,5 juta = 40. Dikali 0,01 = 0,4. Maka $n = \ln\frac{1}{1-0{,}4} \div \ln 1{,}01 = 0{,}5108 \div 0{,}00995 = 51{,}3$.) Jadi <strong>jaminan penempatan kerja
+        dengan gaji minimal Rp 4 juta adalah syarat mutlak</strong>, bukan pelengkap.
+      </li>
+    </ol>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (d) — ringkas</div>
+      <p style="margin-bottom:0">
+        <strong>Intervensi:</strong> buka akses pelatihan tanpa pembayaran di muka melalui
+        beasiswa atau skema penundaan biaya yang diangsur dari gaji setelah bekerja,
+        disertai kemitraan penempatan kerja dengan perusahaan.
+        <strong>Model:</strong> intervensi ini mengubah lingkaran dari reinforcing (2 tanda minus)
+        menjadi balancing (1 tanda minus), sehingga kemiskinan tidak lagi memperkuat dirinya.
+        <strong>Angka:</strong> biaya Rp 20 juta kembali dalam 20 bulan tanpa bunga atau
+        23 bulan dengan bunga 12%/tahun, memberi peserta tambahan Rp 1 juta/bulan
+        (manfaat-biaya ±6:1 dalam 10 tahun), dan membuat dana lembaga dapat diputar ulang
+        setiap ±2 tahun. Syarat kritisnya: gaji penempatan harus di atas kebutuhan hidup.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Menulis kata kerja di dalam kotak CLD.</strong> Isi kotak harus
+          <em>kata benda yang bisa naik-turun</em> (“tingkat pendidikan”), bukan
+          “meningkatkan pendidikan”. Kalau isinya kata kerja, tanda +/− jadi tak bermakna.</li>
+        <li><strong>Lupa menghitung tanda minus dan menyebut R atau B.</strong> Ini justru
+          inti penilaiannya.</li>
+        <li><strong>Intervensi tanpa model.</strong> Soal secara tegas meminta intervensi
+          “didasarkan pada model” — jawaban tanpa diagram sebelum-sesudah akan kehilangan poin besar.</li>
+        <li><strong>Lupa ilustrasi kuantitatif.</strong> Satu tabel angka sederhana sudah cukup;
+          yang fatal adalah tidak ada angka sama sekali.</li>
+        <li><strong>Decision maker diisi “pemerintah”.</strong> Terlalu luas dan tidak operasional.
+          Pilih satu jabatan yang benar-benar bisa memutuskan.</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2 id="2020-soal-3-agroindo">Soal 3 (2020) — Agroindo: beli truk sendiri atau sewa jasa kirim?</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli (diringkas)</div>
+      <p>
+        Agroindo mengolah cabe dan tomat menjadi pasta, lalu mengirimkannya ke pabrik saos
+        di beberapa kota. Ada <strong>3 alternatif pengiriman</strong>: (1) truk kontainer milik
+        sendiri, (2) jasa pengiriman pihak ketiga, (3) kombinasi keduanya.
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead><tr><th>Data</th><th class="num">Nilai</th></tr></thead>
+          <tbody>
+            <tr><td>Harga truk</td><td class="num">Rp 310 juta/unit, umur 12 tahun</td></tr>
+            <tr><td>Kapasitas angkut truk</td><td class="num">50 drum per perjalanan</td></tr>
+            <tr><td>Perjalanan pulang-pergi per tahun</td><td class="num">30 kali</td></tr>
+            <tr><td>Biaya transportasi truk</td><td class="num">Rp 500 ribu sekali jalan (termasuk kembali ke lokasi pertanian)</td></tr>
+            <tr><td>Biaya bongkar muat</td><td class="num">Rp 10 ribu per drum</td></tr>
+            <tr><td>Perawatan truk</td><td class="num">Rp 20 juta/unit/tahun</td></tr>
+            <tr><td>Harga drum plastik</td><td class="num">Rp 250 ribu/unit, kapasitas 20 kg, dipakai 40 kali, berat kosong 5 kg</td></tr>
+            <tr><td>Jasa pihak ketiga</td><td class="num">Rp 40 ribu per drum (drum kosong harus dikembalikan)</td></tr>
+            <tr><td>Tingkat diskon</td><td class="num">10% per tahun</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <caption>Kebutuhan pasokan (kg)</caption>
+          <thead><tr><th>Jenis</th><th class="num">Jan</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Apr</th><th class="num">Mei</th><th class="num">Jun</th><th class="num">Jul</th><th class="num">Agt</th><th class="num">Sep</th><th class="num">Okt</th><th class="num">Nov</th><th class="num">Des</th><th class="num">Total</th></tr></thead>
+          <tbody>
+            <tr><th>Pasta cabe</th><td class="num">800</td><td class="num">1000</td><td class="num">2000</td><td class="num">2500</td><td class="num">1500</td><td class="num">1200</td><td class="num">1500</td><td class="num">2100</td><td class="num">3100</td><td class="num">2800</td><td class="num">1800</td><td class="num">1800</td><td class="num">22.100</td></tr>
+            <tr><th>Pasta tomat</th><td class="num">1100</td><td class="num">1300</td><td class="num">2100</td><td class="num">1800</td><td class="num">1200</td><td class="num">1000</td><td class="num">1500</td><td class="num">2000</td><td class="num">2400</td><td class="num">2000</td><td class="num">1600</td><td class="num">1400</td><td class="num">19.400</td></tr>
+            <tr><th>Jumlah</th><td class="num">1900</td><td class="num">2300</td><td class="num">4100</td><td class="num">4300</td><td class="num">2700</td><td class="num">2200</td><td class="num">3000</td><td class="num">4100</td><td class="num">5500</td><td class="num">4800</td><td class="num">3400</td><td class="num">3200</td><td class="num opt">41.500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        (a) Formulasikan masalahnya dan sebutkan 6 elemen masalahnya.
+        (b) Deskripsikan sistem relevannya dan identifikasi aspek-aspeknya.
+        (c) Gambarkan sistem relevan dengan model input-output.
+        (d) Tentukan batasan sistem dan deskripsikan NSoI-nya.
+        (e) Alternatif mana yang sebaiknya dipakai, dan berapa biaya optimalnya?
+        (f) Bagaimana dampak perubahan harga drum?
+        (g) Bagaimana jika kapasitas truk menjadi 60 drum?
+        (h) Bagaimana jika tingkat diskon menjadi 20%?
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Pertanyaannya cuma satu: <strong>beli truk berapa
+      unit?</strong> Nol (serahkan semua ke jasa kirim), satu, dua, atau lebih. Truk punya biaya
+      besar di awal tapi murah per kilogram; jasa kirim tidak perlu modal tapi mahal per kilogram.
+      Kita tinggal menghitung total biaya untuk tiap pilihan dan memilih yang termurah.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi mobil vs ojek online.</b> Punya mobil sendiri: harus beli, bayar pajak, servis —
+      mahal sekali di awal, tapi kalau dipakai setiap hari, biaya per perjalanannya murah.
+      Pakai ojek: tidak perlu modal, tapi tiap perjalanan bayar penuh. Keputusannya bergantung pada
+      <em>seberapa sering Anda pergi</em>. Agroindo persis begitu, hanya satuannya kilogram pasta.
+    </div>
+
+    <h3 id="s3-2020-jawaban-a">Jawaban (a) — Enam elemen masalah</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Elemen</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><th>Decision maker</th><td>Manajer divisi pengiriman (logistik) Agroindo</td></tr>
+          <tr><th>Objective</th><td>Meminimumkan biaya pengiriman pasta cabe dan tomat ke pabrik-pabrik pengolahan, sambil tetap memenuhi seluruh permintaan bulanan</td></tr>
+          <tr><th>Performance measure</th><td>Total biaya pengiriman tahunan (dalam rupiah), yaitu biaya ekuivalen tahunan truk + biaya operasi truk + biaya jasa pihak ketiga</td></tr>
+          <tr><th>Decision criterion</th><td>Pilih kombinasi dengan total biaya tahunan terkecil, dengan syarat seluruh permintaan setiap bulan terkirim</td></tr>
+          <tr><th>Alternative course of action</th><td><strong>Banyaknya truk kontainer yang dibeli dan dioperasikan</strong> (0, 1, 2, …), dengan sisa volume otomatis diserahkan ke jasa pihak ketiga</td></tr>
+          <tr><th>Context</th><td><strong>NSoI:</strong> divisi pengiriman Agroindo.<br><strong>WSoI:</strong> perusahaan Agroindo secara keseluruhan, beserta pabrik-pabrik tujuan dan penyedia jasa pengiriman</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Kenapa variabel keputusannya “jumlah truk”, bukan “alternatif 1/2/3”?</div>
+      <p style="margin-bottom:0">
+        Karena alternatif 3 (kombinasi) sebenarnya mencakup alternatif 1 dan 2 sebagai kasus khusus.
+        Begitu kita menyatakan keputusannya sebagai “berapa truk”, maka
+        <strong>0 truk = alternatif 2</strong>, <strong>cukup truk untuk semua volume = alternatif 1</strong>,
+        dan di antaranya = alternatif 3. Satu variabel menggantikan tiga pilihan — ini langkah
+        pemodelan yang paling bernilai di soal ini.
+      </p>
+    </div>
+
+    <h3 id="s3-2020-jawaban-b">Jawaban (b) — Sistem relevan dan aspek-aspeknya</h3>
+
+    <div class="tablewrap">
+      <table>
+        <caption>CATWOE</caption>
+        <thead><tr><th>Unsur</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><th>Customer</th><td>Pabrik-pabrik pengolahan saos (penerima pasta), dan Agroindo sendiri sebagai penanggung biaya</td></tr>
+          <tr><th>Actor</th><td>Kepala dan staf divisi pengiriman Agroindo</td></tr>
+          <tr><th>Transformation</th><td><strong>Pasta cabe dan tomat di lokasi pertanian → pasta yang sudah berada di pabrik tujuan</strong>, dengan biaya terendah</td></tr>
+          <tr><th>Worldview</th><td>Biaya pengiriman dapat ditekan secara berarti dengan memilih perpaduan moda yang tepat, dan nilai uang pada waktu yang berbeda harus diperhitungkan (tingkat diskon)</td></tr>
+          <tr><th>Owner</th><td>Direksi/CEO Agroindo (yang berwenang menyetujui investasi truk)</td></tr>
+          <tr><th>Environment</th><td>Besarnya permintaan bulanan, harga truk dan drum, tarif jasa pihak ketiga, tingkat diskon, jarak dan kondisi jalan — semuanya di luar kendali divisi pengiriman</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Pernyataan sistem relevan</div>
+      <p style="margin-bottom:0">
+        “Sebuah sistem yang dimiliki oleh direksi Agroindo dan dijalankan oleh manajer divisi
+        pengiriman, yang <strong>memindahkan pasta cabe dan tomat dari lokasi pertanian ke
+        pabrik-pabrik pengolahan dengan biaya tahunan terendah</strong>, melalui penentuan banyaknya
+        truk kontainer yang dibeli dan dioperasikan serta pemanfaatan jasa pengiriman pihak ketiga
+        untuk sisanya, di dalam lingkungan permintaan bulanan, harga sarana, tarif jasa, dan
+        tingkat diskon yang tidak dapat dikendalikannya.”
+      </p>
+    </div>
+
+    <p>
+      Lalu “identifikasi aspek sistem” — maksudnya memilah setiap besaran berdasarkan dua
+      pertanyaan: <em>apakah ia dipengaruhi oleh sistem?</em> dan <em>apakah ia memengaruhi sistem?</em>
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Pemilahan aspek. Yang <strong>memengaruhi tetapi tidak dipengaruhi</strong> adalah input tak terkendali; yang <strong>saling memengaruhi</strong> adalah komponen sistem.</caption>
+        <thead><tr><th></th><th>Dipengaruhi oleh sistem</th><th>Tidak dipengaruhi oleh sistem</th></tr></thead>
+        <tbody>
+          <tr>
+            <th>Memengaruhi sistem</th>
+            <td><strong>Komponen sistem:</strong> banyaknya truk yang dioperasikan, banyaknya perjalanan per tahun, volume yang diangkut truk, volume yang diserahkan ke pihak ketiga, banyaknya drum yang beredar, biaya marginal tiap moda</td>
+            <td><strong>Input tak terkendali:</strong> permintaan bulanan, harga truk, umur truk, kapasitas angkut truk, harga drum, kapasitas dan umur pakai drum, tarif transportasi dan bongkar muat, biaya perawatan, tarif pihak ketiga, tingkat diskon</td>
+          </tr>
+          <tr>
+            <th>Tidak memengaruhi sistem</th>
+            <td><strong>Output:</strong> total biaya pengiriman tahunan, penghematan dibanding alternatif lain, tingkat pemanfaatan truk</td>
+            <td><strong>Di luar perhatian:</strong> berat drum kosong (tidak memengaruhi biaya pada rumusan ini), warna kemasan, merek truk</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s3-2020-jawaban-c">Jawaban (c) — Model input-output</h3>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 780 420" role="img" aria-label="Model input-output sistem pengiriman Agroindo">
+        <defs>
+          <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <rect class="nd-a" x="265" y="92" width="250" height="236" rx="14"></rect>
+        <text x="390" y="122" class="tx" text-anchor="middle" font-weight="700">Sistem pengiriman pasta</text>
+        <g class="tx-s" text-anchor="middle">
+          <text x="390" y="152">Komponen &amp; keterkaitannya:</text>
+          <text x="390" y="176">• banyaknya truk dioperasikan</text>
+          <text x="390" y="198">• jadwal &amp; jumlah perjalanan</text>
+          <text x="390" y="220">• pembagian volume truk / jasa</text>
+          <text x="390" y="242">• peredaran &amp; pemakaian drum</text>
+          <text x="390" y="264">• biaya marginal tiap moda</text>
+          <text x="390" y="296">(batas sistem = divisi pengiriman)</text>
+        </g>
+
+        <g class="tx" text-anchor="middle">
+          <rect class="nd-b" x="20" y="60" width="210" height="76" rx="10"></rect>
+          <text x="125" y="86" font-weight="600">Input terkendali</text>
+          <text x="125" y="108" class="tx-s">banyaknya truk yang dibeli</text>
+          <text x="125" y="126" class="tx-s">&amp; pembagian volume antar moda</text>
+
+          <rect class="nd" x="20" y="254" width="210" height="112" rx="10"></rect>
+          <text x="125" y="280" font-weight="600">Input tak terkendali</text>
+          <text x="125" y="302" class="tx-s">permintaan bulanan • harga truk</text>
+          <text x="125" y="320" class="tx-s">harga &amp; umur drum • tarif jasa</text>
+          <text x="125" y="338" class="tx-s">biaya perawatan • tingkat diskon</text>
+          <text x="125" y="356" class="tx-s">kapasitas angkut</text>
+
+          <rect class="nd-g" x="550" y="60" width="212" height="94" rx="10"></rect>
+          <text x="656" y="86" font-weight="600">Output diinginkan</text>
+          <text x="656" y="108" class="tx-s">seluruh permintaan terkirim</text>
+          <text x="656" y="126" class="tx-s">tepat waktu</text>
+          <text x="656" y="144" class="tx-s">total biaya tahunan minimum</text>
+
+          <rect class="nd-r" x="550" y="254" width="212" height="94" rx="10"></rect>
+          <text x="656" y="280" font-weight="600">Output tak diinginkan</text>
+          <text x="656" y="302" class="tx-s">beban biaya tetap truk</text>
+          <text x="656" y="320" class="tx-s">truk menganggur di luar musim</text>
+          <text x="656" y="338" class="tx-s">ketergantungan pada pihak ketiga</text>
+        </g>
+
+        <g color="var(--ink-3)">
+          <path class="ln" marker-end="url(#ah4)" d="M232 98 L262 110"></path>
+          <path class="ln" marker-end="url(#ah4)" d="M232 310 L262 298"></path>
+          <path class="ln" marker-end="url(#ah4)" d="M518 110 L548 100"></path>
+          <path class="ln" marker-end="url(#ah4)" d="M518 298 L548 308"></path>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        <b>Model input-output.</b> Yang membedakan model ini dari gambar kotak-panah biasa:
+        input dipisah menjadi <b>terkendali</b> (yang boleh kita putuskan) dan <b>tak terkendali</b>
+        (yang hanya bisa kita terima), sedangkan output dipisah menjadi <b>diinginkan</b> dan
+        <b>tak diinginkan</b>. Pemisahan inilah yang dinilai.
+      </div>
+    </div>
+
+    <h3 id="s3-2020-jawaban-d">Jawaban (d) — Batas sistem dan NSoI</h3>
+
+    <div class="box box--jawab">
+      <div class="box__t">Batas sistem</div>
+      <p><strong>Yang berada di dalam sistem</strong> (boleh diubah oleh pengambil keputusan):
+        jumlah truk yang dibeli dan dioperasikan, jadwal dan banyaknya perjalanan, pembagian volume
+        antara truk sendiri dan jasa pihak ketiga, serta pengelolaan peredaran drum.</p>
+      <p><strong>Yang berada di luar sistem</strong> (hanya diterima sebagai keadaan):
+        besarnya permintaan bulanan dari pabrik, harga truk dan drum, tarif jasa pengiriman,
+        tingkat diskon, serta kebijakan produksi pasta di hulu.</p>
+      <p style="margin-bottom:0"><strong>NSoI:</strong> divisi pengiriman Agroindo, yang bertugas
+        memindahkan pasta cabe dan tomat dari lokasi pertanian ke pabrik-pabrik pengolahan dengan
+        memilih banyaknya truk yang dioperasikan serta memanfaatkan jasa pihak ketiga, dengan tujuan
+        meminimumkan total biaya pengiriman tahunan.
+        <strong>WSoI:</strong> Agroindo sebagai perusahaan, karena keputusan membeli truk
+        memengaruhi arus kas dan keputusan investasi perusahaan secara keseluruhan.</p>
+    </div>
+
+    <h3 id="s3-2020-jawaban-e">Jawaban (e) — Hitungan: alternatif mana yang termurah?</h3>
+
+    <p>
+      Teknik yang dipakai adalah <strong>incremental analysis</strong>: tambahkan truk
+      <em>satu per satu</em>, dan setiap kali tanyakan — “apakah tambahan truk ini lebih murah
+      daripada menyerahkan volume yang sama ke pihak ketiga?”. Berhenti saat jawabannya tidak.
+    </p>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">$c_{\text{jasa}}$</td><td data-l="Cara membaca">"ce jasa", dari <em>cost</em> (ongkos)</td><td data-l="Artinya">Ongkos mengirim <strong>1 kg</strong> lewat jasa pihak ketiga</td><td data-l="Satuan">Rp per kg</td><td data-l="Di contoh ini">4.000</td></tr><tr><td data-l="Simbol">$c_{\text{truk}}$</td><td data-l="Cara membaca">"ce truk"</td><td data-l="Artinya">Ongkos mengirim <strong>1 kg</strong> dengan truk sendiri</td><td data-l="Satuan">Rp per kg</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">$P$</td><td data-l="Cara membaca">"pe"</td><td data-l="Artinya">Harga beli satu truk hari ini</td><td data-l="Satuan">Rp</td><td data-l="Di contoh ini">310.000.000</td></tr><tr><td data-l="Simbol">$i$</td><td data-l="Cara membaca">"i"</td><td data-l="Artinya"><strong>Tingkat diskon</strong>: hasil yang hilang karena uangnya tertanam di truk, bukan diputar di tempat lain</td><td data-l="Satuan">per tahun</td><td data-l="Di contoh ini">10% = 0,1</td></tr><tr><td data-l="Simbol">$n$</td><td data-l="Cara membaca">"en"</td><td data-l="Artinya">Umur pakai truk</td><td data-l="Satuan">tahun</td><td data-l="Di contoh ini">12</td></tr><tr><td data-l="Simbol">EAC</td><td data-l="Cara membaca"><em>equivalent annual cost</em></td><td data-l="Artinya">Harga truk yang diubah menjadi "cicilan" sama besar setiap tahun</td><td data-l="Satuan">Rp per tahun</td><td data-l="Di contoh ini">45.496.628</td></tr></tbody></table></div><div class="jelas__cap"><strong>Biaya tetap</strong> = dibayar walaupun truk menganggur (cicilan, perawatan). <strong>Biaya tidak tetap</strong> = muncul hanya kalau ada barang yang diangkut (transportasi, bongkar muat, drum). Semua dijadikan <strong>Rp per kg</strong> supaya bisa dibandingkan dengan tarif jasa.</div></div>
+    <ol class="steps">
+      <li><strong>Hitung biaya pihak ketiga per kilogram.</strong>
+        Tarifnya Rp 40 ribu per drum, dan drum kosong harus dikembalikan — jadi dua kali jalan
+        untuk satu drum berisi 20 kg. Angka 2 = berangkat berisi + pulang kosong; 40.000 = tarif per drum; 20 = kg per drum:
+        <div class="fx" style="margin:.5rem 0">$$c_{\text{jasa}} = \frac{2 \times 40.000}{20} = \textbf{Rp } 4.000\text{/kg}$$</div>
+        Jadi kalau semuanya diserahkan ke pihak ketiga:
+        $41.500 \times 4.000 = \textbf{Rp } 166.000.000$ per tahun (41.500 = jumlah kebutuhan Januari sampai Desember). Inilah tolok ukur kita.
+      </li>
+      <li><strong>Hitung biaya tetap satu truk per tahun.</strong>
+        Harga truk Rp 310 juta dipakai 12 tahun, jadi harus disebar menjadi biaya per tahun.
+<details class="jelas jelas--asal" open><summary class="jelas__t">Kenapa tidak 310 juta ÷ 12 saja?</summary><div class="jelas__b"><p>Hasilnya memang 25,8 juta per tahun, tetapi itu melupakan bahwa uang 310 juta sebenarnya bisa menghasilkan 10% setahun kalau diputar di tempat lain. Bayangkan perusahaan <strong>meminjam</strong> 310 juta berbunga 10% dan melunasinya dalam 12 cicilan tahunan yang sama besar. Cicilan itulah EAC.</p>
+<ol><li>Dari <a href="#s2-2020-ilustrasi-kuantitatif">soal angsuran di atas</a>: utang = cicilan × $\dfrac{1-(1+i)^{-n}}{i}$.</li><li>Yang dicari sekarang cicilannya, jadi dibalik: cicilan = utang × $\dfrac{i}{1-(1+i)^{-n}}$.</li><li>Kalikan atas dan bawah dengan $(1+i)^n$ supaya tidak ada pangkat minus. Hasilnya rumus EAC.</li></ol></div></details>
+<div class="fx"><p>$$EAC = P \times \frac{i\,(1+i)^n}{(1+i)^n - 1}$$</p></div>
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Pangkat</td><td data-l="Hitungannya">$(1{,}1)^{12} = 3{,}1384$</td><td data-l="Angkanya dari mana">1,1 dikalikan dirinya sendiri 12 kali (tombol $x^y$)</td></tr><tr><td data-l="Yang dihitung">Bagian atas</td><td data-l="Hitungannya">$0{,}1 \times 3{,}1384 = 0{,}31384$</td><td data-l="Angkanya dari mana">bunga × pangkat tadi</td></tr><tr><td data-l="Yang dihitung">Bagian bawah</td><td data-l="Hitungannya">$3{,}1384 - 1 = 2{,}1384$</td><td data-l="Angkanya dari mana">pangkat tadi − 1</td></tr><tr><td data-l="Yang dihitung">Atas ÷ bawah</td><td data-l="Hitungannya">$0{,}31384 \div 2{,}1384 = 0{,}146763$</td><td data-l="Angkanya dari mana">artinya cicilan setahun = 14,7% dari harga truk</td></tr><tr><td data-l="Yang dihitung"><strong>EAC</strong></td><td data-l="Hitungannya">$310.000.000 \times 0{,}146763 = \mathbf{45.496.628}$</td><td data-l="Angkanya dari mana">dihitung dengan angka yang tidak dibulatkan</td></tr><tr><td data-l="Yang dihitung">Tambah perawatan</td><td data-l="Hitungannya">$45.496.628 + 20.000.000 = \mathbf{65.496.628}$</td><td data-l="Angkanya dari mana">perawatan Rp 20 juta per truk per tahun, dari soal</td></tr></tbody></table></div><div class="jelas__cap"><strong>Buktinya benar.</strong> Tahun 1: 310 + bunga 31 − cicilan 45,5 = 295,5 juta. Diteruskan sampai tahun ke-12, sisa utangnya tepat nol.</div></div>
+      </li>
+      <li><strong>Hitung biaya tidak tetap truk per kilogram.</strong>
+        Satu perjalanan memuat $50 \times 20 = 1.000$ kg:
+        <div class="tablewrap" style="margin:.6rem 0">
+          <table>
+            <thead><tr><th>Komponen</th><th>Perhitungan</th><th class="num">Rp/kg</th></tr></thead>
+            <tbody>
+              <tr><td>Transportasi</td><td>Rp 500.000 per perjalanan ÷ 1.000 kg</td><td class="num">500,00</td></tr>
+              <tr><td>Bongkar muat</td><td>Rp 10.000 per drum ÷ 20 kg</td><td class="num">500,00</td></tr>
+              <tr><td>Penyusutan drum</td><td>Rp 250.000 ÷ (40 pakai × 20 kg) = 250.000 ÷ 800. Selama hidupnya satu drum mengangkut 800 kg</td><td class="num">312,50</td></tr>
+              <tr><th>Jumlah</th><td></td><td class="num opt">1.312,50</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+      <li><strong>Hitung kapasitas satu truk.</strong>
+        30 perjalanan per tahun, 12 bulan, jadi rata-rata
+        $30/12 = 2{,}5$ perjalanan per bulan $\times 1.000$ kg $= \textbf{2.500 kg/bulan}$
+        (maksimum 30.000 kg/tahun). Karena permintaan harus dipenuhi pada bulannya,
+        kelebihan di bulan ramai tetap harus diserahkan ke pihak ketiga.
+      </li>
+      <li><strong>Hitung volume yang bisa diangkut truk.</strong>
+        Truk tidak bisa mengangkut melebihi 2.500 kg, dan tidak perlu mengangkut melebihi permintaan. Jadi ambil yang <strong>lebih kecil</strong>:
+        $\min(2.500,\ \text{permintaan bulan itu})$. Contoh: Januari min(2.500; 1.900) = 1.900, Maret min(2.500; 4.100) = 2.500.
+        <div class="tablewrap" style="margin:.6rem 0">
+          <table>
+            <thead><tr><th></th><th class="num">Jan</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Apr</th><th class="num">Mei</th><th class="num">Jun</th><th class="num">Jul</th><th class="num">Agt</th><th class="num">Sep</th><th class="num">Okt</th><th class="num">Nov</th><th class="num">Des</th><th class="num">Total</th></tr></thead>
+            <tbody>
+              <tr><th>Permintaan</th><td class="num">1900</td><td class="num">2300</td><td class="num">4100</td><td class="num">4300</td><td class="num">2700</td><td class="num">2200</td><td class="num">3000</td><td class="num">4100</td><td class="num">5500</td><td class="num">4800</td><td class="num">3400</td><td class="num">3200</td><td class="num">41.500</td></tr>
+              <tr><th>Oleh truk</th><td class="num">1900</td><td class="num">2300</td><td class="num">2500</td><td class="num">2500</td><td class="num">2500</td><td class="num">2200</td><td class="num">2500</td><td class="num">2500</td><td class="num">2500</td><td class="num">2500</td><td class="num">2500</td><td class="num">2500</td><td class="num opt">28.900</td></tr>
+              <tr><th>Oleh jasa</th><td class="num">0</td><td class="num">0</td><td class="num">1600</td><td class="num">1800</td><td class="num">200</td><td class="num">0</td><td class="num">500</td><td class="num">1600</td><td class="num">3000</td><td class="num">2300</td><td class="num">900</td><td class="num">700</td><td class="num">12.600</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+      <li><strong>Hitung biaya marginal truk pertama per kilogram.</strong>
+        "Marginal" artinya <em>tambahan</em>: berapa ongkos per kg kalau satu truk ini ditambahkan.
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Biaya tetap per kg</td><td data-l="Hitungannya">$65.496.628 \div 28.900 = 2.266{,}3$</td><td data-l="Angkanya dari mana">biaya tetap setahun dibagi <strong>semua kg yang diangkut</strong> setahun</td></tr><tr><td data-l="Yang dihitung">Biaya tidak tetap per kg</td><td data-l="Hitungannya">$500 + 500 + 312{,}5 = 1.312{,}5$</td><td data-l="Angkanya dari mana">dari tabel langkah 3</td></tr><tr><td data-l="Yang dihitung"><strong>Jumlahnya</strong></td><td data-l="Hitungannya">$c_{\text{truk}} = 2.266{,}3 + 1.312{,}5 = \mathbf{3.578{,}8}$ <strong>per kg</strong></td><td data-l="Angkanya dari mana">rupiah</td></tr></tbody></table></div></div>
+        <strong>Rp 3.578,8 &lt; Rp 4.000</strong> → truk pertama <em>layak dibeli</em>.
+      </li>
+    </ol>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Tabel analisis total. Kolom terakhir adalah tambahan biaya akibat menambah satu truk lagi.</caption>
+        <thead><tr><th class="num">Truk</th><th class="num">Kg oleh truk</th><th class="num">Perjalanan</th><th class="num">Kg oleh jasa</th><th class="num">Biaya truk (Rp)</th><th class="num">Biaya jasa (Rp)</th><th class="num">TOTAL (Rp)</th><th class="num">Tambahan</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">41.500</td><td class="num">0</td><td class="num">166.000.000</td><td class="num">166.000.000</td><td class="num">—</td></tr>
+          <tr><td class="num opt">1</td><td class="num">28.900</td><td class="num">28,9</td><td class="num">12.600</td><td class="num">103.427.878</td><td class="num">50.400.000</td><td class="num opt">153.827.878</td><td class="num opt">−12.172.122</td></tr>
+          <tr><td class="num">2</td><td class="num">41.000</td><td class="num">41,0</td><td class="num">500</td><td class="num">184.805.755</td><td class="num">2.000.000</td><td class="num">186.805.755</td><td class="num bad">+32.977.878</td></tr>
+          <tr><td class="num">3</td><td class="num">41.500</td><td class="num">41,5</td><td class="num">0</td><td class="num">250.958.633</td><td class="num">0</td><td class="num">250.958.633</td><td class="num bad">+64.152.878</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Cara membaca baris 1 truk dan 2 truk</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">1 truk: biaya truk</td><td data-l="Hitungannya">$65.496.628 + 1.312{,}5 \times 28.900 = 103.427.878$</td><td data-l="Angkanya dari mana">biaya tetap + biaya tidak tetap × kg</td></tr><tr><td data-l="Yang dihitung">1 truk: biaya jasa</td><td data-l="Hitungannya">$4.000 \times 12.600 = 50.400.000$</td><td data-l="Angkanya dari mana">sisa yang tidak terangkut truk</td></tr><tr><td data-l="Yang dihitung">1 truk: total</td><td data-l="Hitungannya">$103.427.878 + 50.400.000 = 153.827.878$</td><td data-l="Angkanya dari mana">lebih murah 12.172.122 dari tanpa truk</td></tr><tr><td data-l="Yang dihitung">2 truk: yang terangkut</td><td data-l="Hitungannya">$41.500 - 500 = 41.000$ kg</td><td data-l="Angkanya dari mana">kapasitas 5.000 kg per bulan. Hanya September (5.500) yang kelebihan 500 kg</td></tr><tr><td data-l="Yang dihitung">2 truk: biaya truk</td><td data-l="Hitungannya">$2 \times 65.496.628 + 1.312{,}5 \times 41.000 = 184.805.755$</td><td data-l="Angkanya dari mana">biaya tetapnya menjadi <strong>dua kali</strong></td></tr></tbody></table></div></div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (e)</div>
+      <p>
+        <strong>Pilih alternatif 3 (kombinasi): beli dan operasikan 1 unit truk kontainer,
+        dan serahkan sisanya ke jasa pengiriman pihak ketiga.</strong>
+      </p>
+      <ul>
+        <li>Truk mengangkut <strong>28.900 kg/tahun</strong> dalam 28,9 perjalanan → biaya <strong>Rp 103.427.878</strong></li>
+        <li>Pihak ketiga mengangkut <strong>12.600 kg/tahun</strong> → biaya <strong>Rp 50.400.000</strong></li>
+        <li><strong>Total biaya optimal ≈ Rp 153.827.878 per tahun</strong></li>
+      </ul>
+      <p style="margin-bottom:0">
+        Penghematan dibanding menyerahkan semuanya ke pihak ketiga:
+        $166.000.000 - 153.827.878 = \textbf{Rp } 12.172.122$ per tahun (sekitar 7,3%).
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Kenapa truk kedua tidak dibeli?</strong> Truk kedua hanya menambah
+        $41.000 - 28.900 = 12.100$ kg angkutan per tahun, karena di sebagian besar bulan
+        truk pertama sudah cukup. Biaya tetapnya Rp 65,5 juta jadi tersebar hanya ke 12.100 kg:
+        $65.496.628/12.100 = \text{Rp } 5.413\text{/kg}$, ditambah biaya tak tetap Rp 1.312,5
+        menjadi <strong>Rp 6.725,5/kg</strong> — jauh di atas tarif jasa Rp 4.000/kg.
+        Singkatnya: truk kedua akan <strong>menganggur</strong> hampir sepanjang tahun.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Satu bacaan yang mengubah jawaban — sebutkan ini di lembar jawaban</div>
+      <p>
+        Kalimat “biaya transportasi Rp 500 ribu sekali jalan” <em>dan</em> “perlu memasukkan biaya
+        transportasi truk untuk kembali” bisa dibaca dua cara:
+      </p>
+      <div class="tablewrap" style="margin:.7rem 0">
+        <table>
+          <thead><tr><th>Bacaan</th><th class="num">Biaya per perjalanan p-p</th><th class="num">Biaya marginal truk</th><th>Keputusan</th><th class="num">Total biaya</th></tr></thead>
+          <tbody>
+            <tr><td><strong>B</strong> — Rp 500 ribu sudah mencakup pulang-pergi</td><td class="num">Rp 500.000</td><td class="num">Rp 3.578,8/kg</td><td class="opt">Beli 1 truk</td><td class="num opt">Rp 153.827.878</td></tr>
+            <tr><td><strong>A</strong> — Rp 500 ribu untuk sekali jalan saja, jadi p-p = Rp 1 juta</td><td class="num">Rp 1.000.000</td><td class="num">Rp 4.078,8/kg</td><td class="bad">Tidak beli truk</td><td class="num">Rp 166.000.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Perhatikan betapa tipis bedanya: Rp 3.578,8 vs Rp 4.078,8, dengan ambang Rp 4.000 persis
+        di antaranya. <strong>Keputusannya benar-benar bergantung pada satu angka ini.</strong>
+        Pembahasan di atas memakai bacaan B. Kalau di ujian Anda menemui keraguan serupa,
+        tuliskan asumsi yang Anda pilih — itu menunjukkan Anda sadar betapa sensitifnya jawaban ini,
+        dan biasanya justru menambah nilai.
+      </p>
+    </div>
+
+    <h3 id="s3-2020-jawaban-fgh">Jawaban (f), (g), (h) — Analisis sensitivitas</h3>
+
+    <h4 id="s3-2020-jawaban-f">(f) Dampak perubahan harga drum</h4>
+
+    <p>
+      Harga drum masuk ke biaya truk saja (lewat penyusutan drum), tidak ke tarif pihak ketiga.
+      Kalau harga drum menjadi $H$ rupiah, biaya penyusutannya
+      $H/(40 \times 20) = H/800$ per kg. Jadi biaya marginal truk menjadi:
+    </p>
+
+    <div class="fx">
+      $$c_{\text{truk}}(H) = 2.266{,}3 + 500 + 500 + \frac{H}{800} = 3.266{,}3 + \frac{H}{800}$$
+    </div>
+
+    <p>Truk tetap layak selama $c_{\text{truk}}(H)$ masih di bawah tarif pihak ketiga, Rp 4.000. Cari harga drum yang membuat keduanya tepat sama:</p>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Samakan dengan tarif jasa</td><td data-l="Hitungannya">$3.266{,}3 + \dfrac{H}{800} = 4.000$</td><td data-l="Angkanya dari mana">3.266,3 = biaya tetap 2.266,3 + transportasi 500 + bongkar muat 500</td></tr><tr><td data-l="Yang dihitung">Pindahkan 3.266,3</td><td data-l="Hitungannya">$\dfrac{H}{800} = 733{,}7$</td><td data-l="Angkanya dari mana">4.000 − 3.266,3</td></tr><tr><td data-l="Yang dihitung">Kalikan 800</td><td data-l="Hitungannya">$H = 733{,}7 \times 800 \approx \mathbf{586.945}$ <strong>rupiah</strong></td><td data-l="Angkanya dari mana">800 = kg yang diangkut satu drum seumur hidupnya</td></tr></tbody></table></div></div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (f)</div>
+      <p style="margin-bottom:0">
+        Keputusan “beli 1 truk” <strong>bertahan selama harga drum di bawah ± Rp 587 ribu</strong>.
+        Karena harga sekarang Rp 250 ribu, masih ada ruang kenaikan sekitar
+        <strong>Rp 337 ribu — lebih dari dua kali harga sekarang</strong>.
+        Artinya <strong>solusinya sangat tahan terhadap perubahan harga drum</strong>, dan Agroindo
+        tidak perlu khawatir pada fluktuasi harga drum yang wajar. Sebaliknya, bila harga drum
+        melampaui Rp 587 ribu, keputusan terbaik berubah menjadi menyerahkan seluruh pengiriman
+        ke pihak ketiga.
+      </p>
+    </div>
+
+    <h4 id="s3-2020-jawaban-g">(g) Kapasitas truk naik dari 50 menjadi 60 drum</h4>
+
+    <p>
+      Kapasitas per perjalanan menjadi $60 \times 20 = 1.200$ kg, sehingga kapasitas bulanan
+      menjadi $2{,}5 \times 1.200 = 3.000$ kg. Dua hal membaik sekaligus:
+      biaya transportasi per kg turun (Rp 500.000/1.200 = Rp 416,7/kg), dan volume yang bisa
+      diangkut truk bertambah sehingga biaya tetap tersebar lebih luas.
+    </p>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Diangkut truk setahun</td><td data-l="Hitungannya">$1.900 + 2.300 + 2.700 + 2.200 + 8 \times 3.000 = 33.100$ kg</td><td data-l="Angkanya dari mana">Jan, Feb, Mei, Jun permintaannya di bawah 3.000. Delapan bulan lain mentok di 3.000</td></tr><tr><td data-l="Yang dihitung">Sisa untuk jasa</td><td data-l="Hitungannya">$41.500 - 33.100 = 8.400$ kg</td><td data-l="Angkanya dari mana">dikali 4.000 = Rp 33.600.000</td></tr><tr><td data-l="Yang dihitung">Tidak tetap per kg</td><td data-l="Hitungannya">$416{,}7 + 500 + 312{,}5 = 1.229{,}2$</td><td data-l="Angkanya dari mana">hanya transportasi yang berubah</td></tr><tr><td data-l="Yang dihitung">Tetap per kg</td><td data-l="Hitungannya">$65.496.628 \div 33.100 = 1.978{,}8$</td><td data-l="Angkanya dari mana">biaya tetap sama, tetapi dibagi lebih banyak kg</td></tr><tr><td data-l="Yang dihitung"><strong>Ongkos truk per kg</strong></td><td data-l="Hitungannya">$1.978{,}8 + 1.229{,}2 \approx \mathbf{3.207{,}9}$</td><td data-l="Angkanya dari mana">sebelumnya 3.578,8</td></tr><tr><td data-l="Yang dihitung">Biaya truk setahun</td><td data-l="Hitungannya">$65.496.628 + 1.229{,}17 \times 33.100 = 106.182.044$</td><td data-l="Angkanya dari mana">rupiah</td></tr></tbody></table></div></div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th class="num">50 drum</th><th class="num">60 drum</th><th class="num">Perubahan</th></tr></thead>
+        <tbody>
+          <tr><th>Kg diangkut truk</th><td class="num">28.900</td><td class="num">33.100</td><td class="num opt">+4.200</td></tr>
+          <tr><th>Perjalanan</th><td class="num">28,9</td><td class="num">27,6</td><td class="num opt">−1,3</td></tr>
+          <tr><th>Kg oleh pihak ketiga</th><td class="num">12.600</td><td class="num">8.400</td><td class="num opt">−4.200</td></tr>
+          <tr><th>Biaya marginal truk</th><td class="num">Rp 3.578,8/kg</td><td class="num">Rp 3.207,9/kg</td><td class="num opt">−Rp 370,9</td></tr>
+          <tr><th>Biaya truk</th><td class="num">103.427.878</td><td class="num">106.182.044</td><td class="num">+2.754.166</td></tr>
+          <tr><th>Biaya pihak ketiga</th><td class="num">50.400.000</td><td class="num">33.600.000</td><td class="num opt">−16.800.000</td></tr>
+          <tr><th>TOTAL</th><td class="num">153.827.878</td><td class="num opt">139.782.044</td><td class="num opt">−14.045.834</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (g)</div>
+      <p style="margin-bottom:0">
+        Keputusannya <strong>tetap 1 truk</strong>, tetapi total biaya turun dari Rp 153.827.878
+        menjadi <strong>Rp 139.782.044</strong> — <strong>hemat sekitar Rp 14,05 juta per tahun (9,1%)</strong>.
+        Penghematan datang dari dua arah: truk menyerap 4.200 kg lebih banyak sehingga tagihan
+        pihak ketiga turun Rp 16,8 juta, dan biaya transportasi per kg ikut turun karena satu
+        perjalanan membawa lebih banyak. <em>Pelajarannya:</em> menaikkan kapasitas sarana yang
+        sudah dimiliki sering jauh lebih menguntungkan daripada menambah sarana baru.
+      </p>
+    </div>
+
+    <h4 id="s3-2020-jawaban-h">(h) Tingkat diskon naik dari 10% menjadi 20%</h4>
+
+    <p>Yang berubah hanya bunganya, jadi cukup hitung ulang EAC dengan $i = 0{,}2$:</p>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Pangkat</td><td data-l="Hitungannya">$(1{,}2)^{12} = 8{,}9161$</td><td data-l="Angkanya dari mana">1,2 dikalikan dirinya sendiri 12 kali</td></tr><tr><td data-l="Yang dihitung">Bagian atas</td><td data-l="Hitungannya">$0{,}2 \times 8{,}9161 = 1{,}78322$</td><td data-l="Angkanya dari mana">bunga baru × pangkat tadi</td></tr><tr><td data-l="Yang dihitung">Bagian bawah</td><td data-l="Hitungannya">$8{,}9161 - 1 = 7{,}9161$</td><td data-l="Angkanya dari mana">pangkat tadi − 1</td></tr><tr><td data-l="Yang dihitung">Atas ÷ bawah</td><td data-l="Hitungannya">$1{,}78322 \div 7{,}9161 = 0{,}225265$</td><td data-l="Angkanya dari mana">cicilan setahun naik dari 14,7% menjadi 22,5% dari harga truk</td></tr></tbody></table></div></div>
+
+    <div class="fx">
+      $$EAC_{20\%} = 310.000.000 \times \frac{0{,}2(1{,}2)^{12}}{(1{,}2)^{12}-1}
+      = 310.000.000 \times 0{,}225265 = \text{Rp } 69.832.139$$
+      $$\text{Biaya tetap} = 69.832.139 + 20.000.000 = \text{Rp } 89.832.139\text{/tahun}$$
+      <div class="fx__cap">Naik Rp 24,3 juta dibanding kondisi 10%.</div>
+    </div>
+
+    <div class="fx">
+      $$c_{\text{truk}} = \frac{89.832.139}{28.900} + 1.312{,}5 = 3.108{,}4 + 1.312{,}5
+      = \textbf{Rp } 4.420{,}9\text{/kg} \;>\; \text{Rp } 4.000\text{/kg}$$
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (h)</div>
+      <p style="margin-bottom:0">
+        Dengan tingkat diskon 20%, biaya marginal truk (Rp 4.420,9/kg) <strong>melampaui</strong>
+        tarif pihak ketiga (Rp 4.000/kg). Jadi <strong>keputusannya berubah: jangan membeli truk,
+        serahkan seluruh pengiriman kepada jasa pihak ketiga</strong>, dengan total biaya
+        <strong>Rp 166.000.000 per tahun</strong>.
+      </p>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        Memang total biayanya naik Rp 12,17 juta dibanding solusi pada tingkat diskon 10% —
+        tetapi itu memang konsekuensi dari mahalnya modal, bukan kesalahan keputusan.
+        <strong>Tafsir ekonominya:</strong> tingkat diskon 20% berarti uang perusahaan punya
+        kesempatan pakai yang sangat berharga di tempat lain. Menanamkan Rp 310 juta pada truk
+        jadi tidak sepadan; lebih baik modal itu dipakai untuk hal lain dan pengiriman disewa saja.
+      </p>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Satu gambaran besar dari seluruh soal 3</div>
+      <p style="margin-bottom:0">
+        Perhatikan bahwa keputusan “beli truk atau tidak” berada <strong>sangat dekat dengan
+        titik balik</strong>: Rp 3.578,8 vs ambang Rp 4.000. Akibatnya, cukup satu perubahan kecil
+        untuk membalik keputusan — harga drum naik tiga kali, atau tingkat diskon naik menjadi 20%.
+        Inilah jawaban paling bernilai untuk soal sensitivitas: bukan sekadar “berubah/tidak berubah”,
+        melainkan <em>seberapa dekat kita dengan titik balik</em>.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="2020-soal-4-cabwood">Soal 4 (2020) — Cabwood: memanfaatkan kapasitas menganggur</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        Cabwood, perusahaan furnitur di Jawa Barat, mengalami penurunan permintaan sehingga
+        pabriknya memiliki <strong>kapasitas menganggur</strong>. Kapasitas itu akan dipakai untuk
+        memproduksi kabinet kamar mandi dengan 3 varian: <strong>Klasik, Modern, Kontemporer</strong>.
+        Ketiganya melalui 4 proses yang sama.
+      </p>
+      <div class="tablewrap" style="margin:.8rem 0">
+        <table>
+          <thead>
+            <tr><th rowspan="2">Varian</th><th colspan="4" class="num">Waktu proses (menit per unit)</th><th rowspan="2" class="num">Laba per unit<br>(ribu rupiah)</th></tr>
+            <tr><th class="num">Pemotongan</th><th class="num">Pengeleman</th><th class="num">Penghalusan</th><th class="num">Finishing</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Klasik</th><td class="num">22</td><td class="num">58</td><td class="num">40</td><td class="num">150</td><td class="num">180</td></tr>
+            <tr><th>Modern</th><td class="num">34</td><td class="num">90</td><td class="num">50</td><td class="num">140</td><td class="num">160</td></tr>
+            <tr><th>Kontemporer</th><td class="num">46</td><td class="num">60</td><td class="num">40</td><td class="num">140</td><td class="num">150</td></tr>
+            <tr><th>Kapasitas per minggu</th><td class="num">8 jam</td><td class="num">15 jam</td><td class="num">8 jam</td><td class="num">32 jam</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        (a) Formulasikan masalahnya! (b) Deskripsikan sistem relevannya!
+        (c) Buat model konseptual untuk sistem relevan tersebut!
+        (d) Buat model matematisnya! (e) Berapa unit tiap varian yang memberi laba maksimum?
+        (f) Jika Cabwood menerapkan jam lembur 10% untuk masing-masing proses,
+        bagaimana dampaknya terhadap solusi pada butir (e)?
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Pabrik punya sisa waktu kosong di 4 mesin.
+      Ada 3 jenis kabinet yang bisa dibuat, masing-masing butuh waktu berbeda di tiap mesin
+      dan memberi untung berbeda. Pertanyaannya: bikin berapa buah tiap jenis supaya
+      untungnya paling besar, tanpa melewati waktu yang tersedia?
+    </div>
+
+    <div class="analogi">
+      <b>Analogi membuat kue dengan bahan terbatas.</b> Anda punya 1 kg terigu, 300 g mentega,
+      dan 200 g cokelat. Ada tiga resep kue; masing-masing memakai bahan dengan takaran berbeda
+      dan dijual dengan harga berbeda. Pertanyaannya: bikin berapa loyang tiap resep?
+      Rahasianya: <strong>cari dulu bahan apa yang paling cepat habis</strong> — itulah yang
+      sesungguhnya menentukan keputusan. Di Cabwood, “bahan yang paling cepat habis” itu
+      ternyata <em>waktu penghalusan</em>.
+    </div>
+
+    <h3 id="s4-2020-jawaban-ab">Jawaban (a) dan (b) — Formulasi masalah dan sistem relevan</h3>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Enam elemen masalah.</caption>
+        <thead><tr><th>Elemen</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><th>Decision maker</th><td>Manajer produksi lini kabinet kamar mandi Cabwood</td></tr>
+          <tr><th>Objective</th><td>Memaksimumkan laba mingguan dari pemanfaatan kapasitas menganggur</td></tr>
+          <tr><th>Performance measure</th><td>Total laba per minggu (ribu rupiah), dan pemakaian waktu di keempat proses (menit)</td></tr>
+          <tr><th>Decision criterion</th><td>Laba mingguan maksimum, dengan syarat pemakaian waktu tiap proses tidak melebihi kapasitas yang tersedia</td></tr>
+          <tr><th>Alternative course of action</th><td>Banyaknya unit yang diproduksi untuk masing-masing varian: $x_1$ (Klasik), $x_2$ (Modern), $x_3$ (Kontemporer)</td></tr>
+          <tr><th>Context</th><td><strong>NSoI:</strong> lini produksi kabinet kamar mandi yang memanfaatkan kapasitas menganggur pabrik.<br><strong>WSoI:</strong> perusahaan Cabwood beserta pasar furnitur dan lini produksi furnitur utamanya</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b) — sistem relevan</div>
+      <p style="margin-bottom:0">
+        “Sebuah sistem yang dimiliki oleh direksi Cabwood dan dikendalikan oleh manajer produksi
+        kabinet kamar mandi, yang <strong>mengubah kapasitas pabrik yang menganggur menjadi laba</strong>
+        melalui penentuan banyaknya unit yang diproduksi untuk tiap varian kabinet, di dalam
+        lingkungan waktu proses baku, kapasitas tiap proses, dan margin laba per unit yang
+        tidak dapat diubahnya.”
+      </p>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        <strong>Catatan penting:</strong> karena yang dipakai adalah kapasitas <em>menganggur</em>,
+        maka yang relevan hanyalah <strong>biaya tambahan</strong> — sewa pabrik, penyusutan mesin,
+        dan gaji tetap sudah ditanggung oleh lini utama. Itulah sebabnya yang dimaksimumkan adalah
+        laba <em>kontribusi</em> per unit, bukan laba bersih penuh.
+      </p>
+    </div>
+
+    <h3 id="s4-2020-jawaban-c">Jawaban (c) — Model konseptual: influence diagram</h3>
+
+    <div class="box box--inti">
+      <div class="box__t">Aturan bentuk dalam influence diagram</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Persegi panjang</strong> = keputusan (yang kita kendalikan)</li>
+        <li><strong>Lonjong / oval</strong> = besaran perantara yang dihitung dari yang lain</li>
+        <li><strong>Lonjong garis ganda</strong> = input tak terkendali (parameter dari luar)</li>
+        <li><strong>Lonjong tebal</strong> = ukuran kinerja / tujuan akhir</li>
+        <li><strong>Panah</strong> = “memengaruhi / dipakai untuk menghitung”</li>
+      </ul>
+    </div>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 790 430" role="img" aria-label="Influence diagram untuk masalah produksi Cabwood">
+        <defs>
+          <marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g color="var(--ink-3)">
+          <path class="ln" marker-end="url(#ah5)" d="M172 62 L462 62"></path>
+          <path class="ln" marker-end="url(#ah5)" d="M310 128 Q400 110 462 78"></path>
+          <path class="ln" marker-end="url(#ah5)" d="M172 252 L462 252"></path>
+          <path class="ln" marker-end="url(#ah5)" d="M310 186 Q400 210 462 238"></path>
+          <path class="ln" marker-end="url(#ah5)" d="M172 372 Q330 372 462 342"></path>
+          <path class="ln" marker-end="url(#ah5)" d="M548 276 L548 318"></path>
+          <path class="ln" marker-end="url(#ah5)" d="M634 62 Q690 90 700 130"></path>
+          <path class="ln" marker-end="url(#ah5)" d="M634 342 Q700 320 706 188" stroke-dasharray="5 4"></path>
+        </g>
+
+        <g class="tx" text-anchor="middle">
+          <ellipse class="nd" cx="96" cy="62" rx="76" ry="30"></ellipse>
+          <ellipse cx="96" cy="62" rx="70" ry="24" fill="none" stroke="var(--line-strong)" stroke-width="1"></ellipse>
+          <text x="96" y="57" class="tx-s">Laba per unit</text><text x="96" y="73" class="tx-s">tiap varian</text>
+
+          <ellipse class="nd" cx="96" cy="252" rx="76" ry="30"></ellipse>
+          <ellipse cx="96" cy="252" rx="70" ry="24" fill="none" stroke="var(--line-strong)" stroke-width="1"></ellipse>
+          <text x="96" y="247" class="tx-s">Waktu proses</text><text x="96" y="263" class="tx-s">per unit</text>
+
+          <ellipse class="nd" cx="96" cy="372" rx="76" ry="30"></ellipse>
+          <ellipse cx="96" cy="372" rx="70" ry="24" fill="none" stroke="var(--line-strong)" stroke-width="1"></ellipse>
+          <text x="96" y="367" class="tx-s">Kapasitas</text><text x="96" y="383" class="tx-s">tiap proses</text>
+
+          <rect class="nd-a" x="222" y="126" width="178" height="62" rx="6"></rect>
+          <text x="311" y="151" font-weight="600">Jumlah unit</text>
+          <text x="311" y="171" class="tx-s">x₁, x₂, x₃ (Klasik/Modern/Kont.)</text>
+
+          <ellipse class="nd-b" cx="548" cy="62" rx="86" ry="30"></ellipse>
+          <text x="548" y="67" class="tx-s">Total laba mingguan</text>
+
+          <ellipse class="nd-b" cx="548" cy="252" rx="86" ry="30"></ellipse>
+          <text x="548" y="247" class="tx-s">Total waktu terpakai</text><text x="548" y="263" class="tx-s">di tiap proses</text>
+
+          <ellipse class="nd-r" cx="548" cy="348" rx="86" ry="30"></ellipse>
+          <text x="548" y="343" class="tx-s">Kendala kapasitas</text><text x="548" y="359" class="tx-s">terpakai ≤ tersedia</text>
+
+          <ellipse cx="706" cy="159" rx="76" ry="32" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.6"></ellipse>
+          <text x="706" y="154" font-weight="700" fill="var(--ink)">Laba</text>
+          <text x="706" y="172" font-weight="700" fill="var(--ink)">maksimum</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        <b>Influence diagram Cabwood.</b> Satu kotak keputusan di tengah, tiga input tak terkendali
+        di kiri, dua besaran perantara di tengah-kanan, dan satu tujuan di ujung. Panah putus-putus
+        dari kendala menandakan bahwa kendala <b>membatasi</b> pilihan, bukan menghitung nilai.
+      </div>
+    </div>
+
+    <h3 id="s4-2020-jawaban-d">Jawaban (d) — Model matematis</h3>
+
+    <p>Satuan waktu disamakan dulu ke menit. Satu jam = 60 menit, jadi 8 jam = 8 × 60 = 480 menit:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Proses</th><th class="num">Kapasitas (jam)</th><th class="num">Kapasitas (menit)</th></tr></thead>
+        <tbody>
+          <tr><td>Pemotongan</td><td class="num">8</td><td class="num">480</td></tr>
+          <tr><td>Pengeleman</td><td class="num">15</td><td class="num">900</td></tr>
+          <tr><td>Penghalusan</td><td class="num">8</td><td class="num">480</td></tr>
+          <tr><td>Finishing</td><td class="num">32</td><td class="num">1.920</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Model pemrograman linear</div>
+      <p style="margin-bottom:.3rem">
+        Misalkan $x_1, x_2, x_3$ = banyaknya unit varian Klasik, Modern, dan Kontemporer
+        yang diproduksi per minggu.
+      </p>
+      <div class="fx" style="margin:.5rem 0;background:transparent;border-left-color:var(--green)">
+        $$\text{Maksimumkan } Z = 180x_1 + 160x_2 + 150x_3 \quad \text{(ribu rupiah/minggu)}$$
+        $$\begin{aligned}
+        \text{Pemotongan:} && 22x_1 + 34x_2 + 46x_3 &\le 480 \\
+        \text{Pengeleman:} && 58x_1 + 90x_2 + 60x_3 &\le 900 \\
+        \text{Penghalusan:} && 40x_1 + 50x_2 + 40x_3 &\le 480 \\
+        \text{Finishing:} && 150x_1 + 140x_2 + 140x_3 &\le 1920 \\
+        && x_1, x_2, x_3 &\ge 0 \ \text{dan bulat}
+        \end{aligned}$$
+      </div>
+      <p style="margin-bottom:0" class="tx-s">
+        Syarat bulat diperlukan karena kabinet tidak bisa diproduksi setengah unit.
+      </p>
+    </div>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">$x_1, x_2, x_3$</td><td data-l="Cara membaca">"x satu, x dua, x tiga"</td><td data-l="Artinya">Banyak kabinet Klasik, Modern, Kontemporer yang dibuat. <strong>Dicari</strong></td><td data-l="Satuan">unit per minggu</td><td data-l="Di contoh ini">?</td></tr><tr><td data-l="Simbol">$Z$</td><td data-l="Cara membaca">"zet"</td><td data-l="Artinya">Total laba yang ingin dibuat sebesar mungkin</td><td data-l="Satuan">ribu rupiah per minggu</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">$\le$</td><td data-l="Cara membaca">"paling banyak"</td><td data-l="Artinya">Waktu terpakai tidak boleh melebihi waktu tersedia</td><td data-l="Satuan">menit</td><td data-l="Di contoh ini">480, 900, 480, 1.920</td></tr></tbody></table></div></div>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Dari mana tiap barisnya?</summary><div class="jelas__b"><ol><li><strong>Laba.</strong> Satu Klasik untung 180 ribu, jadi $x_1$ Klasik untung $180x_1$. Modern dan Kontemporer sama caranya. Semuanya dijumlahkan.</li><li><strong>Pemotongan.</strong> Satu Klasik butuh 22 menit, jadi $x_1$ Klasik butuh $22x_1$ menit. Ditambah $34x_2$ dan $46x_3$, jumlahnya tidak boleh melebihi 480 menit.</li><li>Tiga proses lain dibaca <strong>per kolom</strong> dari tabel soal dengan cara yang sama.</li></ol></div></details>
+
+    <h3 id="s4-2020-jawaban-e">Jawaban (e) — Solusi optimal</h3>
+
+    <p>
+      Sebelum menghitung, ada satu cara cepat untuk <em>menebak</em> jawabannya — dan tebakan ini
+      ternyata benar. Caranya: cari proses yang paling sesak, lalu bandingkan laba per menit
+      di proses itu.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Laba per menit <strong>penghalusan</strong>, yaitu proses yang paling sesak.</caption>
+        <thead><tr><th>Varian</th><th class="num">Laba/unit (ribu)</th><th class="num">Menit penghalusan</th><th class="num">Laba per menit</th></tr></thead>
+        <tbody>
+          <tr><th>Klasik</th><td class="num">180</td><td class="num">40</td><td class="num opt">180 ÷ 40 = 4,50</td></tr>
+          <tr><th>Modern</th><td class="num">160</td><td class="num">50</td><td class="num bad">160 ÷ 50 = 3,20</td></tr>
+          <tr><th>Kontemporer</th><td class="num">150</td><td class="num">40</td><td class="num">150 ÷ 40 = 3,75</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Inilah kunci seluruh soal</div>
+      <p style="margin-bottom:0">
+        Varian Klasik menang di proses yang paling sesak <em>dan</em> sekaligus paling murah
+        waktunya di pemotongan (22 menit, paling cepat dari ketiganya).
+        Karena itu <strong>tidak ada alasan sama sekali</strong> memproduksi varian lain:
+        setiap menit penghalusan yang diberikan ke Modern atau Kontemporer menghasilkan
+        laba lebih kecil daripada kalau diberikan ke Klasik.
+      </p>
+    </div>
+
+    <p>
+      Berapa banyak Klasik yang bisa dibuat? Lihat batas dari masing-masing proses:
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Proses</th><th class="num">Kapasitas ÷ waktu Klasik</th><th class="num">Batas $x_1$</th></tr></thead>
+        <tbody>
+          <tr><td>Pemotongan</td><td class="num">480 ÷ 22</td><td class="num">21,8</td></tr>
+          <tr><td>Pengeleman</td><td class="num">900 ÷ 58</td><td class="num">15,5</td></tr>
+          <tr><td><strong>Penghalusan</strong></td><td class="num">480 ÷ 40</td><td class="num opt"><strong>12,0</strong> ← paling sesak</td></tr>
+          <tr><td>Finishing</td><td class="num">1920 ÷ 150</td><td class="num">12,8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (e)</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$x_1 = 12, \quad x_2 = 0, \quad x_3 = 0, \quad Z = 180(12) = \textbf{2.160 ribu rupiah}$$
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Produksi 12 unit varian Klasik saja</strong>, tidak memproduksi Modern maupun
+        Kontemporer, dengan <strong>laba Rp 2.160.000 per minggu</strong>.
+        Kebetulan yang menyenangkan: batas penghalusan $480/40 = 12$ tepat bilangan bulat,
+        sehingga solusi LP sekaligus menjadi solusi bilangan bulat — tidak perlu
+        <em>branch &amp; bound</em>.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Pemeriksaan pemakaian kapasitas pada solusi optimal.</caption>
+        <thead><tr><th>Proses</th><th class="num">Terpakai</th><th class="num">Tersedia</th><th class="num">Sisa (slack)</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Pemotongan</td><td class="num">22 × 12 = 264</td><td class="num">480</td><td class="num">480 − 264 = 216</td><td>Longgar (216 ÷ 480 = 45% tak terpakai)</td></tr>
+          <tr><td>Pengeleman</td><td class="num">58 × 12 = 696</td><td class="num">900</td><td class="num">204</td><td>Longgar</td></tr>
+          <tr><td><strong>Penghalusan</strong></td><td class="num">40 × 12 = 480</td><td class="num">480</td><td class="num opt">0</td><td class="opt"><strong>Sesak — ini lehernya</strong></td></tr>
+          <tr><td>Finishing</td><td class="num">150 × 12 = 1.800</td><td class="num">1.920</td><td class="num">120</td><td>Longgar</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s4-2020-jawaban-f">Jawaban (f) — Dampak lembur 10% di semua proses</h3>
+
+    <p>
+      Semua kapasitas naik 10%. Tetapi — dan inilah yang dinilai — hanya
+      <strong>satu</strong> dari empat kenaikan itu yang berpengaruh.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Proses</th><th class="num">Kapasitas lama</th><th class="num">+10%</th><th class="num">Sisa sebelumnya</th><th>Berpengaruh?</th></tr></thead>
+        <tbody>
+          <tr><td>Pemotongan</td><td class="num">480</td><td class="num">528</td><td class="num">216</td><td>Tidak — tadinya sudah longgar</td></tr>
+          <tr><td>Pengeleman</td><td class="num">900</td><td class="num">990</td><td class="num">204</td><td>Tidak</td></tr>
+          <tr><td><strong>Penghalusan</strong></td><td class="num">480</td><td class="num opt">528</td><td class="num">0</td><td class="opt"><strong>Ya — hanya ini</strong></td></tr>
+          <tr><td>Finishing</td><td class="num">1.920</td><td class="num">2.112</td><td class="num">120</td><td>Tidak</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Angka +10% didapat dengan mengalikan 1,1. Contoh: 480 × 1,1 = 528. Batas baru untuk $x_1$ adalah kapasitas baru dibagi waktu Klasik di tiap proses, lalu ambil yang <strong>paling kecil</strong> (karena semua proses harus terpenuhi):</p>
+
+    <div class="fx">
+      $$x_1 \le \min\!\left(\frac{528}{22},\ \frac{990}{58},\ \frac{528}{40},\ \frac{2112}{150}\right)
+      = \min(24{,}0;\ 17{,}1;\ \mathbf{13{,}2};\ 14{,}1) = 13{,}2 \;\Longrightarrow\; x_1 = 13$$
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (f)</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$x_1 = 13,\quad x_2 = 0,\quad x_3 = 0,\quad Z = 180(13) = \textbf{2.340 ribu rupiah}$$
+      </div>
+      <p style="margin-bottom:0">
+        Produksi naik dari 12 menjadi <strong>13 unit Klasik</strong>, dan laba naik dari
+        Rp 2.160.000 menjadi <strong>Rp 2.340.000 per minggu</strong> —
+        <strong>tambahan Rp 180.000 per minggu</strong>.
+        Komposisi varian tidak berubah sama sekali.
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Nilai tambah: hitung harga bayangan dan tarik kesimpulan manajerialnya</div>
+      <p>
+        Kalau kendala penghalusan dilonggarkan satu menit, laba naik
+        $180/40 = 4{,}5$ ribu $= \textbf{Rp } 4.500$ per menit (laba satu Klasik dibagi 40 menit yang dipakainya). Dikali 60 menit
+        $= \textbf{Rp } 270.000$ per jam.
+        Inilah <strong>harga bayangan (<em>shadow price</em>)</strong> waktu penghalusan.
+        Ketiga proses lain harga bayangannya <strong>Rp 0</strong> — melonggarkannya sama sekali
+        tidak menambah laba.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Dua kesimpulan praktis:</strong>
+        (1) Lembur 10% di <em>keempat</em> proses adalah pemborosan — cukup lembur di penghalusan saja,
+        hasilnya sama persis sementara biaya lemburnya jauh lebih kecil.
+        (2) Cabwood layak membayar lembur penghalusan hingga Rp 270.000 per jam; di atas itu
+        tidak lagi menguntungkan. Secara LP, tambahan 48 menit bernilai
+        $48 \times 4.500 = \text{Rp } 216.000$, namun karena produksi harus bulat
+        yang benar-benar terealisasi hanya Rp 180.000 — sisanya hangus sebagai kapasitas
+        yang tidak cukup untuk satu unit penuh.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · jebakan di soal seperti ini</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Lupa mengubah jam ke menit.</strong> Waktu proses dalam menit, kapasitas dalam jam. Ini sumber kesalahan nomor satu.</li>
+        <li><strong>Memilih varian berdasarkan laba per unit.</strong> Klasik memang tertinggi (180), tetapi yang benar adalah membandingkan laba per <em>menit proses yang sesak</em>. Keduanya kebetulan sejalan di soal ini, tetapi di soal lain bisa berlawanan.</li>
+        <li><strong>Menjawab (f) dengan “laba naik 10%”.</strong> Tidak. Laba naik 8,3% saja ($180/2160$), karena hanya satu kendala yang mengikat dan hasilnya harus dibulatkan.</li>
+        <li><strong>Lupa syarat bilangan bulat.</strong> Pada bagian (f) solusi LP adalah 13,2 unit; jawaban yang benar 13 unit dengan laba 2.340, bukan 2.376.</li>
+      </ul>
+    </div>
+
+    <hr>
+    <h2 id="uas-2022">UAS 2022</h2>
+
+    <h2 id="2022-soal-1-pinecamp">Soal 1 (2022) — PINECAMP: bauran truk A dan B</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        <strong>PINECAMP</strong>, produsen alat berat, mendapat tawaran kontrak dari sebuah
+        perusahaan distributor lokal untuk memproduksi <strong>2 tipe truk, A dan B</strong>.
+        Truk A menjanjikan laba bersih <strong>Rp 6 juta per unit</strong>, truk B
+        <strong>Rp 9 juta per unit</strong>. Kedua truk memakai fasilitas
+        <strong>perakitan</strong> dan <strong>pengecatan</strong> yang sama.
+      </p>
+      <ul>
+        <li>Truk A memerlukan waktu perakitan <strong>2 orang-minggu</strong> per unit;
+          truk B <strong>3⅓ orang-minggu</strong> per unit.</li>
+        <li>Total waktu perakitan yang tersedia <strong>20 orang-minggu per bulan</strong>
+          (= 5 orang selama 4 minggu per bulan).</li>
+        <li>Fasilitas pengecatan dapat merampungkan <strong>paling banyak 8 truk per bulan</strong>.</li>
+        <li>Distributor mensyaratkan <strong>paling sedikit 2 unit truk tipe A</strong>, dan
+          jumlah truk A yang diproduksi <strong>sedikitnya ⅓ jumlah truk B</strong> per bulan.</li>
+      </ul>
+      <p style="margin-bottom:0">
+        (a) Buat <em>influence diagram</em> yang merepresentasikan masalah di atas.
+        (b) Mengacu pada influence diagram tersebut, buat formulasi model matematisnya.
+        (c) Berapa jumlah masing-masing truk yang harus diproduksi agar memberikan laba maksimum
+        per bulan? Berapa laba maksimumnya?
+        (d) Berapa sebaiknya PINECAMP bersedia membayar untuk <strong>waktu perakitan tambahan
+        per orang-minggu</strong>? Dan berapa untuk <strong>peningkatan throughput fasilitas
+        pengecatan per unit</strong>?
+      </p>
+    </div>
+
+    <div class="box box--koreksi">
+      <div class="box__t">⚠ Koreksi penting terhadap jawaban yang beredar</div>
+      <p>
+        Beberapa kunci jawaban yang beredar memakai kapasitas perakitan <strong>26 orang-minggu</strong>
+        dan menghasilkan solusi <strong>(2 truk A, 6 truk B) dengan laba Rp 66 juta</strong>.
+        Naskah ujian aslinya tertulis <strong>20 orang-minggu</strong>, dan angka itu dijelaskan
+        sendiri di dalam soal: <em>“= 5 orang selama 4 minggu per bulan”</em>, yaitu
+        $5 \times 4 = 20$.
+      </p>
+      <p style="margin-bottom:0">
+        Dengan kapasitas 20, solusi (2, 6) <strong>melanggar kendala</strong>:
+        $2(2) + 3\tfrac{1}{3}(6) = 4 + 20 = 24 > 20$. Jadi jawaban itu tidak mungkin benar.
+        Jawaban yang benar adalah <strong>(5, 3) dengan laba Rp 57 juta</strong>,
+        seperti diturunkan di bawah ini.
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Pabrik bisa membuat dua macam truk. Truk B lebih
+      untung per unit (9 juta vs 6 juta), tapi juga lebih lama dirakit (3⅓ minggu-orang vs 2).
+      Jadi belum tentu membuat B semuanya itu paling untung. Pertanyaannya: campuran berapa A
+      dan berapa B yang paling untung?
+    </div>
+
+    <h3 id="s1-2022-jawaban-a">Jawaban (a) — Influence diagram</h3>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 790 420" role="img" aria-label="Influence diagram untuk masalah PINECAMP">
+        <defs>
+          <marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g color="var(--ink-3)">
+          <path class="ln" marker-end="url(#ah6)" d="M166 56 L452 56"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M304 122 Q390 104 452 72"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M166 206 L452 206"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M304 184 Q390 192 452 198"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M166 320 L452 320"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M304 186 Q380 260 452 312"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M538 232 L538 288" stroke-dasharray="5 4"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M624 56 Q694 86 702 128"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M624 320 Q700 300 708 192" stroke-dasharray="5 4"></path>
+          <path class="ln" marker-end="url(#ah6)" d="M166 384 Q280 384 300 190" stroke-dasharray="5 4"></path>
+        </g>
+        <g class="tx" text-anchor="middle">
+          <ellipse class="nd" cx="90" cy="56" rx="76" ry="28"></ellipse>
+          <ellipse cx="90" cy="56" rx="70" ry="22" fill="none" stroke="var(--line-strong)" stroke-width="1"></ellipse>
+          <text x="90" y="52" class="tx-s">Laba per unit</text><text x="90" y="67" class="tx-s">truk A &amp; B</text>
+
+          <ellipse class="nd" cx="90" cy="206" rx="76" ry="28"></ellipse>
+          <ellipse cx="90" cy="206" rx="70" ry="22" fill="none" stroke="var(--line-strong)" stroke-width="1"></ellipse>
+          <text x="90" y="202" class="tx-s">Waktu rakit</text><text x="90" y="217" class="tx-s">per unit</text>
+
+          <ellipse class="nd" cx="90" cy="320" rx="76" ry="28"></ellipse>
+          <ellipse cx="90" cy="320" rx="70" ry="22" fill="none" stroke="var(--line-strong)" stroke-width="1"></ellipse>
+          <text x="90" y="316" class="tx-s">Kapasitas rakit</text><text x="90" y="331" class="tx-s">&amp; cat</text>
+
+          <ellipse class="nd" cx="90" cy="384" rx="76" ry="26"></ellipse>
+          <ellipse cx="90" cy="384" rx="70" ry="20" fill="none" stroke="var(--line-strong)" stroke-width="1"></ellipse>
+          <text x="90" y="380" class="tx-s">Syarat</text><text x="90" y="394" class="tx-s">distributor</text>
+
+          <rect class="nd-a" x="216" y="120" width="176" height="66" rx="6"></rect>
+          <text x="304" y="146" font-weight="600">Jumlah truk</text>
+          <text x="304" y="167" class="tx-s">x₁ (tipe A), x₂ (tipe B)</text>
+
+          <ellipse class="nd-b" cx="538" cy="56" rx="86" ry="28"></ellipse>
+          <text x="538" y="61" class="tx-s">Total laba bulanan</text>
+
+          <ellipse class="nd-b" cx="538" cy="206" rx="86" ry="28"></ellipse>
+          <text x="538" y="202" class="tx-s">Orang-minggu</text><text x="538" y="217" class="tx-s">perakitan terpakai</text>
+
+          <ellipse class="nd-r" cx="538" cy="320" rx="86" ry="30"></ellipse>
+          <text x="538" y="316" class="tx-s">Kendala: terpakai</text><text x="538" y="331" class="tx-s">≤ tersedia</text>
+
+          <ellipse cx="708" cy="160" rx="74" ry="32" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.6"></ellipse>
+          <text x="708" y="156" font-weight="700" fill="var(--ink)">Laba</text>
+          <text x="708" y="174" font-weight="700" fill="var(--ink)">maksimum</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        <b>Influence diagram PINECAMP.</b> Kotak = keputusan; oval garis ganda = parameter dari luar;
+        oval biasa = besaran yang dihitung; oval hijau tebal = tujuan. Panah putus-putus menandai
+        pembatasan, bukan perhitungan.
+      </div>
+    </div>
+
+    <h3 id="s1-2022-jawaban-b">Jawaban (b) — Model matematis</h3>
+
+    <div class="box box--rumus">
+      <div class="box__t">Model pemrograman linear</div>
+      <p style="margin-bottom:.3rem">
+        $x_1$ = jumlah truk tipe A per bulan, $x_2$ = jumlah truk tipe B per bulan.
+      </p>
+      <div class="fx" style="margin:.5rem 0;background:transparent;border-left-color:var(--green)">
+        $$\text{Maksimumkan } Z = 6x_1 + 9x_2 \quad \text{(juta rupiah/bulan)}$$
+        $$\begin{aligned}
+        \text{Perakitan:} && 2x_1 + \tfrac{10}{3}x_2 &\le 20 \\
+        \text{Pengecatan:} && x_1 + x_2 &\le 8 \\
+        \text{Pesanan minimum A:} && x_1 &\ge 2 \\
+        \text{Bauran yang disyaratkan:} && x_1 &\ge \tfrac{1}{3}x_2 \;\;\Leftrightarrow\;\; 3x_1 - x_2 \ge 0 \\
+        && x_1, x_2 &\ge 0 \ \text{dan bulat}
+        \end{aligned}$$
+      </div>
+    </div>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">$x_1, x_2$</td><td data-l="Cara membaca">"x satu, x dua"</td><td data-l="Artinya">Banyak truk A dan truk B yang dibuat. <strong>Dicari</strong></td><td data-l="Satuan">unit per bulan</td><td data-l="Di contoh ini">?</td></tr><tr><td data-l="Simbol">$Z$</td><td data-l="Cara membaca">"zet"</td><td data-l="Artinya">Total laba</td><td data-l="Satuan">juta rupiah per bulan</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">Orang-minggu</td><td data-l="Cara membaca">—</td><td data-l="Artinya">Pekerjaan <strong>satu orang selama satu minggu</strong>. Dua orang seminggu = satu orang dua minggu = 2 orang-minggu</td><td data-l="Satuan">orang-minggu</td><td data-l="Di contoh ini">5 orang × 4 minggu = 20</td></tr><tr><td data-l="Simbol">$\tfrac{10}{3}$</td><td data-l="Cara membaca">"sepuluh per tiga"</td><td data-l="Artinya">Bentuk pecahan dari 3⅓, karena 3 × 3 + 1 = 10</td><td data-l="Satuan">orang-minggu per unit</td><td data-l="Di contoh ini">waktu merakit truk B</td></tr></tbody></table></div></div>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Dari mana tiap kendalanya?</summary><div class="jelas__b"><ol><li><strong>Perakitan.</strong> Satu truk A butuh 2 orang-minggu, jadi $x_1$ truk butuh $2x_1$. Truk B butuh $\tfrac{10}{3}x_2$. Jumlahnya tidak boleh melebihi 20.</li><li><strong>Pengecatan.</strong> Yang dibatasi banyak truknya: A dan B dijumlahkan, paling banyak 8.</li><li><strong>Pesanan.</strong> "Paling sedikit 2 truk A" ditulis $x_1 \ge 2$.</li><li><strong>Bauran.</strong> "A sedikitnya sepertiga B" ditulis $x_1 \ge \tfrac{1}{3}x_2$. Kalikan 3 lalu pindahkan ke kiri: $3x_1 - x_2 \ge 0$. Contoh: kalau B = 6, maka A paling sedikit 2.</li></ol></div></details>
+
+    <div class="box box--awas">
+      <div class="box__t">Dua kendala yang paling sering salah ditulis</div>
+      <ul style="margin-bottom:0">
+        <li><strong>3⅓ harus ditulis 10/3, bukan 3,3.</strong> Memakai 3,3 membuat titik potongnya
+          meleset dan jawaban akhirnya ikut salah. Trik: kalikan seluruh kendala dengan 3 →
+          $6x_1 + 10x_2 \le 60$. Jauh lebih enak dihitung.</li>
+        <li><strong>“A sedikitnya ⅓ jumlah B”</strong> berarti $x_1 \ge \tfrac{1}{3}x_2$,
+          bukan $x_2 \ge \tfrac{1}{3}x_1$. Bacanya: yang menjadi <em>patokan</em> adalah B;
+          A harus <em>setidaknya sepertiganya</em>.</li>
+      </ul>
+    </div>
+
+    <h3 id="s1-2022-jawaban-c">Jawaban (c) — Solusi optimal</h3>
+
+    <p>Dengan hanya dua variabel, cara tercepat dan paling meyakinkan adalah grafik:</p>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Penyelesaian grafis LP PINECAMP">
+
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M70 340H590M70 304H590M70 268H590M70 232H590M70 196H590M70 160H590M70 124H590M70 88H590M70 52H590"></path>
+          <path d="M70 52V340M122 52V340M174 52V340M226 52V340M278 52V340M330 52V340M382 52V340M434 52V340M486 52V340M538 52V340M590 52V340"></path>
+        </g>
+
+        <path d="M174 340 L486 340 L330 232 L174 167 Z" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2" opacity=".85"></path>
+
+        <g fill="none" stroke-width="2">
+          <path d="M70 124 L590 340" stroke="var(--blue)"></path>
+          <path d="M70 52 L486 340" stroke="var(--violet)"></path>
+          <path d="M174 52 L174 340" stroke="var(--rose)"></path>
+          <path d="M70 340 L209 52" stroke="var(--amber)" stroke-dasharray="6 4"></path>
+        </g>
+
+        <g stroke="var(--ink-2)" stroke-width="2" fill="none">
+          <path d="M70 52V340H590"></path>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)">
+          <text x="70" y="358" text-anchor="middle">0</text>
+          <text x="174" y="358" text-anchor="middle">2</text>
+          <text x="278" y="358" text-anchor="middle">4</text>
+          <text x="382" y="358" text-anchor="middle">6</text>
+          <text x="486" y="358" text-anchor="middle">8</text>
+          <text x="590" y="358" text-anchor="middle">10</text>
+          <text x="58" y="344" text-anchor="end">0</text>
+          <text x="58" y="276" text-anchor="end">2</text>
+          <text x="58" y="236" text-anchor="end">3</text>
+          <text x="58" y="200" text-anchor="end">4</text>
+          <text x="58" y="128" text-anchor="end">6</text>
+          <text x="58" y="56" text-anchor="end">8</text>
+        </g>
+        <text x="330" y="382" class="tx" text-anchor="middle">x₁ — jumlah truk tipe A</text>
+        <text x="20" y="196" class="tx" text-anchor="middle" transform="rotate(-90 20 196)">x₂ — truk tipe B</text>
+
+        <g>
+          <circle cx="174" cy="340" r="5" fill="var(--ink-2)"></circle>
+          <circle cx="486" cy="340" r="5" fill="var(--ink-2)"></circle>
+          <circle cx="174" cy="167" r="5" fill="var(--ink-2)"></circle>
+          <circle cx="330" cy="232" r="8" fill="var(--green)" stroke="var(--surface)" stroke-width="2.5"></circle>
+        </g>
+        <g class="tx-s">
+          <text x="182" y="332">(2, 0) → 12</text>
+          <text x="470" y="332" text-anchor="end">(8, 0) → 48</text>
+          <text x="182" y="160">(2 ; 4,8) → 55,2</text>
+          <text x="344" y="226" font-weight="700" fill="var(--green)">(5, 3) → 57 ← optimum</text>
+        </g>
+        <g class="tx-s">
+          <text x="596" y="336" fill="var(--blue)" text-anchor="end">perakitan</text>
+          <text x="470" y="100" fill="var(--violet)">pengecatan</text>
+          <text x="180" y="66" fill="var(--rose)">x₁ ≥ 2</text>
+          <text x="214" y="66" fill="var(--amber)">x₂ ≤ 3x₁</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        <b>Daerah layak (hijau) dan keempat titik sudutnya.</b> Nilai $Z$ dihitung di tiap sudut;
+        yang terbesar adalah $(5,3)$ dengan $Z = 57$. Garis putus-putus $x_2 \le 3x_1$ ternyata
+        <b>tidak pernah mengikat</b> — ia berada jauh di luar daerah layak.
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Pengujian semua titik sudut.</caption>
+        <thead><tr><th>Titik sudut</th><th>Asalnya dari</th><th class="num">$Z = 6x_1 + 9x_2$</th></tr></thead>
+        <tbody>
+          <tr><td>(2 ; 0)</td><td>$x_1 = 2$ bertemu sumbu $x_1$</td><td class="num">12</td></tr>
+          <tr><td>(8 ; 0)</td><td>Pengecatan bertemu sumbu $x_1$</td><td class="num">48</td></tr>
+          <tr><td><strong>(5 ; 3)</strong></td><td><strong>Perakitan bertemu pengecatan</strong></td><td class="num opt"><strong>57</strong></td></tr>
+          <tr><td>(2 ; 4,8)</td><td>$x_1 = 2$ bertemu perakitan</td><td class="num">55,2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="solve">
+      <summary>Lihat cara mencari titik (5, 3) secara aljabar</summary>
+      <div class="inner">
+        <p>Titik ini adalah perpotongan kendala perakitan dan pengecatan. Dua persamaan, dua variabel:</p>
+        <div class="fx">
+          $$\begin{cases} 2x_1 + \tfrac{10}{3}x_2 = 20 \\ x_1 + x_2 = 8 \end{cases}$$
+        </div>
+        <p>Dari persamaan kedua, $x_1 = 8 - x_2$. Masukkan ke persamaan pertama:</p>
+        <div class="fx">
+          $$2(8 - x_2) + \tfrac{10}{3}x_2 = 20 \;\Longrightarrow\; 16 + \tfrac{4}{3}x_2 = 20
+          \;\Longrightarrow\; x_2 = 3 \;\Longrightarrow\; x_1 = 5$$
+        </div>
+        <p>Periksa seluruh kendala:</p>
+        <ul>
+          <li>Perakitan: $2(5) + \tfrac{10}{3}(3) = 10 + 10 = 20 \le 20$ ✓ <strong>mengikat</strong></li>
+          <li>Pengecatan: $5 + 3 = 8 \le 8$ ✓ <strong>mengikat</strong></li>
+          <li>Minimum A: $5 \ge 2$ ✓ longgar</li>
+          <li>Bauran: $3(5) = 15 \ge 3$ ✓ longgar sekali</li>
+        </ul>
+        <p style="margin-bottom:0">
+          Keduanya bilangan bulat, jadi solusi LP langsung menjadi solusi bilangan bulat.
+          (Kalau penasaran: titik bulat terbaik berikutnya adalah (6,2) dan (3,4), keduanya $Z = 54$.)
+        </p>
+      </div>
+    </details>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (c)</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$x_1 = 5 \text{ truk A},\qquad x_2 = 3 \text{ truk B},\qquad Z = \textbf{Rp } 57 \text{ juta per bulan}$$
+      </div>
+      <p style="margin-bottom:0">
+        Kedua fasilitas terpakai <strong>habis</strong>: perakitan 20 dari 20 orang-minggu,
+        pengecatan 8 dari 8 truk. Inilah ciri solusi yang benar-benar efisien —
+        tidak ada kapasitas yang tersisa percuma.
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Kenapa bukan truk B semuanya, padahal labanya lebih besar?</div>
+      <p style="margin-bottom:0">
+        Karena yang menentukan bukan laba per unit, melainkan <strong>laba per orang-minggu
+        perakitan</strong> — sumber daya yang paling sesak:
+        truk A $= 6/2 = \textbf{3 juta}$ per orang-minggu, truk B $= 9/(10/3) = \textbf{2,7 juta}$
+        per orang-minggu. Truk A justru lebih “hemat waktu rakit”.
+        Tetapi truk A juga tidak boleh dibuat semuanya, karena pengecatan membatasi jumlah
+        <em>unit</em> (bukan jam), dan dari sisi itu truk B yang lebih berharga
+        (9 juta vs 6 juta per unit). Dua tekanan yang berlawanan inilah yang menghasilkan
+        campuran 5 : 3.
+      </p>
+    </div>
+
+    <h3 id="s1-2022-jawaban-d">Jawaban (d) — Berapa layak dibayar untuk kapasitas tambahan?</h3>
+
+    <div class="plain">
+      <b>Pertanyaan ini sebenarnya:</b> “kalau saya bisa menambah satu orang-minggu perakitan,
+      berapa tambahan untung yang saya dapat?” Jawabannya adalah batas tertinggi yang pantas
+      dibayar. Namanya <strong>harga bayangan</strong> (<em>shadow price</em>).
+    </div>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">$y_1$</td><td data-l="Cara membaca">"ye satu"</td><td data-l="Artinya">Nilai <strong>satu orang-minggu</strong> perakitan tambahan</td><td data-l="Satuan">juta rupiah per orang-minggu</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">$y_2$</td><td data-l="Cara membaca">"ye dua"</td><td data-l="Artinya">Nilai <strong>satu jatah</strong> pengecatan tambahan (<em>throughput</em> = banyak truk yang bisa dilewatkan)</td><td data-l="Satuan">juta rupiah per truk</td><td data-l="Di contoh ini">dicari</td></tr></tbody></table></div></div>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Dari mana dua persamaannya?</summary><div class="jelas__b"><p>Bayangkan PINECAMP <strong>menyewakan</strong> fasilitasnya kepada orang lain dengan harga $y_1$ dan $y_2$.</p>
+<ol><li>Membuat satu truk A memakai 2 orang-minggu dan 1 jatah cat. Kalau semua itu disewakan, uangnya $2y_1 + 1y_2$.</li><li>Harga sewa yang <strong>pas</strong> adalah yang sama persis dengan laba yang dilepas, yaitu 6 juta. Lebih murah dari itu rugi; lebih mahal tidak ada yang mau. Jadi $2y_1 + y_2 = 6$.</li><li>Truk B memakai $\tfrac{10}{3}$ orang-minggu dan 1 jatah cat, labanya 9 juta. Jadi $\tfrac{10}{3}y_1 + y_2 = 9$.</li></ol>
+<p>Cara ini berlaku karena kedua fasilitas <strong>terpakai habis</strong> (mengikat) dan kedua truk memang dibuat. Nama resminya <em>masalah dual</em>.</p></div></details>
+
+    <div class="fx">
+      $$\begin{cases}
+      \text{truk A: } & 2y_1 + 1y_2 = 6 \\
+      \text{truk B: } & \tfrac{10}{3}y_1 + 1y_2 = 9
+      \end{cases}$$
+      <div class="fx__cap">$y_1$ = nilai satu orang-minggu perakitan; $y_2$ = nilai satu unit throughput pengecatan.</div>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Kurangkan truk B − truk A</td><td data-l="Hitungannya">$\left(\tfrac{10}{3} - 2\right)y_1 = 9 - 6$</td><td data-l="Angkanya dari mana">$y_2$ habis karena sama-sama 1</td></tr><tr><td data-l="Yang dihitung">Hitung selisihnya</td><td data-l="Hitungannya">$\tfrac{4}{3}\,y_1 = 3$</td><td data-l="Angkanya dari mana">$\tfrac{10}{3} - \tfrac{6}{3} = \tfrac{4}{3}$</td></tr><tr><td data-l="Yang dihitung">Nilai perakitan</td><td data-l="Hitungannya">$y_1 = 3 \div \tfrac{4}{3} = \mathbf{2{,}25}$</td><td data-l="Angkanya dari mana">membagi dengan $\tfrac{4}{3}$ = mengalikan dengan $\tfrac{3}{4}$: 3 × 0,75</td></tr><tr><td data-l="Yang dihitung">Masukkan ke truk A</td><td data-l="Hitungannya">$2(2{,}25) + y_2 = 6$</td><td data-l="Angkanya dari mana">$4{,}5 + y_2 = 6$</td></tr><tr><td data-l="Yang dihitung">Nilai pengecatan</td><td data-l="Hitungannya">$y_2 = 6 - 4{,}5 = \mathbf{1{,}5}$</td><td data-l="Angkanya dari mana">juta rupiah per truk</td></tr></tbody></table></div></div>
+
+    <details class="solve">
+      <summary>Buktikan sendiri: tambah kapasitas, lalu hitung ulang</summary>
+      <div class="inner">
+        <p><strong>Perakitan 20 → 21 orang-minggu.</strong> Titik potong baru:
+          $x_1 + x_2 = 8$ dan $2x_1 + \tfrac{10}{3}x_2 = 21$ → $x_2 = 3{,}75$, $x_1 = 4{,}25$.</p>
+        <div class="fx">$$Z = 6(4{,}25) + 9(3{,}75) = 25{,}5 + 33{,}75 = 59{,}25 = 57 + \textbf{2,25} \;✓$$</div>
+        <p><strong>Pengecatan 8 → 9 unit.</strong> Titik potong baru:
+          $x_1 + x_2 = 9$ dan $2x_1 + \tfrac{10}{3}x_2 = 20$ → $x_2 = 1{,}5$, $x_1 = 7{,}5$.</p>
+        <div class="fx">$$Z = 6(7{,}5) + 9(1{,}5) = 45 + 13{,}5 = 58{,}5 = 57 + \textbf{1,5} \;✓$$</div>
+      </div>
+    </details>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (d)</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Waktu perakitan tambahan:</strong> PINECAMP sebaiknya bersedia membayar
+          <strong>sampai Rp 2,25 juta per orang-minggu</strong>. Di bawah itu untung,
+          persis di situ impas, di atas itu rugi.</li>
+        <li><strong>Peningkatan throughput pengecatan:</strong> bersedia membayar
+          <strong>sampai Rp 1,5 juta per unit tambahan</strong>.</li>
+      </ul>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        <strong>Mana yang lebih mendesak?</strong> Perakitan. Satu orang-minggu tambahan
+        bernilai Rp 2,25 juta, sedangkan satu unit tambahan kapasitas cat hanya Rp 1,5 juta.
+        Kalau anggaran terbatas, tambah tenaga perakitan dulu. Secara praktis: menambah
+        <em>satu pekerja perakitan</em> berarti +4 orang-minggu per bulan, bernilai
+        $4 \times 2{,}25 = \textbf{Rp } 9$ juta per bulan — selama gajinya di bawah itu, layak direkrut.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Awas · harga bayangan hanya berlaku dalam rentang tertentu</div>
+      <p style="margin-bottom:0">
+        Rp 2,25 juta per orang-minggu <em>tidak</em> berlaku tanpa batas. Di soal ini berlaku selama kapasitas
+        perakitan antara <strong>16 dan 24 orang-minggu</strong>. Pada 24 orang-minggu, jawabannya sudah 2 truk A dan 6 truk B:
+        truk A mentok di pesanan minimum dan pengecatan penuh, jadi tambahan orang-minggu berikutnya tidak bernilai lagi. Menyebutkan batasan ini di lembar
+        jawaban menunjukkan Anda benar-benar paham artinya, bukan sekadar menghafal rumus.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="2022-soal-2-therindo">Soal 2 (2022) — PT Therindo: antrean tongkang di dermaga</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p>
+        <strong>PT Therindo</strong>, perusahaan pembangkit tenaga thermal, mengoperasikan tambang
+        batu bara sendiri. Pelabuhannya terdiri dari <strong>satu tempat sandar</strong> dengan
+        fasilitas <em>loading</em> otomatis yang membutuhkan <strong>waktu rata-rata 6 jam</strong>
+        untuk memuat batu bara ke tongkang, berdistribusi <strong>eksponensial negatif</strong>.
+        Tongkang tiba di pelabuhan secara acak dengan <strong>waktu rata-rata antar kedatangan
+        10 jam</strong>, juga eksponensial negatif. Pelabuhan beroperasi <strong>24 jam per hari</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        (a) Definisikan struktur sistem pelabuhan yang mencakup entitas permanen dan temporer,
+        aktivitas, dan kejadian (<em>event</em>) yang terkait. Apa yang akan saudara gunakan untuk
+        mendefinisikan status (<em>state</em>) dari sistem tersebut?<br>
+        (b) Hitung waktu rata-rata sebuah tongkang berada di sistem, dan total waktu rata-rata dalam
+        sistem untuk semua tongkang yang tiba per hari. Berapa persen waktu menganggur pelabuhan
+        dalam 24 jam?<br>
+        (c) Jika biaya tetap pengoperasian pelabuhan USD 1.200 per hari dan biaya mengoperasikan tongkang
+        USD 1.500 per hari, berapa total biaya fasilitas pelabuhan?<br>
+        (d) Dua alternatif peningkatan fasilitas: <strong>Alternatif 1</strong> — waktu loading
+        rata-rata menjadi 4 jam dengan biaya operasi harian USD 1.500; <strong>Alternatif 2</strong> —
+        menjadi 3 jam dengan biaya operasi harian USD 1.800. Mana yang sebaiknya dipilih?<br>
+        (e) Dengan alternatif yang dipilih, simulasikan perilaku sistem untuk 12 kedatangan tongkang.
+        Gunakan distribusi uniform untuk menentukan nilai variat randomnya. Buat grafik waktu tunggu
+        kedua belas tongkang tersebut.
+      </p>
+    </div>
+
+    <div class="plain">
+      <b>Sebenarnya ini nanya apa, sih?</b> Ada satu dermaga. Kapal datang tidak teratur,
+      rata-rata tiap 10 jam. Memuat satu kapal makan waktu rata-rata 6 jam. Pertanyaannya:
+      berapa lama kapal harus mengantre, berapa biayanya, dan apakah layak membeli alat
+      pemuat yang lebih cepat?
+    </div>
+
+    <div class="analogi">
+      <b>Analogi kasir tunggal di minimarket.</b> Pembeli datang kapan saja, kasirnya cuma satu.
+      Kalau kasir melayani lebih cepat daripada kedatangan pembeli, antrean tidak menumpuk —
+      tapi tetap <em>ada</em> antrean, karena kedatangannya acak: kadang tiga orang datang
+      bersamaan, kadang sepi lama. Itulah mengapa menambah kecepatan kasir mengurangi antrean
+      jauh lebih banyak daripada yang kita kira.
+    </div>
+
+    <h3 id="s2-2022-jawaban-a">Jawaban (a) — Struktur sistem</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Unsur</th><th>Isi</th><th>Penjelasan singkat</th></tr></thead>
+        <tbody>
+          <tr>
+            <th>Entitas permanen</th>
+            <td><strong>Tempat sandar (dermaga)</strong> beserta fasilitas <em>loading</em> otomatisnya; antrean tunggu; operator pelabuhan</td>
+            <td>Selalu ada di dalam sistem, tidak pernah datang atau pergi</td>
+          </tr>
+          <tr>
+            <th>Entitas temporer</th>
+            <td><strong>Tongkang</strong> yang datang, dimuati, lalu meninggalkan pelabuhan</td>
+            <td>Masuk dan keluar sistem; jumlahnya berubah-ubah sepanjang waktu</td>
+          </tr>
+          <tr>
+            <th>Aktivitas</th>
+            <td><strong>Pemuatan batu bara</strong> (dermaga + tongkang bersama-sama, rata-rata 6 jam)<br><strong>Menunggu dalam antrean</strong> (tongkang sendirian)<br><strong>Menganggur</strong> (dermaga sendirian)</td>
+            <td>Berlangsung selama suatu rentang waktu, dan punya durasi</td>
+          </tr>
+          <tr>
+            <th>Kejadian (event)</th>
+            <td><strong>E1 — kedatangan tongkang</strong><br><strong>E2 — pemuatan dimulai</strong><br><strong>E3 — pemuatan selesai / tongkang berangkat</strong></td>
+            <td>Terjadi seketika (durasi nol) dan mengubah status sistem</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Beda aktivitas dan kejadian — ini sering tertukar</div>
+      <p style="margin-bottom:0">
+        <strong>Aktivitas memakan waktu; kejadian tidak.</strong>
+        “Memuat batu bara” adalah aktivitas (berlangsung 6 jam). “Pemuatan selesai” adalah kejadian
+        (terjadi pada satu titik waktu). Setiap aktivitas selalu diapit oleh dua kejadian:
+        satu yang memulainya dan satu yang mengakhirinya.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Status (state) sistem</div>
+      <p style="margin-bottom:0">
+        Status sistem cukup didefinisikan oleh <strong>dua besaran</strong>:
+      </p>
+      <ol style="margin-bottom:0">
+        <li><strong>$n(t)$ — banyaknya tongkang di dalam sistem</strong> pada waktu $t$
+          (yang sedang dimuati + yang sedang mengantre).</li>
+        <li><strong>Status dermaga</strong>: sibuk atau menganggur.</li>
+      </ol>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        Sebenarnya satu saja sudah cukup, karena pada sistem satu pelayan keduanya terkait:
+        $n = 0$ berarti dermaga menganggur, $n \ge 1$ berarti dermaga sibuk dan ada $n-1$
+        tongkang mengantre. Jadi <strong>$n(t)$ adalah variabel status sistem ini</strong>.
+        Inilah yang dicatat dan diperbarui setiap kali sebuah kejadian terjadi.
+      </p>
+    </div>
+
+    <div class="flow">
+      <span class="step">E1 Kedatangan<br><em>n ← n+1</em></span>
+      <span class="arr">→ jika n = 1 →</span>
+      <span class="step hi">E2 Mulai memuat</span>
+      <span class="arr">→ 6 jam →</span>
+      <span class="step">E3 Selesai<br><em>n ← n−1</em></span>
+      <span class="arr">→ jika n &gt; 0 →</span>
+      <span class="step hi">E2 lagi</span>
+    </div>
+
+    <h3 id="s2-2022-jawaban-b">Jawaban (b) — Waktu dalam sistem dan waktu menganggur</h3>
+
+    <p>
+      Sistem ini berbentuk <strong>M/M/1</strong>: kedatangan acak (Markov), waktu layanan
+      eksponensial (Markov), satu pelayan (1 dermaga). Parameternya:
+    </p>
+
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">$\lambda$</td><td data-l="Cara membaca">"lambda"</td><td data-l="Artinya"><strong>Laju kedatangan</strong>: rata-rata banyak tongkang yang datang tiap jam</td><td data-l="Satuan">tongkang per jam</td><td data-l="Di contoh ini">datang tiap 10 jam → 1 ÷ 10 = 0,1</td></tr><tr><td data-l="Simbol">$\mu$</td><td data-l="Cara membaca">"mu"</td><td data-l="Artinya"><strong>Laju pelayanan</strong>: rata-rata banyak tongkang yang <strong>sanggup</strong> dimuati tiap jam</td><td data-l="Satuan">tongkang per jam</td><td data-l="Di contoh ini">satu tongkang 6 jam → 1 ÷ 6 = 0,1667</td></tr><tr><td data-l="Simbol">$\rho$</td><td data-l="Cara membaca">"rho"</td><td data-l="Artinya"><strong>Kesibukan</strong> dermaga: bagian waktu dermaga bekerja</td><td data-l="Satuan">— (0 sampai 1)</td><td data-l="Di contoh ini">0,6 = 60%</td></tr><tr><td data-l="Simbol">$L$</td><td data-l="Cara membaca">"el", <em>length</em></td><td data-l="Artinya">Rata-rata banyak tongkang <strong>di pelabuhan</strong> (antre + dimuati)</td><td data-l="Satuan">tongkang</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">$L_q$</td><td data-l="Cara membaca">"el-kiu", <em>queue</em> (antrean)</td><td data-l="Artinya">Rata-rata banyak tongkang yang <strong>mengantre</strong> saja</td><td data-l="Satuan">tongkang</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">$W$</td><td data-l="Cara membaca">"we", <em>wait</em></td><td data-l="Artinya">Rata-rata <strong>lama di pelabuhan</strong> (antre + dimuati)</td><td data-l="Satuan">jam</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">$W_q$</td><td data-l="Cara membaca">"we-kiu"</td><td data-l="Artinya">Rata-rata <strong>lama mengantre</strong> saja</td><td data-l="Satuan">jam</td><td data-l="Di contoh ini">dicari</td></tr><tr><td data-l="Simbol">$P_0$</td><td data-l="Cara membaca">"pe nol"</td><td data-l="Artinya">Peluang pelabuhan <strong>kosong</strong> (nol tongkang)</td><td data-l="Satuan">—</td><td data-l="Di contoh ini">dicari</td></tr></tbody></table></div><div class="jelas__cap">Kode <strong>M/M/1</strong>: M pertama = kedatangan acak, M kedua = lama pelayanan acak, 1 = satu pelayan. Acaknya jenis <em>eksponensial</em>: kebanyakan singkat, sesekali lama sekali.</div></div>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Dari mana rumus-rumus antrean?</summary><div class="jelas__b"><p><strong>1. Kesibukan $\rho$.</strong> Tiap 10 jam datang satu tongkang yang butuh dimuati 6 jam. Jadi dermaga bekerja 6 dari setiap 10 jam: $\rho = \frac{6}{10} = 0{,}6$. Dengan simbol: $\rho = \frac{\lambda}{\mu}$. Kalau $\rho$ mencapai 1, antreannya memanjang terus.</p>
+<p><strong>2. Hukum Little, $L = \lambda W$.</strong> Bayangkan warung: tiap jam datang 10 orang dan masing-masing duduk setengah jam. Rata-rata ada 10 × 0,5 = 5 orang di dalam. Jadi <strong>isi = laju datang × lama tinggal</strong>. Berlaku untuk antrean apa pun.</p>
+<p><strong>3. Lama di pelabuhan $W$.</strong> Tongkang yang baru datang rata-rata menemukan $L$ tongkang di depannya. Ia harus menunggu semuanya selesai, lalu dimuati sendiri. Jadi ada $L + 1$ kali pemuatan, masing-masing $\frac{1}{\mu}$ jam: $W = (L + 1) \times \frac{1}{\mu}$. Ganti $L$ dengan $\lambda W$, lalu bereskan:</p>
+<p>$$\mu W = \lambda W + 1 \;\Rightarrow\; \mu W - \lambda W = 1 \;\Rightarrow\; W(\mu - \lambda) = 1 \;\Rightarrow\; W = \frac{1}{\mu - \lambda}$$</p>
+<p><strong>4. Sisanya turunan dari situ.</strong> Lama antre = lama total − lama dimuati: $W_q = W - \frac{1}{\mu}$ (sama dengan $\rho W$). Banyak yang antre: $L_q = \lambda W_q$. Peluang kosong = kebalikan dari sibuk: $P_0 = 1 - \rho$.</p></div></details>
+
+    <div class="box box--rumus">
+      <div class="box__t">Lima rumus M/M/1 yang harus hafal</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent;border-left-color:var(--blue)">
+        $$\rho = \frac{\lambda}{\mu} \qquad
+          L = \frac{\rho}{1-\rho} \qquad
+          L_q = \frac{\rho^2}{1-\rho} \qquad
+          W = \frac{1}{\mu-\lambda} \qquad
+          W_q = \rho W$$
+      </div>
+      <p style="margin-bottom:0" class="tx-s">
+        Hubungan pengikatnya (hukum Little): $L = \lambda W$ dan $L_q = \lambda W_q$.
+        Peluang sistem kosong: $P_0 = 1 - \rho$. Semuanya hanya berlaku kalau $\rho &lt; 1$.
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Menghitung W tanpa rumus hafalan</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Tulis idenya</td><td data-l="Hitungannya">$W = (L + 1) \times 6$</td><td data-l="Angkanya dari mana">menunggu $L$ tongkang di depan + dimuati sendiri, masing-masing 6 jam</td></tr><tr><td data-l="Yang dihitung">Ganti $L$ dengan $0{,}1W$</td><td data-l="Hitungannya">$W = (0{,}1W + 1) \times 6$</td><td data-l="Angkanya dari mana">hukum Little, $\lambda = 0{,}1$</td></tr><tr><td data-l="Yang dihitung">Buka kurung</td><td data-l="Hitungannya">$W = 0{,}6W + 6$</td><td data-l="Angkanya dari mana">0,1 × 6 = 0,6</td></tr><tr><td data-l="Yang dihitung">Kumpulkan</td><td data-l="Hitungannya">$0{,}4W = 6$</td><td data-l="Angkanya dari mana">$W - 0{,}6W = 0{,}4W$</td></tr><tr><td data-l="Yang dihitung">Bagi</td><td data-l="Hitungannya">$W = 6 \div 0{,}4 = \mathbf{15}$ <strong>jam</strong></td><td data-l="Angkanya dari mana">sama dengan rumus $\frac{1}{\mu-\lambda} = \frac{1}{0{,}0667}$</td></tr></tbody></table></div></div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Besaran</th><th>Hitungan</th><th class="num">Hasil</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><th>$W$</th><td>$1 \div (0{,}1667-0{,}1) = 1 \div 0{,}0667$</td><td class="num opt">15 jam</td><td>Rata-rata sebuah tongkang berada di pelabuhan (menunggu + dimuati)</td></tr>
+          <tr><th>$W_q$</th><td>$15 - 6$, atau $0{,}6 \times 15$</td><td class="num">9 jam</td><td>Dari 15 jam itu, 9 jam hanya menunggu giliran</td></tr>
+          <tr><th>$L$</th><td>$\lambda W = 0{,}1 \times 15$, atau $0{,}6 \div 0{,}4$</td><td class="num">1,5 tongkang</td><td>Rata-rata ada 1,5 tongkang di pelabuhan setiap saat</td></tr>
+          <tr><th>$L_q$</th><td>$\lambda W_q = 0{,}1 \times 9$, atau $0{,}36 \div 0{,}4$</td><td class="num">0,9 tongkang</td><td>Rata-rata 0,9 tongkang sedang mengantre</td></tr>
+          <tr><th>$P_0$</th><td>$1-0{,}6$</td><td class="num">0,40</td><td>40% waktu pelabuhan kosong melompong</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (b)</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Waktu rata-rata sebuah tongkang berada di sistem: $W = 15$ jam.</strong>
+          (9 jam menunggu + 6 jam dimuati.)</li>
+        <li><strong>Total waktu seluruh tongkang per hari:</strong> dalam 24 jam datang
+          $24/10 = 2{,}4$ tongkang, masing-masing menghabiskan 15 jam, jadi
+          $2{,}4 \times 15 = \textbf{36 jam-tongkang per hari}$.
+          (Cocokkan: $L \times 24 = 1{,}5 \times 24 = 36$ ✓)</li>
+        <li><strong>Persentase waktu menganggur pelabuhan: $1-\rho = \textbf{40\%}$</strong>,
+          yaitu $0{,}40 \times 24 = \textbf{9,6 jam per hari}$.</li>
+      </ul>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Angka yang mengagetkan — dan inilah inti teori antrean</div>
+      <p style="margin-bottom:0">
+        Dermaga hanya sibuk 60% waktu, <em>menganggur 9,6 jam sehari</em> — tetapi tongkang tetap
+        harus menunggu rata-rata <strong>9 jam</strong>, satu setengah kali lebih lama daripada
+        waktu pemuatannya sendiri. Kok bisa? Karena kedatangannya <strong>acak</strong>,
+        bukan terjadwal. Menganggur dan mengantre bisa terjadi bersamaan dalam satu hari:
+        pagi sepi, sore tiga tongkang datang beruntun. Kalau kedatangannya bisa dijadwalkan
+        rapi, dengan beban yang sama persis, antreannya akan nyaris nol.
+      </p>
+    </div>
+
+    <h3 id="s2-2022-jawaban-c">Jawaban (c) — Total biaya per hari</h3>
+
+    <div class="fx">
+      $$\text{Biaya total} = \underbrace{1.200}_{\text{operasi pelabuhan}}
+      + \underbrace{1.500 \times L}_{\text{tongkang dalam sistem}}
+      = 1.200 + 1.500(1{,}5) = 1.200 + 2.250 = \textbf{USD 3.450 per hari}$$
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Kenapa dikalikan $L$, bukan jumlah tongkang yang datang?</div>
+      <p style="margin-bottom:0">
+        Karena biaya USD 1.500 per hari itu melekat pada tongkang <strong>selama ia berada di sistem</strong> —
+        ia tidak bisa dipakai mengangkut apa pun selagi menunggu atau dimuati.
+        $L = 1{,}5$ berarti “rata-rata 1,5 tongkang tertahan di pelabuhan sepanjang waktu”,
+        jadi biayanya $1.500 \times 1{,}5$ per hari. Cara lain yang memberi hasil sama:
+        36 jam-tongkang per hari × (USD 1.500 ÷ 24 jam) = USD 2.250. ✓
+      </p>
+    </div>
+
+    <h3 id="s2-2022-jawaban-d">Jawaban (d) — Memilih alternatif</h3>
+
+    <p>Hitung ulang seluruh besaran untuk tiap alternatif, lalu bandingkan total biayanya:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Besaran</th><th class="num">Sekarang<br>(6 jam)</th><th class="num">Alternatif 1<br>(4 jam)</th><th class="num">Alternatif 2<br>(3 jam)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>$\mu$ (tongkang/jam)</th><td class="num">0,1667</td><td class="num">0,25</td><td class="num">0,3333</td></tr>
+          <tr><th>$\rho$</th><td class="num">0,600</td><td class="num">0,400</td><td class="num opt">0,300</td></tr>
+          <tr><th>$W$ (jam)</th><td class="num">15,00</td><td class="num">6,67</td><td class="num opt">4,29</td></tr>
+          <tr><th>$W_q$ (jam)</th><td class="num">9,00</td><td class="num">2,67</td><td class="num opt">1,29</td></tr>
+          <tr><th>$L$ (tongkang)</th><td class="num">1,500</td><td class="num">0,667</td><td class="num opt">0,4286</td></tr>
+          <tr><th>Biaya operasi pelabuhan</th><td class="num">USD 1.200</td><td class="num">USD 1.500</td><td class="num">USD 1.800</td></tr>
+          <tr><th>Biaya tongkang = USD 1.500 × L</th><td class="num">USD 2.250,00</td><td class="num">USD 1.000,00</td><td class="num">USD 642,86</td></tr>
+          <tr><th>TOTAL per hari</th><td class="num">USD 3.450,00</td><td class="num">USD 2.500,00</td><td class="num opt"><strong>USD 2.442,86</strong></td></tr>
+          <tr><th>Penghematan vs sekarang</th><td class="num">—</td><td class="num">USD 950,00</td><td class="num opt">USD 1.007,14</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Contoh lengkap: kolom Alternatif 2 (memuat 3 jam)</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Laju pelayanan</td><td data-l="Hitungannya">$\mu = 1 \div 3 = 0{,}3333$</td><td data-l="Angkanya dari mana">tongkang per jam</td></tr><tr><td data-l="Yang dihitung">Kesibukan</td><td data-l="Hitungannya">$\rho = 0{,}1 \div 0{,}3333 = 0{,}3$</td><td data-l="Angkanya dari mana">kedatangan tidak berubah, tetap 0,1. Sama dengan 3 jam kerja dari tiap 10 jam</td></tr><tr><td data-l="Yang dihitung">Lama di pelabuhan</td><td data-l="Hitungannya">$W = 1 \div (0{,}3333 - 0{,}1) = 4{,}29$ jam</td><td data-l="Angkanya dari mana">$1 \div 0{,}2333$</td></tr><tr><td data-l="Yang dihitung">Lama mengantre</td><td data-l="Hitungannya">$W_q = 4{,}29 - 3 = 1{,}29$ jam</td><td data-l="Angkanya dari mana">lama total − lama dimuati</td></tr><tr><td data-l="Yang dihitung">Tongkang di pelabuhan</td><td data-l="Hitungannya">$L = 0{,}1 \times 4{,}2857 = 0{,}4286$</td><td data-l="Angkanya dari mana">hukum Little</td></tr><tr><td data-l="Yang dihitung">Biaya tongkang</td><td data-l="Hitungannya">$1.500 \times 0{,}4286 = 642{,}86$</td><td data-l="Angkanya dari mana">USD 1.500 per tongkang per hari</td></tr><tr><td data-l="Yang dihitung"><strong>Biaya total per hari</strong></td><td data-l="Hitungannya">$1.800 + 642{,}86 = \mathbf{2.442{,}86}$</td><td data-l="Angkanya dari mana">biaya operasi Alternatif 2 + biaya tongkang, dalam USD</td></tr></tbody></table></div><div class="jelas__cap">Alternatif 1 dihitung dengan cara yang sama: μ = 1 ÷ 4 = 0,25, W = 1 ÷ 0,15 = 6,67 jam, L = 0,667, biaya 1.500 + 1.000 = 2.500.</div></div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (d)</div>
+      <p>
+        <strong>Pilih Alternatif 2</strong> (waktu loading 3 jam), dengan total biaya
+        <strong>USD 2.442,86 per hari</strong> — termurah dari ketiganya.
+        Penghematan dibanding keadaan sekarang: <strong>USD 1.007,14 per hari</strong>,
+        atau sekitar <strong>USD 367.600 per tahun</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Namun perlu dicatat:</strong> Alternatif 2 hanya unggul <strong>USD 57,14 per hari</strong>
+        atas Alternatif 1 — selisih yang sangat tipis (2,3%). Artinya pilihan ini
+        <em>tidak kokoh</em>: cukup biaya operasi Alternatif 2 naik di atas USD 1.857, atau biaya
+        tongkang ternyata lebih kecil dari USD 1.500 per hari, maka Alternatif 1 yang menang.
+        Jawaban yang baik menyebutkan hal ini, bukan sekadar mengumumkan pemenangnya.
+      </p>
+    </div>
+
+    <details class="solve">
+      <summary>Berapa batas biaya operasi Alternatif 2 agar tetap menang?</summary>
+      <div class="inner">
+        <p>Misalkan biaya operasi Alternatif 2 adalah $C$. Alternatif 2 menang bila:</p>
+        <div class="fx">$$C + 1.500(0{,}4286) &lt; 1.500 + 1.500(0{,}6667) \;\Longrightarrow\; C &lt; 2.500 - 642{,}86 = \textbf{USD 1.857{,}14}$$</div>
+        <p style="margin-bottom:0">
+          Jadi ruang geraknya hanya USD 57,14 dari biaya yang diajukan (USD 1.800).
+          Sebaliknya, kalau biaya tongkang ternyata lebih rendah dari USD 1.500 per hari,
+          keunggulan mengurangi antrean mengecil dan Alternatif 1 (yang lebih murah
+          biaya tetapnya) menjadi pilihan yang lebih bijak.
+        </p>
+      </div>
+    </details>
+
+    <h3 id="s2-2022-jawaban-e">Jawaban (e) — Simulasi 12 kedatangan</h3>
+
+    <p>
+      Simulasi dijalankan untuk <strong>alternatif terpilih (Alternatif 2)</strong>:
+      rata-rata antar kedatangan 10 jam, rata-rata pemuatan 3 jam.
+    </p>
+
+    <ol class="steps">
+      <li><strong>Bangkitkan bilangan acak seragam $u \in (0,1)$.</strong>
+        Di ujian, ambil dari tabel bilangan acak atau tulis sendiri — yang penting konsisten
+        dan ditampilkan, agar hasilnya dapat ditelusuri.</li>
+      <li><strong>Ubah menjadi variat eksponensial</strong> dengan metode transformasi balik:
+        <div class="fx" style="margin:.5rem 0">$$X = -\text{rata-rata} \times \ln(1-u)$$</div>
+        Dipakai dua kali: sekali untuk waktu antar kedatangan (rata-rata 10),
+        sekali untuk waktu pemuatan (rata-rata 3).
+<details class="jelas jelas--asal" open><summary class="jelas__t">Dari mana rumus $-\text{rata-rata} \times \ln(1-u)$?</summary><div class="jelas__b"><p>Kita butuh mengubah angka acak (0 sampai 1) menjadi <strong>lama waktu</strong> yang acaknya mirip kenyataan.</p>
+<ol><li>Untuk waktu acak jenis eksponensial, peluang "lamanya tidak lebih dari $X$" adalah $1 - e^{-X/m}$, dengan $m$ = rata-rata.</li><li>Anggap angka acak $u$ sebagai peluang itu: $u = 1 - e^{-X/m}$.</li><li>Pindahkan: $e^{-X/m} = 1 - u$.</li><li>Cari pangkatnya dengan tombol ln: $-\frac{X}{m} = \ln(1-u)$, jadi $X = -m \times \ln(1-u)$.</li></ol>
+<p>Tanda minus di depan <strong>bukan</strong> berarti waktunya negatif. Nilai ln dari angka di bawah 1 memang minus, dan minus kali minus menjadi plus.</p></div></details>
+      </li>
+      <li><strong>Jalankan jam simulasi</strong> dengan tiga aturan sederhana:
+        <div class="fx" style="margin:.5rem 0">
+          $$\text{Datang}_n = \text{Datang}_{n-1} + \text{Antar}_n$$
+          $$\text{Mulai}_n = \max(\text{Datang}_n,\ \text{Selesai}_{n-1})$$
+          $$\text{Selesai}_n = \text{Mulai}_n + \text{Layan}_n, \qquad
+          \text{Tunggu}_n = \text{Mulai}_n - \text{Datang}_n$$
+        </div>
+      </li>
+    </ol>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Tabel simulasi (semua waktu dalam jam, dihitung sejak jam 0).</caption>
+        <thead>
+          <tr><th class="num">Tongkang</th><th class="num">$u_1$</th><th class="num">Antar</th><th class="num">Datang</th><th class="num">$u_2$</th><th class="num">Layan</th><th class="num">Mulai</th><th class="num">Selesai</th><th class="num">Tunggu</th><th class="num">Di sistem</th><th class="num">Dermaga nganggur</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">0,37</td><td class="num">4,62</td><td class="num">4,62</td><td class="num">0,52</td><td class="num">2,20</td><td class="num">4,62</td><td class="num">6,82</td><td class="num">0,00</td><td class="num">2,20</td><td class="num">4,62</td></tr>
+          <tr><td class="num">2</td><td class="num">0,84</td><td class="num">18,33</td><td class="num">22,95</td><td class="num">0,19</td><td class="num">0,63</td><td class="num">22,95</td><td class="num">23,58</td><td class="num">0,00</td><td class="num">0,63</td><td class="num">16,12</td></tr>
+          <tr><td class="num">3</td><td class="num">0,12</td><td class="num">1,28</td><td class="num">24,22</td><td class="num">0,73</td><td class="num">3,93</td><td class="num">24,22</td><td class="num">28,15</td><td class="num">0,00</td><td class="num">3,93</td><td class="num">0,65</td></tr>
+          <tr><td class="num">4</td><td class="num">0,56</td><td class="num">8,21</td><td class="num">32,43</td><td class="num">0,41</td><td class="num">1,58</td><td class="num">32,43</td><td class="num">34,02</td><td class="num">0,00</td><td class="num">1,58</td><td class="num">4,28</td></tr>
+          <tr><td class="num">5</td><td class="num">0,91</td><td class="num">24,08</td><td class="num">56,51</td><td class="num">0,88</td><td class="num">6,36</td><td class="num">56,51</td><td class="num">62,87</td><td class="num">0,00</td><td class="num">6,36</td><td class="num">22,50</td></tr>
+          <tr style="background:var(--rose-soft)"><td class="num">6</td><td class="num">0,28</td><td class="num">3,29</td><td class="num">59,80</td><td class="num">0,33</td><td class="num">1,20</td><td class="num">62,87</td><td class="num">64,08</td><td class="num bad"><strong>3,08</strong></td><td class="num">4,28</td><td class="num">0,00</td></tr>
+          <tr><td class="num">7</td><td class="num">0,63</td><td class="num">9,94</td><td class="num">69,74</td><td class="num">0,60</td><td class="num">2,75</td><td class="num">69,74</td><td class="num">72,49</td><td class="num">0,00</td><td class="num">2,75</td><td class="num">5,67</td></tr>
+          <tr style="background:var(--rose-soft)"><td class="num">8</td><td class="num">0,07</td><td class="num">0,73</td><td class="num">70,47</td><td class="num">0,15</td><td class="num">0,49</td><td class="num">72,49</td><td class="num">72,98</td><td class="num bad"><strong>2,02</strong></td><td class="num">2,51</td><td class="num">0,00</td></tr>
+          <tr><td class="num">9</td><td class="num">0,49</td><td class="num">6,73</td><td class="num">77,20</td><td class="num">0,95</td><td class="num">8,99</td><td class="num">77,20</td><td class="num">86,19</td><td class="num">0,00</td><td class="num">8,99</td><td class="num">4,22</td></tr>
+          <tr><td class="num">10</td><td class="num">0,75</td><td class="num">13,86</td><td class="num">91,06</td><td class="num">0,47</td><td class="num">1,90</td><td class="num">91,06</td><td class="num">92,97</td><td class="num">0,00</td><td class="num">1,90</td><td class="num">4,88</td></tr>
+          <tr><td class="num">11</td><td class="num">0,21</td><td class="num">2,36</td><td class="num">93,42</td><td class="num">0,26</td><td class="num">0,90</td><td class="num">93,42</td><td class="num">94,32</td><td class="num">0,00</td><td class="num">0,90</td><td class="num">0,45</td></tr>
+          <tr><td class="num">12</td><td class="num">0,68</td><td class="num">11,39</td><td class="num">104,81</td><td class="num">0,81</td><td class="num">4,98</td><td class="num">104,81</td><td class="num">109,80</td><td class="num">0,00</td><td class="num">4,98</td><td class="num">10,49</td></tr>
+          <tr><th colspan="8">Rata-rata / jumlah</th><td class="num"><strong>0,42</strong></td><td class="num"><strong>3,42</strong></td><td class="num"><strong>73,88</strong></td></tr>
+        </tbody>
+      </table>
+      <caption>Contoh baris 1: $u_1 = 0{,}37 \Rightarrow -10\ln(1-0{,}37) = 4{,}62$ jam; $u_2 = 0{,}52 \Rightarrow -3\ln(1-0{,}52) = 2{,}20$ jam.</caption>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Membaca baris 6, tongkang yang harus menunggu</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Jarak datang</td><td data-l="Hitungannya">$-10 \times \ln(1 - 0{,}28) = -10 \times (-0{,}3285) = 3{,}29$</td><td data-l="Angkanya dari mana">$u_1 = 0{,}28$, rata-rata 10 jam</td></tr><tr><td data-l="Yang dihitung">Jam datang</td><td data-l="Hitungannya">$56{,}51 + 3{,}29 = 59{,}80$</td><td data-l="Angkanya dari mana">jam datang tongkang 5 + jarak datang</td></tr><tr><td data-l="Yang dihitung">Jam mulai dimuati</td><td data-l="Hitungannya">$\max(59{,}80;\ 62{,}87) = 62{,}87$</td><td data-l="Angkanya dari mana">yang <strong>lebih akhir</strong> antara jam datang dan jam dermaga selesai dengan tongkang 5</td></tr><tr><td data-l="Yang dihitung">Lama menunggu</td><td data-l="Hitungannya">$62{,}87 - 59{,}80 \approx 3{,}08$ <strong>jam</strong></td><td data-l="Angkanya dari mana">mulai − datang (selisih 0,01 karena pembulatan)</td></tr><tr><td data-l="Yang dihitung">Lama dimuati</td><td data-l="Hitungannya">$-3 \times \ln(1 - 0{,}33) = 1{,}20$</td><td data-l="Angkanya dari mana">$u_2 = 0{,}33$, rata-rata 3 jam</td></tr><tr><td data-l="Yang dihitung">Jam selesai</td><td data-l="Hitungannya">$62{,}87 + 1{,}20 \approx 64{,}08$</td><td data-l="Angkanya dari mana">mulai + lama dimuati</td></tr><tr><td data-l="Yang dihitung">Dermaga menganggur</td><td data-l="Hitungannya">$0$</td><td data-l="Angkanya dari mana">dermaga langsung lanjut. Kalau tongkang datang setelah dermaga kosong, menganggurnya = jam mulai − jam selesai sebelumnya</td></tr></tbody></table></div></div>
+
+    <div class="fig">
+      <svg viewBox="0 0 640 270" role="img" aria-label="Grafik waktu tunggu dua belas tongkang">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M60 210H600M60 161H600M60 113H600M60 64H600"></path>
+        </g>
+        <g fill="var(--c-pemsis)">
+          <rect x="68"  y="208" width="29" height="2" rx="1"></rect>
+          <rect x="113" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="158" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="203" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="248" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="293" y="60"  width="29" height="150" rx="2" fill="var(--rose)"></rect>
+          <rect x="338" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="383" y="112" width="29" height="98"  rx="2" fill="var(--rose)"></rect>
+          <rect x="428" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="473" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="518" y="208" width="29" height="2" rx="1"></rect>
+          <rect x="563" y="208" width="29" height="2" rx="1"></rect>
+        </g>
+        <path d="M60 36V210H600" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" fill="var(--ink-3)">
+          <text x="52" y="214" text-anchor="end">0</text>
+          <text x="52" y="165" text-anchor="end">1</text>
+          <text x="52" y="117" text-anchor="end">2</text>
+          <text x="52" y="68"  text-anchor="end">3</text>
+          <text x="82"  y="228" text-anchor="middle">1</text>
+          <text x="127" y="228" text-anchor="middle">2</text>
+          <text x="172" y="228" text-anchor="middle">3</text>
+          <text x="217" y="228" text-anchor="middle">4</text>
+          <text x="262" y="228" text-anchor="middle">5</text>
+          <text x="307" y="228" text-anchor="middle">6</text>
+          <text x="352" y="228" text-anchor="middle">7</text>
+          <text x="397" y="228" text-anchor="middle">8</text>
+          <text x="442" y="228" text-anchor="middle">9</text>
+          <text x="487" y="228" text-anchor="middle">10</text>
+          <text x="532" y="228" text-anchor="middle">11</text>
+          <text x="577" y="228" text-anchor="middle">12</text>
+        </g>
+        <text x="330" y="252" class="tx" text-anchor="middle">Tongkang ke-</text>
+        <text x="16" y="123" class="tx" text-anchor="middle" transform="rotate(-90 16 123)">Waktu tunggu (jam)</text>
+        <text x="307" y="52" class="tx-s" text-anchor="middle" fill="var(--rose)">3,08</text>
+        <text x="397" y="104" class="tx-s" text-anchor="middle" fill="var(--rose)">2,02</text>
+      </svg>
+      <div class="fig__cap">
+        <b>Grafik waktu tunggu.</b> Hanya <b>2 dari 12 tongkang</b> yang menunggu —
+        keduanya karena datang persis saat tongkang sebelumnya masih dimuati.
+        Sepuluh sisanya langsung dilayani.
+      </div>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (e) — pembacaan hasil simulasi</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Besaran</th><th class="num">Hasil simulasi</th><th class="num">Teori M/M/1</th></tr></thead>
+          <tbody>
+            <tr><td>Rata-rata waktu tunggu $W_q$</td><td class="num">0,42 jam</td><td class="num">1,29 jam</td></tr>
+            <tr><td>Rata-rata waktu di sistem $W$</td><td class="num">3,42 jam</td><td class="num">4,29 jam</td></tr>
+            <tr><td>Dermaga menganggur</td><td class="num">73,88 dari 109,80 jam = <strong>67,3%</strong></td><td class="num">70%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Persentase menganggur sudah sangat dekat dengan teori (67,3% vs 70%), tetapi
+        <strong>waktu tunggu simulasi jauh lebih kecil</strong> daripada teori (0,42 vs 1,29 jam).
+        Ini <em>bukan</em> kesalahan hitung.
+      </p>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Kenapa hasil simulasi 12 kedatangan tidak sama dengan teori?</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Sampelnya terlalu kecil.</strong> Waktu tunggu M/M/1 sangat tidak merata:
+          sebagian besar tongkang tidak menunggu sama sekali, sedangkan sesekali ada yang
+          menunggu sangat lama. Dua belas kedatangan terlalu sedikit untuk menangkap
+          “ekor” yang jarang itu.</li>
+        <li><strong>Sistem dimulai dari keadaan kosong.</strong> Tongkang pertama pasti
+          tidak menunggu. Masa awal ini (<em>transient</em>) menarik rata-rata ke bawah.
+          Dalam simulasi sungguhan, periode awal ini biasanya dibuang
+          (<em>warm-up period</em>) sebelum pengukuran dimulai.</li>
+      </ol>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Kalimat penutup yang akan menaikkan nilai Anda</div>
+      <p style="margin-bottom:0">
+        “Hasil satu kali simulasi pendek tidak boleh langsung dipakai untuk mengambil keputusan.
+        Untuk menaksir kinerja dengan layak, simulasi perlu dijalankan jauh lebih lama
+        (misalnya 1.000 kedatangan) dan <strong>diulang beberapa kali dengan benih acak berbeda</strong>,
+        lalu hasilnya dilaporkan sebagai selang kepercayaan — bukan satu angka tunggal.”
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="2022-soal-3-heuristik">Soal 3 (2022) — Pendekatan heuristik</h2>
+
+    <div class="soal">
+      <div class="soal__t">Soal asli</div>
+      <p style="margin-bottom:0">
+        (a) Apa yang saudara ketahui tentang pendekatan heuristik dalam pencarian solusi?<br>
+        (b) Jelaskan salah satu dari metode heuristik dan prosedur pencarian solusinya.
+      </p>
+    </div>
+
+    <div class="analogi">
+      <b>Analogi mencari kunci yang hilang.</b> Cara pasti: geledah setiap sentimeter rumah —
+      dijamin ketemu, tapi butuh berhari-hari. Cara heuristik: cek dulu saku jaket, meja dekat
+      pintu, dan laci — tempat-tempat yang <em>biasanya</em> benar. Biasanya ketemu dalam dua menit,
+      meski tidak ada jaminan. Heuristik adalah “akal sehat yang dijadikan prosedur”.
+    </div>
+
+    <h3 id="s3-2022-jawaban-a">Jawaban (a) — Apa itu pendekatan heuristik</h3>
+
+    <div class="box box--jawab">
+      <div class="box__t">Jawaban (a)</div>
+      <p>
+        <strong>Pendekatan heuristik adalah cara mencari solusi yang menggunakan aturan praktis
+        atau pengalaman untuk menemukan solusi yang cukup baik dalam waktu yang wajar,
+        tanpa menjamin bahwa solusi itu adalah yang terbaik secara matematis.</strong>
+      </p>
+      <p style="margin-bottom:0">Ciri-cirinya:</p>
+      <ul>
+        <li><strong>Tidak menjamin optimum global.</strong> Inilah harga yang dibayar —
+          dan harus disebutkan secara jujur.</li>
+        <li><strong>Jauh lebih cepat.</strong> Untuk 10 kota, menguji semua rute berarti
+          memeriksa 362.880 kemungkinan; heuristik dapat memberi rute yang baik dalam hitungan detik.</li>
+        <li><strong>Tidak memberi ukuran seberapa jauh dari optimum.</strong>
+          Berbeda dari <em>branch &amp; bound</em>, yang bisa memberi batas kesenjangan.</li>
+        <li><strong>Hasilnya dapat berbeda tiap kali dijalankan</strong>, bila mengandung unsur acak.</li>
+      </ul>
+      <p style="margin-bottom:0"><strong>Kapan heuristik dipakai:</strong></p>
+      <ul style="margin-bottom:0">
+        <li>Ketika masalahnya <strong>NP-hard</strong> dan ukurannya besar, sehingga pencarian
+          pasti memakan waktu tak masuk akal (rute kendaraan, tata letak fasilitas, penjadwalan).</li>
+        <li>Ketika keputusan harus diambil <strong>cepat</strong>, dan solusi 98% optimum hari ini
+          jauh lebih berharga daripada solusi 100% optimum bulan depan.</li>
+        <li>Ketika <strong>datanya sendiri tidak pasti</strong>, sehingga mengejar optimum yang
+          sempurna atas data yang meleset adalah kesia-siaan.</li>
+      </ul>
+    </div>
+
+    <div class="vs">
+      <div>
+        <h4 style="margin-top:0">Metode eksak</h4>
+        <ul style="margin-bottom:0">
+          <li>Dijamin optimum</li>
+          <li>Waktu bisa meledak untuk masalah besar</li>
+          <li>Contoh: simpleks, branch &amp; bound, pemrograman dinamis</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Metode heuristik</h4>
+        <ul style="margin-bottom:0">
+          <li>Tidak dijamin optimum</li>
+          <li>Cepat, dan terkendali waktunya</li>
+          <li>Contoh: nearest neighbour, simulated annealing, genetic algorithm, tabu search</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="s3-2022-jawaban-b">Jawaban (b) — Contoh: Simulated Annealing</h3>
+
+    <div class="analogi">
+      <b>Dari mana namanya?</b> Dari <em>annealing</em>, proses menempa logam: logam dipanaskan
+      sampai atom-atomnya bebas bergerak, lalu <strong>didinginkan perlahan-lahan</strong> agar
+      atom-atom menemukan susunan yang paling rapi dan kuat. Kalau didinginkan mendadak,
+      logam malah rapuh karena atomnya terjebak dalam susunan yang buruk.
+      Algoritma ini meniru persis hal itu.
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Masalah yang dipecahkannya: terjebak di puncak bukit kecil</div>
+      <p style="margin-bottom:0">
+        Pencarian lokal biasa (<em>hill climbing</em>) hanya mau pindah kalau solusinya membaik.
+        Akibatnya ia berhenti di puncak bukit pertama yang ditemui — padahal ada gunung yang
+        jauh lebih tinggi di seberang lembah. <strong>Simulated annealing memperbolehkan
+        langkah yang memperburuk</strong>, dengan peluang tertentu, supaya bisa menuruni lembah
+        dan mendaki gunung yang sebenarnya.
+      </p>
+    </div>
+
+    <ol class="steps">
+      <li><strong>Tentukan solusi awal dan suhu awal.</strong>
+        Buat satu solusi layak $s$ sembarang (atau dari heuristik cepat seperti
+        <em>nearest neighbour</em>). Tetapkan suhu awal $T_0$ yang cukup tinggi, laju
+        pendinginan $\alpha$ (lazimnya 0,8–0,99), dan syarat berhenti.</li>
+      <li><strong>Bangkitkan tetangga.</strong>
+        Ubah sedikit solusi sekarang untuk mendapat $s'$. Bentuk perubahannya bergantung masalah:
+        <em>swap</em> (tukar posisi dua elemen), <em>insertion</em> (pindahkan satu elemen ke
+        tempat lain), atau <em>2-opt</em> (balik urutan satu potongan rute).</li>
+      <li><strong>Hitung selisihnya.</strong>
+        $\Delta = f(s') - f(s)$, dengan $f$ adalah biaya yang ingin diminimumkan.</li>
+      <li><strong>Putuskan terima atau tolak.</strong>
+        <div class="fx" style="margin:.5rem 0">
+          $$P(\text{terima}) = \begin{cases}
+          1, & \text{jika } \Delta \le 0 \ \text{(lebih baik — selalu diterima)} \\[4pt]
+          e^{-\Delta/T}, & \text{jika } \Delta > 0 \ \text{(lebih buruk — diterima bersyarat)}
+          \end{cases}$$
+        </div>
+        Untuk kasus $\Delta > 0$: bangkitkan $r \sim U(0,1)$; terima bila $r &lt; e^{-\Delta/T}$.</li>
+      <li><strong>Turunkan suhu.</strong>
+        $T \leftarrow \alpha T$ setelah sejumlah iterasi pada suhu yang sama.</li>
+      <li><strong>Berhenti</strong> bila suhu sudah sangat rendah, iterasi maksimum tercapai,
+        atau solusi terbaik tidak membaik selama sekian iterasi berturut-turut.
+        Laporkan solusi terbaik yang pernah ditemui — bukan solusi terakhir.</li>
+    </ol>
+
+    <div class="box box--rumus">
+      <div class="box__t">Memahami $e^{-\Delta/T}$ — ini jantung algoritmanya</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th class="num">$\Delta$</th><th class="num">$T$</th><th class="num">$e^{-\Delta/T}$</th><th>Artinya</th></tr></thead>
+          <tbody>
+            <tr><td class="num">5</td><td class="num">100</td><td class="num">0,951</td><td>Suhu tinggi → hampir semua langkah buruk diterima: bebas menjelajah</td></tr>
+            <tr><td class="num">5</td><td class="num">10</td><td class="num">0,607</td><td>Suhu sedang → mulai pemilih</td></tr>
+            <tr><td class="num">5</td><td class="num">1</td><td class="num">0,007</td><td>Suhu rendah → hampir tidak mau memburuk: fokus mematangkan solusi</td></tr>
+            <tr><td class="num">50</td><td class="num">10</td><td class="num">0,007</td><td>Makin buruk langkahnya, makin kecil peluang diterima</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Dua pelajaran dari tabel ini: <strong>(1)</strong> suhu mengatur keberanian menjelajah —
+        tinggi di awal, rendah di akhir; <strong>(2)</strong> pada suhu berapa pun, langkah yang
+        sedikit memburuk lebih mudah diterima daripada yang sangat memburuk.
+      </p>
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Contoh penerapan yang bisa Anda tulis sebagai pelengkap</div>
+      <p style="margin-bottom:0">
+        Pada masalah penugasan tata letak fasilitas, satu solusi adalah penempatan stasiun ke lokasi,
+        tetangganya diperoleh dengan <em>menukar dua stasiun</em>, dan $f$ adalah total biaya
+        perpindahan material. Contoh penugasan pabrik ke lokasi yang dihitung lengkap ada di
+        <a href="pemsis-5-bulat.html#perkalian">Bab 5, perkalian dua saklar</a>.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Satu kalimat yang wajib ada di jawaban (b)</div>
+      <p style="margin-bottom:0">
+        <strong>“Metode ini tidak menjamin ditemukannya optimum global.”</strong>
+        Banyak jawaban menjelaskan prosedurnya dengan rapi, lalu menutupnya dengan
+        “sehingga diperoleh solusi optimal” — dan justru di situ nilainya hilang.
+        Sebutlah apa adanya: heuristik memberi solusi <em>yang baik</em>, bukan solusi
+        <em>yang terbaik</em>.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="2022-soal-4">Soal 4 (2022) — Penilaian rekan kelompok</h2>
+
+    <div class="box box--inti">
+      <div class="box__t">Bukan soal teknis</div>
+      <p style="margin-bottom:0">
+        Soal 4 pada UAS 2022 meminta mahasiswa menilai kontribusi teman-teman anggota kelompoknya
+        dalam skala 0 (sangat rendah) sampai 10 (sangat tinggi), diisi pada tabel berisi
+        kolom NIM, Nama, dan nilai kontribusi. Tidak ada perhitungan yang perlu dipelajari —
+        cukup isi dengan jujur, dan sediakan waktu satu-dua menit di akhir ujian agar
+        tidak terlewat.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="ringkasan-pemsis">Ringkasan kilat Pemsis</h2>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Soal</th><th>Yang diuji</th><th>Jawaban akhir</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2020 · 1</strong></td><td>Teori berpikir sistem</td>
+            <td>Cara pandang melihat keseluruhan dan hubungannya; penerapannya iteratif dalam 7 langkah; manfaat utamanya mencegah solusi yang memperburuk keadaan dan menemukan <em>leverage point</em>.</td></tr>
+          <tr><td><strong>2020 · 2</strong></td><td>Rich picture, 6 elemen, CATWOE, CLD</td>
+            <td>Sub-lingkaran <em>low income</em>. Sebelum intervensi 2 tanda minus → <strong>reinforcing</strong>; sesudah beasiswa/penundaan biaya 1 tanda minus → <strong>balancing</strong>. Biaya Rp 20 juta kembali dalam 20–23 bulan.</td></tr>
+          <tr><td><strong>2020 · 3</strong></td><td>Incremental analysis, EAC</td>
+            <td><strong>Beli 1 truk</strong> + sisanya jasa pihak ketiga, total <strong>Rp 153,83 juta/tahun</strong>. Harga drum aman sampai Rp 587 ribu; kapasitas 60 drum hemat Rp 14,05 juta; diskon 20% membalik keputusan menjadi <strong>tanpa truk</strong> (Rp 166 juta).</td></tr>
+          <tr><td><strong>2020 · 4</strong></td><td>LP, bottleneck, shadow price</td>
+            <td><strong>12 unit Klasik saja</strong>, laba <strong>Rp 2.160 ribu/minggu</strong>. Hanya penghalusan yang mengikat (harga bayangan Rp 4.500/menit). Lembur 10% → 13 unit, Rp 2.340 ribu (+Rp 180 ribu).</td></tr>
+          <tr><td><strong>2022 · 1</strong></td><td>Influence diagram, LP grafis, dual</td>
+            <td><strong>5 truk A + 3 truk B, laba Rp 57 juta/bulan</strong> (bukan 2 &amp; 6 dengan Rp 66 juta). Harga bayangan: perakitan <strong>Rp 2,25 juta</strong>/orang-minggu, pengecatan <strong>Rp 1,5 juta</strong>/unit.</td></tr>
+          <tr><td><strong>2022 · 2</strong></td><td>M/M/1, analisis biaya, simulasi</td>
+            <td>$W = 15$ jam, 36 jam-tongkang/hari, menganggur 40%. Biaya USD 3.450/hari → pilih <strong>Alternatif 2</strong> (USD 2.442,86/hari), unggul tipis USD 57/hari atas Alternatif 1.</td></tr>
+          <tr><td><strong>2022 · 3</strong></td><td>Teori heuristik</td>
+            <td>Aturan praktis yang cepat tetapi tidak menjamin optimum. Contoh: simulated annealing dengan peluang penerimaan $e^{-\Delta/T}$ dan pendinginan bertahap.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Tiga kalimat yang merangkum Pemsis</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Rumuskan masalahnya dulu, baru hitung.</strong> Enam elemen dan CATWOE
+          adalah separuh nilai ujian, dan paling cepat dikerjakan.</li>
+        <li><strong>Cari sumber daya yang paling sesak.</strong> Di Cabwood, PINECAMP, maupun
+          Agroindo, seluruh keputusan ditentukan oleh satu kendala yang mengikat.</li>
+        <li><strong>Jawab sensitivitas dengan “seberapa dekat titik baliknya”,</strong>
+          bukan sekadar “berubah” atau “tidak berubah”.</li>
+      </ol>
+    </div>
+<p class="sumber"><strong>Sumber bab ini:</strong> soal UAS 2020 dan 2022. Teorinya ada di <a href="pemsis-1-sistem.html">Bab 1</a> sampai <a href="pemsis-7-ssm.html">Bab 7</a>.</p>
+<div class="selesai"><p>Sudah paham halaman ini? Tandai supaya kemajuan belajar terlihat di beranda. (Tersimpan di perangkat ini saja.)</p><button type="button" id="tandai" data-hal="pemsis-uas.html" aria-pressed="false">Tandai sudah dipelajari</button></div>
+<nav class="pagenav" aria-label="Navigasi halaman"><a href="pemsis-rumus.html"><span>Sebelumnya</span><b>← Kamus rumus &amp; simbol</b></a><a class="next" href="pemsis-latihan.html"><span>Selanjutnya</span><b>Latihan soal →</b></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in"><div class="c-ps"><h4>Pemodelan Sistem</h4><ul><li><a href="pemsis-1-sistem.html">Berpikir sistem &amp; model</a></li><li><a href="pemsis-2-diagram.html">Menggambar sistem</a></li><li><a href="pemsis-3-metodologi.html">Langkah memodelkan</a></li><li><a href="pemsis-4-linear.html">Pemrograman linear</a></li><li><a href="pemsis-5-bulat.html">Bilangan bulat &amp; biner</a></li><li><a href="pemsis-6-heuristik.html">Heuristik &amp; metaheuristik</a></li><li><a href="pemsis-7-ssm.html">SSM &amp; multimetodologi</a></li><li><a href="pemsis-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="pemsis-uas.html">Pembahasan UAS 2020 &amp; 2022</a></li><li><a href="pemsis-latihan.html">Latihan soal</a></li></ul></div><div class="c-as"><h4>Analisis Statistik</h4><ul><li><a href="anstat-1-dasar.html">Dasar percobaan</a></li><li><a href="anstat-2-anova.html">ANOVA satu faktor</a></li><li><a href="anstat-3-uji-lanjut.html">Kontras &amp; uji lanjut</a></li><li><a href="anstat-4-blok.html">Blok &amp; bujur sangkar Latin</a></li><li><a href="anstat-5-faktorial.html">Percobaan faktorial</a></li><li><a href="anstat-6-dua-pangkat-k.html">Faktorial 2ᵏ &amp; fraksional</a></li><li><a href="anstat-7-rsm.html">Permukaan respons (RSM)</a></li><li><a href="anstat-8-ancova.html">ANCOVA</a></li><li><a href="output-1-cara.html">Baca output: caranya</a></li><li><a href="output-2-fondasi.html">Baca output: fondasi</a></li><li><a href="output-3-anova.html">Baca output: ANOVA</a></li><li><a href="output-4-faktorial.html">Baca output: faktorial</a></li><li><a href="output-5-regresi.html">Baca output: regresi, RSM, ANCOVA</a></li><li><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="anstat-soal.html">Pembahasan contoh soal</a></li><li><a href="anstat-uas.html">Pembahasan UAS 2021</a></li><li><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a></li><li><a href="output-latihan.html">Latihan membaca output</a></li><li><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></li></ul></div><div class="c-mp"><h4>Metodologi Penelitian</h4><ul><li><a href="metlit-1-hakikat.html">Hakikat penelitian</a></li><li><a href="metlit-2-ilmiah.html">Metode &amp; filsafat ilmu</a></li><li><a href="metlit-3-masalah.html">Proses &amp; perumusan masalah</a></li><li><a href="metlit-4-literatur.html">Literatur &amp; kerangka teori</a></li><li><a href="metlit-5-rancangan.html">Rancangan penelitian</a></li><li><a href="metlit-6-digital.html">Etika &amp; transformasi digital</a></li><li><a href="metlit-latihan.html">Latihan soal</a></li></ul></div></div>
+  <div class="footer__bot"><span>Belajar UAS · Pemodelan Sistem, Analisis Statistik, Metodologi Penelitian</span><span>Angka contoh dihitung ulang dengan Python</span></div>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cari" id="cari" role="dialog" aria-modal="true" aria-label="Cari materi" data-src="assets/cari.js?v=f0c5fbd8"><div class="cari__k"><input type="search" placeholder="Cari istilah atau topik…" aria-label="Kata kunci" autocomplete="off"><div class="cari__h"></div></div></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=f0c5fbd8"></script>
+<script src="assets/peta.js?v=f0c5fbd8"></script>
+</body>
+</html>

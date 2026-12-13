@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membaca output ANOVA — Belajar UAS</title>
+<meta name="description" content="ANOVA adalah bentuk output yang paling mungkin keluar. Di sini setiap angka dibedah: satu arah, dua arah dengan interaksi, uji lanjut Tukey, dan grafik sisaan.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 50H52M52 50L74 26M52 50H76M52 50L74 74' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='28' cy='50' r='12' fill='white'/><circle cx='76' cy='25' r='8' fill='white'/><circle cx='78' cy='50' r='8' fill='white'/><circle cx='76' cy='75' r='8' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=f0c5fbd8">
+</head>
+<body class="c-as">
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html"><span class="brand__mark">UAS</span><span>Belajar UAS <span class="brand__sub">· Pemsis, Anstat, Metlit</span></span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Navigasi utama">
+      <div class="dd c-ps"><button type="button" aria-expanded="false">Pemodelan Sistem</button><div class="dd__p"><a href="pemsis-1-sistem.html"><i>1</i><span>Berpikir sistem &amp; model</span></a><a href="pemsis-2-diagram.html"><i>2</i><span>Menggambar sistem</span></a><a href="pemsis-3-metodologi.html"><i>3</i><span>Langkah memodelkan</span></a><a href="pemsis-4-linear.html"><i>4</i><span>Pemrograman linear</span></a><a href="pemsis-5-bulat.html"><i>5</i><span>Bilangan bulat &amp; biner</span></a><a href="pemsis-6-heuristik.html"><i>6</i><span>Heuristik &amp; metaheuristik</span></a><a href="pemsis-7-ssm.html"><i>7</i><span>SSM &amp; multimetodologi</span></a><a href="pemsis-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="pemsis-uas.html"><i>U</i><span>Pembahasan UAS 2020 &amp; 2022</span></a><a href="pemsis-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <div class="dd c-as here"><button type="button" aria-expanded="false">Analisis Statistik</button><div class="dd__p"><a href="anstat-1-dasar.html"><i>1</i><span>Dasar percobaan</span></a><a href="anstat-2-anova.html"><i>2</i><span>ANOVA satu faktor</span></a><a href="anstat-3-uji-lanjut.html"><i>3</i><span>Kontras &amp; uji lanjut</span></a><a href="anstat-4-blok.html"><i>4</i><span>Blok &amp; bujur sangkar Latin</span></a><a href="anstat-5-faktorial.html"><i>5</i><span>Percobaan faktorial</span></a><a href="anstat-6-dua-pangkat-k.html"><i>6</i><span>Faktorial 2ᵏ &amp; fraksional</span></a><a href="anstat-7-rsm.html"><i>7</i><span>Permukaan respons (RSM)</span></a><a href="anstat-8-ancova.html"><i>8</i><span>ANCOVA</span></a><a href="output-1-cara.html"><i>9</i><span>Baca output: caranya</span></a><a href="output-2-fondasi.html"><i>10</i><span>Baca output: fondasi</span></a><a href="output-3-anova.html" aria-current="page"><i>11</i><span>Baca output: ANOVA</span></a><a href="output-4-faktorial.html"><i>12</i><span>Baca output: faktorial</span></a><a href="output-5-regresi.html"><i>13</i><span>Baca output: regresi, RSM, ANCOVA</span></a><a href="anstat-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="anstat-soal.html"><i>S</i><span>Pembahasan contoh soal</span></a><a href="anstat-uas.html"><i>U</i><span>Pembahasan UAS 2021</span></a><a href="anstat-esai.html"><i>E</i><span>Latihan esai (bentuk UAS)</span></a><a href="output-latihan.html"><i>L</i><span>Latihan membaca output</span></a><a href="anstat-latihan.html"><i>L</i><span>Latihan hitungan &amp; konsep</span></a></div></div>
+      <div class="dd c-mp"><button type="button" aria-expanded="false">Metodologi Penelitian</button><div class="dd__p"><a href="metlit-1-hakikat.html"><i>1</i><span>Hakikat penelitian</span></a><a href="metlit-2-ilmiah.html"><i>2</i><span>Metode &amp; filsafat ilmu</span></a><a href="metlit-3-masalah.html"><i>3</i><span>Proses &amp; perumusan masalah</span></a><a href="metlit-4-literatur.html"><i>4</i><span>Literatur &amp; kerangka teori</span></a><a href="metlit-5-rancangan.html"><i>5</i><span>Rancangan penelitian</span></a><a href="metlit-6-digital.html"><i>6</i><span>Etika &amp; transformasi digital</span></a><a href="metlit-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <a href="peta.html">Peta konsep</a>
+    </nav>
+    <button class="btn-cari" id="bukaCari" type="button" aria-label="Cari materi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Cari</span></button>
+    <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="subnav" aria-label="Bab mata kuliah ini"><div class="subnav__in"><a href="anstat-1-dasar.html">1. Dasar percobaan</a><a href="anstat-2-anova.html">2. ANOVA satu faktor</a><a href="anstat-3-uji-lanjut.html">3. Kontras &amp; uji lanjut</a><a href="anstat-4-blok.html">4. Blok &amp; bujur sangkar Latin</a><a href="anstat-5-faktorial.html">5. Percobaan faktorial</a><a href="anstat-6-dua-pangkat-k.html">6. Faktorial 2ᵏ &amp; fraksional</a><a href="anstat-7-rsm.html">7. Permukaan respons (RSM)</a><a href="anstat-8-ancova.html">8. ANCOVA</a><a href="output-1-cara.html">9. Baca output: caranya</a><a href="output-2-fondasi.html">10. Baca output: fondasi</a><a href="output-3-anova.html" aria-current="page">11. Baca output: ANOVA</a><a href="output-4-faktorial.html">12. Baca output: faktorial</a><a href="output-5-regresi.html">13. Baca output: regresi, RSM, ANCOVA</a><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a><a href="anstat-soal.html">Pembahasan contoh soal</a><a href="anstat-uas.html">Pembahasan UAS 2021</a><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a><a href="output-latihan.html">Latihan membaca output</a><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></div></nav>
+<div class="shell">
+  <details class="toc__wrap" open><summary>Daftar isi halaman</summary><aside class="toc"><div class="toc__title">Di halaman ini</div><nav id="toc" aria-label="Daftar isi"></nav></aside></details>
+  <main class="content" id="content">
+<div class="phero"><div class="phero__eyebrow">Baca output · Bagian 2</div><h1>Membaca output ANOVA</h1><p class="phero__lead">ANOVA adalah bentuk output yang paling mungkin keluar. Di sini setiap angka dibedah: satu arah, dua arah dengan interaksi, uji lanjut Tukey, dan grafik sisaan.</p><div class="phero__meta"><span class="chip"><strong>4 output</strong> dibedah penuh</span><span class="chip"><strong>3 grafik</strong> dibaca</span><span class="chip">Data nyata, angka diperiksa ulang</span></div></div>
+<h2 id="satu-arah">ANOVA satu arah</h2>
+
+    <div class="soal">
+      <div class="soal__t">Konteks</div>
+      <p style="margin-bottom:0">
+        Seorang peneliti membandingkan <strong>empat metode belajar</strong> —
+        ceramah, diskusi, proyek, dan daring. Masing-masing dicoba pada
+        <strong>6 siswa</strong> yang berbeda, lalu nilai ujian mereka dicatat.
+        Pertanyaannya: apakah metode belajar berpengaruh terhadap nilai?
+      </p>
+    </div>
+
+    <div class="out">
+      <div class="out__t">Output Minitab lengkap</div>
+<pre>One-way ANOVA: Nilai versus Metode
+
+Source   DF        SS        MS       F      P
+Metode    3    964,00    321,33   33,94  0,000
+Error    20    189,33      9,47
+Total    23   1153,33
+
+S = 3,077   R-Sq = 83,58%   R-Sq(adj) = 81,12%
+
+                              Individual 95% CIs For Mean Based on
+                              Pooled StDev
+Level        N    Mean   StDev   --+---------+---------+---------+--
+A Ceramah    6  69,333   3,327   (---*---)
+B Diskusi    6  79,333   3,327                (---*---)
+C Proyek     6  85,667   3,011                        (---*---)
+D Daring     6  72,333   2,582      (---*---)
+                                 --+---------+---------+---------+--
+                                  68,0      74,0      80,0      86,0
+
+Pooled StDev = 3,077</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>“Nilai versus Metode”.</b> Judulnya sudah memberi tahu semuanya:
+        <em>Nilai</em> adalah yang diukur (respons), <em>Metode</em> adalah yang
+        diubah-ubah (faktor). Bentuk judul ini selalu
+        “<em>respons</em> versus <em>faktor</em>”.</li>
+
+      <li><b>DF Metode $= 3$.</b> Berarti ada $3 + 1 = 4$ metode yang dibandingkan.
+        Cocok dengan daftar Level di bawah: A, B, C, D.</li>
+
+      <li><b>DF Error $= 20$ dan DF Total $= 23$.</b> Dari $23 = N - 1$ kita tahu
+        $N = 24$ data. Periksa: $3 + 20 = 23$ ✓. Dan karena $24 / 4 = 6$,
+        tiap metode diuji pada 6 siswa — cocok dengan kolom N.</li>
+
+      <li><b>MS Metode $= 964{,}00 / 3 = 321{,}33$</b> dan
+        <b>MS Error $= 189{,}33 / 20 = 9{,}47$</b>. Dua pembagian sederhana.</li>
+
+      <li><b>$F = 321{,}33 / 9{,}47 = 33{,}94$.</b> Artinya: variasi <em>antar</em> metode
+        hampir <strong>34 kali lebih besar</strong> daripada variasi <em>di dalam</em> metode.
+        Perbedaan antarmetode jauh melampaui keberisikan biasa antarsiswa.</li>
+
+      <li><b>$P = 0{,}000$.</b> Ini bukan nol, melainkan “lebih kecil dari 0,0005”.
+        Karena $P &lt; 0{,}05$, $H_0$ ditolak: <strong>paling sedikit satu metode berbeda</strong>.
+        <em>Catatan: ANOVA hanya mengatakan “ada yang berbeda”, belum mengatakan yang mana —
+        itu tugas uji lanjut.</em></li>
+
+      <li><b>$S = 3{,}077$.</b> Simpangan baku galat, dalam satuan nilai ujian.
+        Artinya nilai seorang siswa rata-rata meleset ±3,1 poin dari rata-rata kelompoknya.
+        Perhatikan: $S = \sqrt{9{,}47}$, dan angka yang sama muncul lagi sebagai
+        <em>Pooled StDev</em> di baris terakhir.</li>
+
+      <li><b>R-Sq $= 83{,}58\%$.</b> Metode belajar menjelaskan 83,6% keragaman nilai;
+        sisanya 16,4% berasal dari perbedaan antarsiswa yang tidak terjelaskan.
+        Diperoleh dari $964{,}00 / 1153{,}33$.</li>
+
+      <li><b>R-Sq(adj) $= 81{,}12\%$.</b> Versi yang sudah dikoreksi untuk banyaknya kelompok.
+        Selisihnya dengan R-Sq kecil (2,5 poin), tanda bahwa modelnya tidak “dipaksakan”.</li>
+
+      <li><b>Kolom StDev tiap level.</b> Nilainya 3,33 · 3,33 · 3,01 · 2,58 — semuanya mirip.
+        Ini <strong>memeriksa asumsi ragam sama</strong>: kalau salah satu jauh lebih besar
+        (misalnya tiga kali lipat yang lain), asumsi ANOVA terlanggar dan hasilnya meragukan.</li>
+    </ol>
+
+    <div class="box box--jawab">
+      <div class="box__t">Kesimpulan yang ditulis di lembar jawaban</div>
+      <p style="margin-bottom:0">
+        Metode belajar <strong>berpengaruh sangat nyata</strong> terhadap nilai ujian
+        ($F = 33{,}94$; $P = 0{,}000 &lt; 0{,}05$), dan menjelaskan <strong>83,6%</strong>
+        keragaman nilai. Metode <strong>proyek</strong> memberi rata-rata tertinggi
+        (85,67), sedangkan <strong>ceramah</strong> terendah (69,33) — selisihnya
+        lebih dari 16 poin. Untuk mengetahui metode mana saja yang benar-benar berbeda
+        satu sama lain, diperlukan uji lanjut.
+      </p>
+    </div>
+
+    <div class="cek">
+      <div class="cek__t">Coba jawab dulu</div>
+      <p style="margin-bottom:0">
+        Seandainya banyaknya siswa tiap metode ditambah dari 6 menjadi 12 (dan rata-ratanya
+        tetap persis sama), apa yang akan terjadi pada $F$ dan pada lebar selang kepercayaan?
+      </p>
+      <details class="solve" style="margin-top:.8rem">
+        <summary>Lihat jawaban</summary>
+        <div class="inner">
+          <p style="margin-bottom:0">
+            $SS$ perlakuan <strong>berlipat dua</strong> (karena dikalikan $n$), sementara
+            $MS$ galat kira-kira <strong>tetap</strong>. Jadi $F$ kira-kira
+            <strong>berlipat dua</strong> menjadi sekitar 68, dan $P$ makin kecil.
+            Selang kepercayaan <strong>menyempit</strong> dengan faktor
+            $\sqrt{2} \approx 1{,}41$, karena lebarnya sebanding dengan $\sqrt{MS_E/n}$.
+          </p>
+          <p style="margin-bottom:0;margin-top:.6rem">
+            <strong>Pelajarannya:</strong> menambah ulangan tidak mengubah besarnya perbedaan,
+            tetapi membuat kita <em>lebih yakin</em> bahwa perbedaan itu nyata.
+            Inilah sebabnya soal sering bertanya “apa yang terjadi kalau ulangannya ditambah”.
+          </p>
+        </div>
+      </details>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Dari mana garis (---*---) di output?</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Galat baku satu rata-rata</td><td data-l="Hitungannya">$\dfrac{S}{\sqrt n} = \dfrac{3{,}077}{\sqrt 6} = 1{,}256$ poin</td><td data-l="Angkanya dari mana">S dari output, 6 siswa tiap metode</td></tr><tr><td data-l="Yang dihitung">Pengali dari tabel t</td><td data-l="Hitungannya">$t_{0{,}025;\,20} = 2{,}086$</td><td data-l="Angkanya dari mana">5% dibagi dua sisi, df Error = 20</td></tr><tr><td data-l="Yang dihitung">Kelonggaran</td><td data-l="Hitungannya">$2{,}086 \times 1{,}256 = 2{,}62$ poin</td><td data-l="Angkanya dari mana">sama untuk semua metode karena siswanya sama banyak</td></tr><tr><td data-l="Yang dihitung">Selang Proyek</td><td data-l="Hitungannya">$85{,}667 \pm 2{,}62 = \mathbf{83{,}05}$ <strong>sampai</strong> $\mathbf{88{,}29}$</td><td data-l="Angkanya dari mana">tanda bintang = 85,667, tanda kurung = kedua batasnya</td></tr></tbody></table></div></div>
+
+    <h2 id="tukey">Uji lanjut Tukey dan huruf pengelompokan</h2>
+
+    <div class="plain">
+      <b>Kenapa perlu uji lanjut?</b> ANOVA cuma bilang “ada yang beda”, seperti alarm
+      yang berbunyi tanpa memberi tahu ruangan mana. Uji lanjut yang menunjukkan ruangannya.
+    </div>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — Tukey Pairwise Comparisons</div>
+<pre>Grouping Information Using the Tukey Method and 95% Confidence
+
+Metode       N    Mean  Grouping
+C Proyek     6  85,667  A
+B Diskusi    6  79,333     B
+D Daring     6  72,333        C
+A Ceramah    6  69,333        C
+
+Means that do not share a letter are significantly different.
+
+Tukey Simultaneous 95% CIs
+Difference of Levels   Difference    SE of     95% CI          Adjusted
+                        of Means  Difference                    P-Value
+B - A                      10,000     1,776  ( 5,03; 14,97)      0,000
+C - A                      16,333     1,776  (11,36; 21,30)      0,000
+D - A                       3,000     1,776  (-1,97;  7,97)      0,355
+C - B                       6,333     1,776  ( 1,36; 11,30)      0,010
+D - B                      -7,000     1,776  (-11,97; -2,03)     0,004
+D - C                     -13,333     1,776  (-18,30; -8,36)     0,000</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Huruf pengelompokan adalah inti output ini.</b> Aturannya satu kalimat:
+        <strong>kelompok yang tidak berbagi huruf, berbeda nyata.</strong>
+        D dan A sama-sama berhuruf C → <em>tidak</em> berbeda nyata.
+        C berhuruf A sendirian → berbeda dari semuanya.</li>
+
+      <li><b>Urutannya sudah dari terbesar ke terkecil.</b> Minitab selalu mengurutkan
+        begitu, jadi baris paling atas adalah yang terbaik (atau terburuk, tergantung
+        responsnya apa).</li>
+
+      <li><b>SE of Difference $= 1{,}776$ sama untuk semua pasangan.</b> Itu karena
+        ulangan tiap kelompok sama banyak. Nilainya
+        $\sqrt{2 \times MS_E / n} = \sqrt{2 \times 9{,}467/6} = 1{,}776$.
+        Kalau ulangannya berbeda-beda, angka ini akan berbeda tiap baris.</li>
+
+      <li><b>Selang kepercayaan yang memuat nol berarti tidak berbeda.</b>
+        Lihat baris D − A: selangnya $(-1{,}97;\ 7{,}97)$ — <strong>melewati nol</strong>,
+        jadi selisihnya bisa saja nol. Ini cara kedua membaca hasil yang sama,
+        dan sering ditanyakan.</li>
+
+      <li><b>Adjusted P-Value.</b> Disebut “<em>adjusted</em>” karena sudah dikoreksi untuk
+        banyaknya perbandingan yang dilakukan sekaligus (ada 6 pasangan).
+        Tanpa koreksi, membandingkan banyak pasangan membuat peluang salah temuan membengkak.</li>
+
+      <li><b>Cocokkan dengan HSD.</b> $HSD = q_{0,05;4;20}\sqrt{MS_E/n}
+        = 3{,}958 \times \sqrt{9{,}47/6} = 4{,}97$.
+        Selisih D − A hanya 3,00 — di bawah 4,97, jadi tidak berbeda ✓
+        cocok dengan huruf yang sama.</li>
+    </ol>
+
+    <div class="box box--jawab">
+      <div class="box__t">Kesimpulan uji lanjut</div>
+      <p style="margin-bottom:0">
+        Terbentuk <strong>tiga kelompok</strong>: metode <strong>proyek</strong> sendirian
+        di puncak (85,67), <strong>diskusi</strong> di tengah (79,33), dan
+        <strong>daring bersama ceramah</strong> di dasar (72,33 dan 69,33, tidak berbeda
+        satu sama lain). Rekomendasinya: pakai metode proyek. Kalau tidak memungkinkan,
+        diskusi masih jauh lebih baik daripada ceramah maupun daring.
+      </p>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Jebakan huruf pengelompokan</div>
+      <p style="margin-bottom:0">
+        Kalau sebuah kelompok mendapat <strong>dua huruf sekaligus</strong> (misalnya “AB”),
+        artinya ia <em>tidak berbeda nyata</em> baik dari kelompok berhuruf A maupun dari
+        kelompok berhuruf B — ia berada “di antara”, dan datanya belum cukup untuk
+        memisahkannya. Ini <strong>bukan</strong> berarti ia berada di urutan kedua.
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Semua angka Tukey dihitung ulang</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">SE of Difference</td><td data-l="Hitungannya">$\sqrt{9{,}467 \times \left(\tfrac16 + \tfrac16\right)} = \sqrt{3{,}1556} = \mathbf{1{,}776}$</td><td data-l="Angkanya dari mana">MS Error dibagi banyaknya siswa, untuk <strong>dua</strong> rata-rata yang dibandingkan</td></tr><tr><td data-l="Yang dihitung">Batas HSD</td><td data-l="Hitungannya">$3{,}958 \times \sqrt{9{,}47 \div 6} = 3{,}958 \times 1{,}256 = \mathbf{4{,}97}$</td><td data-l="Angkanya dari mana">3,958 dari tabel Tukey: 4 metode, df Error 20</td></tr><tr><td data-l="Yang dihitung">Selang D − A</td><td data-l="Hitungannya">$3{,}000 \pm 4{,}97 = \mathbf{-1{,}97}$ <strong>sampai</strong> $\mathbf{7{,}97}$</td><td data-l="Angkanya dari mana">selisih ± HSD. Nol ada di dalamnya → belum berbeda</td></tr><tr><td data-l="Yang dihitung">Selang C − B</td><td data-l="Hitungannya">$6{,}333 \pm 4{,}97 = \mathbf{1{,}36}$ <strong>sampai</strong> $\mathbf{11{,}30}$</td><td data-l="Angkanya dari mana">nol tidak ada di dalamnya → berbeda nyata</td></tr></tbody></table></div></div>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Kenapa "selang memuat nol" berarti tidak berbeda?</summary><div class="jelas__b"><p>Selang itu berisi semua nilai selisih yang masih masuk akal. Kalau <strong>nol</strong> termasuk di dalamnya, maka "selisihnya nol" (= sama saja) masih masuk akal, jadi kita belum berani berkata berbeda. <a href="anstat-3-uji-lanjut.html#tukey">Asal rumus Tukey ada di Bab 3</a>.</p></div></details>
+
+    <h2 id="dua-arah">ANOVA dua arah dengan interaksi</h2>
+
+    <div class="soal">
+      <div class="soal__t">Konteks</div>
+      <p style="margin-bottom:0">
+        Sebuah pabrik mencatat <strong>jumlah produk cacat</strong> per hari.
+        Dua hal diduga berpengaruh: <strong>mesin yang dipakai</strong> (M1, M2, M3) dan
+        <strong>shift kerja</strong> (pagi atau malam). Tiap kombinasi diamati selama
+        <strong>4 hari</strong>. Makin kecil jumlah cacat, makin baik.
+      </p>
+    </div>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — Two-way ANOVA</div>
+<pre>Two-way ANOVA: Cacat versus Mesin; Shift
+
+Source         DF       SS        MS       F      P
+Mesin           2   212,25   106,125   39,18  0,000
+Shift           1    57,04    57,042   21,06  0,000
+Mesin*Shift     2   161,58    80,792   29,83  0,000
+Error          18    48,75     2,708
+Total          23   479,62
+
+S = 1,646   R-Sq = 89,84%   R-Sq(adj) = 87,01%
+
+Rata-rata tiap sel:
+                 Pagi    Malam    Rata-rata baris
+M1              13,00    20,00         16,50
+M2              15,50    22,00         18,75
+M3              25,75    21,50         23,63
+Rata-rata kol.  18,08    21,17         19,62</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Ada baris “Mesin*Shift”.</b> Tanda bintang berarti interaksi. Kehadiran baris ini
+        otomatis memberi tahu bahwa <strong>tiap kombinasi diulang lebih dari sekali</strong> —
+        tanpa ulangan, interaksi tidak bisa diuji.</li>
+
+      <li><b>Membaca rancangan dari DF.</b>
+        $df_{\text{Mesin}} = 2 \Rightarrow a = 3$ mesin.
+        $df_{\text{Shift}} = 1 \Rightarrow b = 2$ shift.
+        $df_{\text{interaksi}} = 2 \times 1 = 2$ ✓.
+        $df_{\text{total}} = 23 \Rightarrow N = 24$, sehingga $n = 24/(3\times2) = 4$ ulangan.
+        Periksa: $df_{\text{galat}} = ab(n-1) = 6 \times 3 = 18$ ✓</li>
+
+      <li><b>Baca dari bawah ke atas: interaksi dulu.</b>
+        $F_{\text{interaksi}} = 29{,}83$ dengan $P = 0{,}000$ →
+        <strong>interaksinya nyata</strong>. Begitu ini terjadi, baris Mesin dan Shift
+        <em>tidak boleh ditafsirkan sendiri-sendiri</em>.</li>
+
+      <li><b>Besarnya interaksi juga penting.</b> $SS_{\text{interaksi}} = 161{,}58$ dari
+        total 479,62 — yaitu <strong>34%</strong> dari seluruh keragaman. Interaksi ini
+        bahkan lebih besar daripada efek shift (57,04). Jadi bukan interaksi yang kebetulan
+        lewat ambang, melainkan interaksi yang benar-benar mendominasi.</li>
+
+      <li><b>$MS$ galat $= 2{,}708$, sehingga $S = 1{,}646$.</b> Jumlah cacat harian
+        berfluktuasi sekitar ±1,6 unit dari rata-rata selnya. Dibandingkan dengan
+        selisih antarsel yang mencapai 12 unit, keberisikan ini kecil — itulah sebabnya
+        semua $F$ besar.</li>
+
+      <li><b>Tabel rata-rata sel adalah kunci penafsiran.</b> Nilai $F$ hanya bilang
+        “ada interaksi”; <em>bentuk</em> interaksinya hanya terbaca dari tabel ini
+        atau dari grafiknya.</li>
+    </ol>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Dari mana kolom MS, F, dan R-Sq?</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">MS</td><td data-l="Hitungannya">Mesin $212{,}25 \div 2 = \mathbf{106{,}125}$; Shift $57{,}04 \div 1 = \mathbf{57{,}04}$; Interaksi $161{,}58 \div 2 = \mathbf{80{,}79}$</td><td data-l="Angkanya dari mana">SS ÷ DF tiap baris</td></tr><tr><td data-l="Yang dihitung">MS Error</td><td data-l="Hitungannya">$48{,}75 \div 18 = \mathbf{2{,}708}$</td><td data-l="Angkanya dari mana">penyebut untuk <strong>semua</strong> nilai F</td></tr><tr><td data-l="Yang dihitung">F</td><td data-l="Hitungannya">Mesin $106{,}125 \div 2{,}708 = \mathbf{39{,}18}$; Shift $\mathbf{21{,}06}$; Interaksi $80{,}79 \div 2{,}708 = \mathbf{29{,}83}$</td><td data-l="Angkanya dari mana">MS baris itu ÷ MS Error</td></tr><tr><td data-l="Yang dihitung">S</td><td data-l="Hitungannya">$\sqrt{2{,}708} = \mathbf{1{,}646}$ produk cacat per hari</td><td data-l="Angkanya dari mana">akar MS Error, satuannya sama dengan data</td></tr><tr><td data-l="Yang dihitung">R-Sq</td><td data-l="Hitungannya">$1 - \dfrac{48{,}75}{479{,}62} = \mathbf{89{,}84\%}$</td><td data-l="Angkanya dari mana">yang <strong>tidak</strong> terjelaskan hanya SS Error</td></tr><tr><td data-l="Yang dihitung">R-Sq(adj)</td><td data-l="Hitungannya">$1 - \dfrac{2{,}708}{479{,}62 \div 23} = 1 - \dfrac{2{,}708}{20{,}85} = \mathbf{87{,}01\%}$</td><td data-l="Angkanya dari mana">1 − (MS Error ÷ MS Total)</td></tr><tr><td data-l="Yang dihitung">Efek shift malam</td><td data-l="Hitungannya">M1: $20 - 13 = \mathbf{+7{,}0}$; M2: $22 - 15{,}5 = \mathbf{+6{,}5}$; M3: $21{,}5 - 25{,}75 = \mathbf{-4{,}25}$</td><td data-l="Angkanya dari mana">tandanya <strong>berbalik</strong> di M3. Itulah interaksinya</td></tr></tbody></table></div></div>
+
+    <h3 id="plot-interaksi">Membaca plot interaksi</h3>
+
+    <div class="analogi">
+      <b>Analogi obat dan usia.</b> Obat X sangat manjur untuk orang muda tetapi berbahaya
+      bagi lansia; obat Y sebaliknya. Kalau ditanya “obat mana yang lebih baik?”,
+      jawabannya <em>tergantung umur pasien</em>. Pertanyaannya sendiri yang keliru.
+      Itulah yang dimaksud interaksi — dan itulah yang terjadi pada mesin M3 di bawah ini.
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 0 600 340" role="img" aria-label="Plot interaksi antara mesin dan shift">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M140 260H460M140 216H460M140 172H460M140 128H460M140 84H460M140 40H460"></path>
+        </g>
+        <path d="M140 40V260H460" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+
+        <g fill="none" stroke-width="2.6">
+          <path d="M180 245.3 L400 142.7" stroke="var(--blue)"></path>
+          <path d="M180 208.7 L400 113.3" stroke="var(--violet)"></path>
+          <path d="M180 58.3 L400 120.7" stroke="var(--rose)"></path>
+        </g>
+        <g>
+          <circle cx="180" cy="245.3" r="5.5" fill="var(--blue)"></circle>
+          <circle cx="400" cy="142.7" r="5.5" fill="var(--blue)"></circle>
+          <circle cx="180" cy="208.7" r="5.5" fill="var(--violet)"></circle>
+          <circle cx="400" cy="113.3" r="5.5" fill="var(--violet)"></circle>
+          <circle cx="180" cy="58.3"  r="5.5" fill="var(--rose)"></circle>
+          <circle cx="400" cy="120.7" r="5.5" fill="var(--rose)"></circle>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)">
+          <text x="130" y="264" text-anchor="end">12</text>
+          <text x="130" y="220" text-anchor="end">15</text>
+          <text x="130" y="176" text-anchor="end">18</text>
+          <text x="130" y="132" text-anchor="end">21</text>
+          <text x="130" y="88"  text-anchor="end">24</text>
+          <text x="130" y="44"  text-anchor="end">27</text>
+          <text x="180" y="282" text-anchor="middle">Pagi</text>
+          <text x="400" y="282" text-anchor="middle">Malam</text>
+        </g>
+        <g class="tx-s" font-weight="700">
+          <text x="412" y="147" fill="var(--blue)">M1 (13,0 → 20,0)</text>
+          <text x="412" y="110" fill="var(--violet)">M2 (15,5 → 22,0)</text>
+          <text x="412" y="54"  fill="var(--rose)" text-anchor="end">M3 (25,8 → 21,5)</text>
+        </g>
+        <text x="300" y="308" class="tx" text-anchor="middle">Shift</text>
+        <text x="24" y="150" class="tx" text-anchor="middle" transform="rotate(-90 24 150)">Rata-rata jumlah cacat</text>
+      </svg>
+      <div class="fig__cap">
+        <b>Garis-garisnya tidak sejajar — bahkan berpotongan.</b> M1 dan M2 memburuk di shift
+        malam, sedangkan M3 justru <b>membaik</b>. Inilah wujud interaksi yang nyata.
+      </div>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Aturan membaca plot interaksi — hafalkan tiga bentuk ini</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th>Bentuk garis</th><th>Artinya</th><th>Nilai P interaksi</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sejajar</strong></td>
+              <td>Tidak ada interaksi. Selisih antarkelompok sama di semua kondisi.</td>
+              <td class="num bad">besar ($&gt; 0{,}05$)</td></tr>
+            <tr><td><strong>Tidak sejajar tapi tidak memotong</strong></td>
+              <td>Interaksi <em>ordinal</em>: urutannya tetap, hanya jaraknya berubah. Efek utama masih bisa dibicarakan, dengan catatan.</td>
+              <td class="num">bisa kecil</td></tr>
+            <tr><td><strong>Berpotongan</strong></td>
+              <td>Interaksi <em>disordinal</em> — yang paling kuat. <strong>Urutannya terbalik</strong>: yang terbaik di satu kondisi jadi terburuk di kondisi lain.</td>
+              <td class="num opt">kecil ($&lt; 0{,}05$)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Di contoh kita garisnya <strong>berpotongan</strong>, jadi interaksinya disordinal —
+        jenis yang paling penting untuk disebutkan dalam jawaban.
+      </p>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Kesimpulan yang ditulis di lembar jawaban</div>
+      <p>
+        Terdapat <strong>interaksi nyata</strong> antara mesin dan shift
+        ($F = 29{,}83$; $P = 0{,}000$), sehingga efek utama tidak boleh dibaca sendiri-sendiri.
+      </p>
+      <p>
+        <strong>Bentuk interaksinya:</strong> mesin M1 dan M2 menghasilkan lebih banyak cacat
+        pada shift malam (bertambah 7,0 dan 6,5 unit), sedangkan mesin M3 justru
+        <strong>lebih baik</strong> pada shift malam (berkurang 4,25 unit).
+        Dengan kata lain, “shift malam lebih buruk” hanya benar untuk M1 dan M2.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Rekomendasi:</strong> jalankan M1 pada shift pagi (rata-rata cacat 13,0 —
+        yang terendah dari seluruh kombinasi) dan pakai M3 hanya bila terpaksa beroperasi
+        malam hari. Menjadwalkan ketiga mesin dengan aturan yang sama justru merugikan.
+      </p>
+    </div>
+
+    <div class="cek">
+      <div class="cek__t">Coba jawab dulu</div>
+      <p style="margin-bottom:0">
+        Dari tabel rata-rata sel, rata-rata baris M1 adalah 16,50 dan M3 adalah 23,63.
+        Bolehkah kita menyimpulkan “M1 lebih baik daripada M3”? Jelaskan.
+      </p>
+      <details class="solve" style="margin-top:.8rem">
+        <summary>Lihat jawaban</summary>
+        <div class="inner">
+          <p style="margin-bottom:0">
+            <strong>Tidak boleh — setidaknya tidak begitu saja.</strong>
+            Rata-rata baris itu menggabungkan shift pagi dan malam menjadi satu angka,
+            padahal interaksinya nyata. Pada shift pagi, M1 (13,0) memang jauh lebih baik
+            daripada M3 (25,75). Tetapi pada shift malam selisihnya menipis drastis:
+            M1 (20,0) vs M3 (21,5) — hanya 1,5 unit.
+          </p>
+          <p style="margin-bottom:0;margin-top:.6rem">
+            Jawaban yang benar: <em>“M1 lebih baik daripada M3, tetapi keunggulannya
+            sangat bergantung pada shift: besar sekali di pagi hari dan nyaris hilang
+            di malam hari.”</em>
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <h3 id="tanpa-ulangan">Bagaimana kalau tidak ada ulangan?</h3>
+
+    <div class="out">
+      <div class="out__t">Output yang sama, tetapi tiap kombinasi hanya diamati sekali</div>
+<pre>Two-way ANOVA: Cacat versus Mesin; Shift
+
+Source      DF       SS       MS       F      P
+Mesin        2    74,33   37,167    3,33  0,231
+Shift        1     8,17    8,167    0,73  0,483
+Error        2    22,33   11,167
+Total        5   104,83</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Baris interaksi hilang.</b> Ini ciri paling cepat dikenali: tanpa ulangan,
+        interaksi <strong>tidak bisa diuji sama sekali</strong>.</li>
+      <li><b>$df_{\text{galat}} = 2 = (a-1)(b-1)$.</b> Derajat bebas yang tadinya milik
+        interaksi sekarang <strong>dipakai sebagai galat</strong>. Secara teknis ini berarti
+        kita <em>mengasumsikan</em> tidak ada interaksi.</li>
+      <li><b>Akibatnya fatal di sini.</b> $MS$ galat melonjak dari <strong>2,708</strong>
+        menjadi <strong>11,167</strong> — empat kali lipat — karena variasi interaksi yang
+        sesungguhnya nyata ikut tertelan ke dalam galat. Semua $F$ jadi kecil dan
+        <strong>tidak ada satu pun yang signifikan</strong> ($P = 0{,}231$ dan $0{,}483$),
+        padahal dari percobaan dengan ulangan kita tahu ketiganya sangat nyata.</li>
+      <li><b>Pelajaran:</b> rancangan tanpa ulangan menjadi <em>buta</em> terhadap interaksi,
+        dan kebutaan itu juga merusak kemampuan mendeteksi efek utama. Kalau soal menanyakan
+        “mengapa perlu ulangan?”, inilah jawabannya.</li>
+    </ol>
+
+    <hr>
+<div class="jelas jelas--hitung"><div class="jelas__t">Angka-angka di output tanpa ulangan</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">DF Error</td><td data-l="Hitungannya">$(3-1) \times (2-1) = \mathbf{2}$</td><td data-l="Angkanya dari mana">db milik interaksi dipinjam menjadi galat</td></tr><tr><td data-l="Yang dihitung">DF Total</td><td data-l="Hitungannya">$3 \times 2 - 1 = \mathbf{5}$</td><td data-l="Angkanya dari mana">hanya 6 data</td></tr><tr><td data-l="Yang dihitung">MS Error</td><td data-l="Hitungannya">$22{,}33 \div 2 = \mathbf{11{,}167}$</td><td data-l="Angkanya dari mana">jauh lebih besar dari 2,708</td></tr><tr><td data-l="Yang dihitung">F Mesin</td><td data-l="Hitungannya">$37{,}167 \div 11{,}167 = \mathbf{3{,}33}$</td><td data-l="Angkanya dari mana">kalah dari batas $F_{0{,}05;\,2;\,2} = 19{,}00$</td></tr></tbody></table></div></div>
+
+    <h2 id="residual">Membaca plot diagnostik residual</h2>
+
+    <div class="plain">
+      <b>Apa itu residual?</b> Selisih antara <em>yang benar-benar terjadi</em> dan
+      <em>yang diramalkan model</em>. Kalau modelnya baik, residualnya harus terlihat
+      seperti <strong>kebisingan murni</strong> — tanpa pola apa pun. Begitu muncul pola,
+      berarti ada informasi yang belum ditangkap model.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi detektif.</b> Setelah menjelaskan sebuah kasus, detektif memeriksa
+      bukti-bukti yang tersisa. Kalau sisanya cuma debu dan remah acak, ceritanya lengkap.
+      Tapi kalau di antara sisa itu masih ada jejak kaki yang jelas berpola,
+      berarti ada pelaku lain yang belum terungkap. Plot residual adalah pemeriksaan
+      sisa-sisa itu.
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Minitab menampilkan empat plot sekaligus (<em>Four in One</em>). Inilah tugas masing-masing.</caption>
+        <thead><tr><th>Plot</th><th>Memeriksa asumsi</th><th>Terlihat baik bila…</th><th>Tanda bahaya</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Normal Probability Plot</strong></td>
+            <td>Residual menyebar normal</td>
+            <td>Titik-titik mengikuti garis lurus</td>
+            <td class="bad">Melengkung seperti huruf S, atau ada titik jauh di ujung</td></tr>
+          <tr><td><strong>Residuals vs Fits</strong></td>
+            <td>Ragam sama &amp; bentuk model tepat</td>
+            <td>Titik tersebar acak dalam pita mendatar di sekitar nol</td>
+            <td class="bad">Berbentuk corong (ragam tak sama) atau melengkung (model kurang)</td></tr>
+          <tr><td><strong>Histogram</strong></td>
+            <td>Bentuk sebaran residual</td>
+            <td>Simetris, menumpuk di tengah</td>
+            <td class="bad">Menjulur ke satu sisi, atau bergunung dua</td></tr>
+          <tr><td><strong>Residuals vs Order</strong></td>
+            <td>Pengamatan saling bebas</td>
+            <td>Tidak ada pola menurut urutan waktu</td>
+            <td class="bad">Naik/turun bertahap, atau berselang-seling teratur</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="residual-vs-fits">Yang paling sering ditanya: <em>Residuals vs Fits</em></h3>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 600 215" role="img" aria-label="Tiga pola plot residual terhadap nilai ramalan">
+        <g stroke="var(--line)" stroke-width="1" fill="none">
+          <rect x="20" y="28" width="162" height="124" rx="4"></rect>
+          <rect x="219" y="28" width="162" height="124" rx="4"></rect>
+          <rect x="418" y="28" width="162" height="124" rx="4"></rect>
+        </g>
+        <g stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="5 4">
+          <path d="M20 90H182M219 90H381M418 90H580"></path>
+        </g>
+
+        <g fill="var(--green)">
+          <circle cx="34" cy="72" r="3.4"/><circle cx="46" cy="105" r="3.4"/><circle cx="58" cy="80" r="3.4"/>
+          <circle cx="70" cy="98" r="3.4"/><circle cx="82" cy="66" r="3.4"/><circle cx="94" cy="110" r="3.4"/>
+          <circle cx="106" cy="85" r="3.4"/><circle cx="118" cy="75" r="3.4"/><circle cx="130" cy="101" r="3.4"/>
+          <circle cx="142" cy="88" r="3.4"/><circle cx="154" cy="71" r="3.4"/><circle cx="166" cy="103" r="3.4"/>
+        </g>
+
+        <g fill="var(--rose)">
+          <circle cx="233" cy="88" r="3.4"/><circle cx="245" cy="93" r="3.4"/><circle cx="257" cy="84" r="3.4"/>
+          <circle cx="269" cy="97" r="3.4"/><circle cx="281" cy="79" r="3.4"/><circle cx="293" cy="103" r="3.4"/>
+          <circle cx="305" cy="71" r="3.4"/><circle cx="317" cy="111" r="3.4"/><circle cx="329" cy="62" r="3.4"/>
+          <circle cx="341" cy="119" r="3.4"/><circle cx="353" cy="54" r="3.4"/><circle cx="365" cy="127" r="3.4"/>
+          <circle cx="374" cy="47" r="3.4"/><circle cx="371" cy="134" r="3.4"/>
+        </g>
+        <g stroke="var(--rose)" stroke-width="1.2" fill="none" opacity=".55">
+          <path d="M228 86 L378 42"></path><path d="M228 94 L378 138"></path>
+        </g>
+
+        <g fill="var(--amber)">
+          <circle cx="432" cy="58" r="3.4"/><circle cx="444" cy="68" r="3.4"/><circle cx="456" cy="85" r="3.4"/>
+          <circle cx="468" cy="102" r="3.4"/><circle cx="480" cy="118" r="3.4"/><circle cx="492" cy="126" r="3.4"/>
+          <circle cx="504" cy="127" r="3.4"/><circle cx="516" cy="120" r="3.4"/><circle cx="528" cy="106" r="3.4"/>
+          <circle cx="540" cy="88" r="3.4"/><circle cx="552" cy="70" r="3.4"/><circle cx="564" cy="58" r="3.4"/>
+        </g>
+        <path d="M430 56 Q498 150 566 56" stroke="var(--amber)" stroke-width="1.4" fill="none" opacity=".55"></path>
+
+        <g class="tx-s" text-anchor="middle">
+          <text x="101" y="20" font-weight="700" fill="var(--green)">✓ Acak — baik</text>
+          <text x="300" y="20" font-weight="700" fill="var(--rose)">✗ Corong</text>
+          <text x="499" y="20" font-weight="700" fill="var(--amber)">✗ Melengkung</text>
+          <text x="101" y="170" fill="var(--ink-3)">tidak ada pola</text>
+          <text x="300" y="170" fill="var(--ink-3)">ragam tidak sama</text>
+          <text x="499" y="170" fill="var(--ink-3)">bentuk model kurang</text>
+          <text x="101" y="188" fill="var(--ink-2)">model boleh dipakai</text>
+          <text x="300" y="188" fill="var(--ink-2)">perlu transformasi (log, akar)</text>
+          <text x="499" y="188" fill="var(--ink-2)">perlu suku kuadrat</text>
+        </g>
+        <text x="300" y="208" class="tx-s" text-anchor="middle" fill="var(--ink-3)">
+          sumbu datar: nilai ramalan (fits) &nbsp;·&nbsp; sumbu tegak: residual, garis putus-putus = nol
+        </text>
+      </svg>
+      <div class="fig__cap">
+        Tiga pola yang hampir pasti muncul di soal. Hafalkan <b>bentuk → masalah → obatnya</b>.
+      </div>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Tiga pola, tiga jawaban</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Pita mendatar acak.</strong> Asumsi terpenuhi. Tulis:
+          <em>“Residual tersebar acak di sekitar nol tanpa pola, sehingga asumsi kehomogenan
+          ragam dan kecukupan model terpenuhi.”</em></li>
+        <li><strong>Corong (makin melebar ke kanan).</strong> Ragamnya membesar seiring
+          nilai ramalan — asumsi ragam sama terlanggar. Obatnya:
+          <strong>transformasi respons</strong> ($\log y$, $\sqrt{y}$) atau memakai
+          regresi terboboti. Pola ini sangat khas pada data cacah dan data biaya.</li>
+        <li><strong>Melengkung seperti huruf U.</strong> Model gagal menangkap bentuk
+          lengkungnya — residual positif di kedua ujung dan negatif di tengah.
+          Obatnya: <strong>tambahkan suku kuadrat</strong> atau suku interaksi.
+          Pola ini adalah alasan utama uji <em>lack of fit</em> menjadi signifikan.</li>
+      </ol>
+    </div>
+
+    <h3 id="normal-plot">Normal probability plot residual</h3>
+
+    <div class="fig">
+      <svg viewBox="0 0 560 230" role="img" aria-label="Normal probability plot residual yang baik dan yang bermasalah">
+        <g stroke="var(--line)" stroke-width="1" fill="none">
+          <rect x="20" y="28" width="230" height="150" rx="4"></rect>
+          <rect x="300" y="28" width="230" height="150" rx="4"></rect>
+        </g>
+        <g stroke="var(--ink-3)" stroke-width="1.4" fill="none" stroke-dasharray="6 4">
+          <path d="M36 164 L234 42"></path><path d="M316 164 L514 42"></path>
+        </g>
+        <g fill="var(--green)">
+          <circle cx="44" cy="160" r="3.4"/><circle cx="62" cy="146" r="3.4"/><circle cx="80" cy="139" r="3.4"/>
+          <circle cx="98" cy="126" r="3.4"/><circle cx="116" cy="119" r="3.4"/><circle cx="134" cy="106" r="3.4"/>
+          <circle cx="152" cy="96" r="3.4"/><circle cx="170" cy="86" r="3.4"/><circle cx="188" cy="74" r="3.4"/>
+          <circle cx="206" cy="64" r="3.4"/><circle cx="224" cy="48" r="3.4"/>
+        </g>
+        <g fill="var(--rose)">
+          <circle cx="324" cy="172" r="3.4"/><circle cx="342" cy="158" r="3.4"/><circle cx="360" cy="136" r="3.4"/>
+          <circle cx="378" cy="118" r="3.4"/><circle cx="396" cy="106" r="3.4"/><circle cx="414" cy="99" r="3.4"/>
+          <circle cx="432" cy="93" r="3.4"/><circle cx="450" cy="86" r="3.4"/><circle cx="468" cy="76" r="3.4"/>
+          <circle cx="486" cy="58" r="3.4"/><circle cx="504" cy="36" r="3.4"/>
+        </g>
+        <g class="tx-s" text-anchor="middle">
+          <text x="135" y="20" font-weight="700" fill="var(--green)">✓ Titik dekat garis</text>
+          <text x="415" y="20" font-weight="700" fill="var(--rose)">✗ Berbentuk S</text>
+          <text x="135" y="198" fill="var(--ink-2)">residual menyebar normal</text>
+          <text x="415" y="198" fill="var(--ink-2)">ekor sebaran terlalu berat</text>
+          <text x="135" y="216" fill="var(--ink-3)">asumsi terpenuhi</text>
+          <text x="415" y="216" fill="var(--ink-3)">pertimbangkan transformasi</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        Jangan terlalu keras menilai: <b>penyimpangan kecil di dua-tiga titik ujung itu biasa</b>,
+        terutama kalau datanya sedikit. Yang perlu dikhawatirkan hanya lengkungan yang jelas
+        atau satu titik yang jauh terpisah.
+      </div>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Yang sering keliru saat menjawab soal residual</div>
+      <ul style="margin-bottom:0">
+        <li><strong>Menyebut “ada outlier” untuk setiap titik yang agak jauh.</strong>
+          Dengan 24 data, satu-dua titik agak menyimpang itu wajar. Sebut outlier hanya
+          bila titiknya benar-benar terpisah jauh dari kelompoknya.</li>
+        <li><strong>Mengira residual harus nol.</strong> Yang nol adalah
+          <em>jumlah</em> residual, bukan masing-masingnya. Residual yang semuanya nol
+          justru mencurigakan.</li>
+        <li><strong>Lupa menyebut akibatnya.</strong> Jangan berhenti di
+          “asumsi terlanggar”. Lanjutkan: <em>“sehingga nilai P pada tabel ANOVA
+          menjadi kurang dapat dipercaya, dan sebaiknya dilakukan transformasi
+          $\log$ terlebih dahulu.”</em></li>
+        <li><strong>Menukar sumbu.</strong> Pada <em>Residuals vs Fits</em>, sumbu datarnya
+          adalah <strong>nilai ramalan</strong>, bukan nilai pengamatan. Memplot residual
+          terhadap nilai pengamatan akan selalu memberi pola menaik — palsu.</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2 id="ringkas-anova">Ringkasan halaman ini</h2>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Yang dilihat</th><th>Pertanyaannya</th><th>Cara menjawab</th></tr></thead>
+        <tbody>
+          <tr><td>Kolom DF</td><td>Rancangannya seperti apa?</td>
+            <td>Baca mundur: $df_A + 1 = a$, $df_{\text{total}} + 1 = N$, lalu $n = N/(ab)$</td></tr>
+          <tr><td>Baris interaksi</td><td>Boleh baca efek utama sendiri?</td>
+            <td>Kalau $P &lt; 0{,}05$ → <strong>tidak boleh</strong>, harus per kombinasi</td></tr>
+          <tr><td>Plot interaksi</td><td>Bentuk interaksinya apa?</td>
+            <td>Sejajar → tak ada; tak sejajar → ada; berpotongan → paling kuat</td></tr>
+          <tr><td>Huruf Tukey</td><td>Yang mana berbeda dari yang mana?</td>
+            <td>Tidak berbagi huruf → berbeda nyata</td></tr>
+          <tr><td>Selang Tukey</td><td>Sama, cara kedua</td>
+            <td>Selang memuat nol → tidak berbeda nyata</td></tr>
+          <tr><td>Residuals vs Fits</td><td>Model boleh dipercaya?</td>
+            <td>Acak → ya; corong → transformasi; melengkung → tambah suku kuadrat</td></tr>
+          <tr><td>R-Sq dan S</td><td>Seberapa berguna modelnya?</td>
+            <td>R-Sq = persen keragaman terjelaskan; S = meleset rata-rata berapa satuan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Urutan membaca output ANOVA — hafalkan</div>
+      <div class="flow" style="margin-top:.8rem">
+        <span class="step">1. Baca DF</span>
+        <span class="arr">→</span>
+        <span class="step hi">2. Interaksi dulu</span>
+        <span class="arr">→</span>
+        <span class="step">3. Efek utama</span>
+        <span class="arr">→</span>
+        <span class="step">4. Uji lanjut</span>
+        <span class="arr">→</span>
+        <span class="step">5. Cek residual</span>
+        <span class="arr">→</span>
+        <span class="step hi">6. Tulis kesimpulan</span>
+      </div>
+    </div>
+<div class="selesai"><p>Sudah paham halaman ini? Tandai supaya kemajuan belajar terlihat di beranda. (Tersimpan di perangkat ini saja.)</p><button type="button" id="tandai" data-hal="output-3-anova.html" aria-pressed="false">Tandai sudah dipelajari</button></div>
+<nav class="pagenav" aria-label="Navigasi halaman"><a href="output-2-fondasi.html"><span>Sebelumnya</span><b>← Baca output: fondasi</b></a><a class="next" href="output-4-faktorial.html"><span>Selanjutnya</span><b>Baca output: faktorial →</b></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in"><div class="c-ps"><h4>Pemodelan Sistem</h4><ul><li><a href="pemsis-1-sistem.html">Berpikir sistem &amp; model</a></li><li><a href="pemsis-2-diagram.html">Menggambar sistem</a></li><li><a href="pemsis-3-metodologi.html">Langkah memodelkan</a></li><li><a href="pemsis-4-linear.html">Pemrograman linear</a></li><li><a href="pemsis-5-bulat.html">Bilangan bulat &amp; biner</a></li><li><a href="pemsis-6-heuristik.html">Heuristik &amp; metaheuristik</a></li><li><a href="pemsis-7-ssm.html">SSM &amp; multimetodologi</a></li><li><a href="pemsis-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="pemsis-uas.html">Pembahasan UAS 2020 &amp; 2022</a></li><li><a href="pemsis-latihan.html">Latihan soal</a></li></ul></div><div class="c-as"><h4>Analisis Statistik</h4><ul><li><a href="anstat-1-dasar.html">Dasar percobaan</a></li><li><a href="anstat-2-anova.html">ANOVA satu faktor</a></li><li><a href="anstat-3-uji-lanjut.html">Kontras &amp; uji lanjut</a></li><li><a href="anstat-4-blok.html">Blok &amp; bujur sangkar Latin</a></li><li><a href="anstat-5-faktorial.html">Percobaan faktorial</a></li><li><a href="anstat-6-dua-pangkat-k.html">Faktorial 2ᵏ &amp; fraksional</a></li><li><a href="anstat-7-rsm.html">Permukaan respons (RSM)</a></li><li><a href="anstat-8-ancova.html">ANCOVA</a></li><li><a href="output-1-cara.html">Baca output: caranya</a></li><li><a href="output-2-fondasi.html">Baca output: fondasi</a></li><li><a href="output-3-anova.html">Baca output: ANOVA</a></li><li><a href="output-4-faktorial.html">Baca output: faktorial</a></li><li><a href="output-5-regresi.html">Baca output: regresi, RSM, ANCOVA</a></li><li><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="anstat-soal.html">Pembahasan contoh soal</a></li><li><a href="anstat-uas.html">Pembahasan UAS 2021</a></li><li><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a></li><li><a href="output-latihan.html">Latihan membaca output</a></li><li><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></li></ul></div><div class="c-mp"><h4>Metodologi Penelitian</h4><ul><li><a href="metlit-1-hakikat.html">Hakikat penelitian</a></li><li><a href="metlit-2-ilmiah.html">Metode &amp; filsafat ilmu</a></li><li><a href="metlit-3-masalah.html">Proses &amp; perumusan masalah</a></li><li><a href="metlit-4-literatur.html">Literatur &amp; kerangka teori</a></li><li><a href="metlit-5-rancangan.html">Rancangan penelitian</a></li><li><a href="metlit-6-digital.html">Etika &amp; transformasi digital</a></li><li><a href="metlit-latihan.html">Latihan soal</a></li></ul></div></div>
+  <div class="footer__bot"><span>Belajar UAS · Pemodelan Sistem, Analisis Statistik, Metodologi Penelitian</span><span>Angka contoh dihitung ulang dengan Python</span></div>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cari" id="cari" role="dialog" aria-modal="true" aria-label="Cari materi" data-src="assets/cari.js?v=f0c5fbd8"><div class="cari__k"><input type="search" placeholder="Cari istilah atau topik…" aria-label="Kata kunci" autocomplete="off"><div class="cari__h"></div></div></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=f0c5fbd8"></script>
+<script src="assets/peta.js?v=f0c5fbd8"></script>
+</body>
+</html>

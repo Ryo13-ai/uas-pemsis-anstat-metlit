@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membaca output rancangan faktorial — Belajar UAS</title>
+<meta name="description" content="Rancangan faktorial punya output yang khas: tabel efek, diagram Pareto, dan plot peluang normal. Ketiganya menjawab satu pertanyaan: faktor mana yang benar-benar penting?">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 50H52M52 50L74 26M52 50H76M52 50L74 74' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='28' cy='50' r='12' fill='white'/><circle cx='76' cy='25' r='8' fill='white'/><circle cx='78' cy='50' r='8' fill='white'/><circle cx='76' cy='75' r='8' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=f0c5fbd8">
+</head>
+<body class="c-as">
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html"><span class="brand__mark">UAS</span><span>Belajar UAS <span class="brand__sub">· Pemsis, Anstat, Metlit</span></span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Navigasi utama">
+      <div class="dd c-ps"><button type="button" aria-expanded="false">Pemodelan Sistem</button><div class="dd__p"><a href="pemsis-1-sistem.html"><i>1</i><span>Berpikir sistem &amp; model</span></a><a href="pemsis-2-diagram.html"><i>2</i><span>Menggambar sistem</span></a><a href="pemsis-3-metodologi.html"><i>3</i><span>Langkah memodelkan</span></a><a href="pemsis-4-linear.html"><i>4</i><span>Pemrograman linear</span></a><a href="pemsis-5-bulat.html"><i>5</i><span>Bilangan bulat &amp; biner</span></a><a href="pemsis-6-heuristik.html"><i>6</i><span>Heuristik &amp; metaheuristik</span></a><a href="pemsis-7-ssm.html"><i>7</i><span>SSM &amp; multimetodologi</span></a><a href="pemsis-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="pemsis-uas.html"><i>U</i><span>Pembahasan UAS 2020 &amp; 2022</span></a><a href="pemsis-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <div class="dd c-as here"><button type="button" aria-expanded="false">Analisis Statistik</button><div class="dd__p"><a href="anstat-1-dasar.html"><i>1</i><span>Dasar percobaan</span></a><a href="anstat-2-anova.html"><i>2</i><span>ANOVA satu faktor</span></a><a href="anstat-3-uji-lanjut.html"><i>3</i><span>Kontras &amp; uji lanjut</span></a><a href="anstat-4-blok.html"><i>4</i><span>Blok &amp; bujur sangkar Latin</span></a><a href="anstat-5-faktorial.html"><i>5</i><span>Percobaan faktorial</span></a><a href="anstat-6-dua-pangkat-k.html"><i>6</i><span>Faktorial 2ᵏ &amp; fraksional</span></a><a href="anstat-7-rsm.html"><i>7</i><span>Permukaan respons (RSM)</span></a><a href="anstat-8-ancova.html"><i>8</i><span>ANCOVA</span></a><a href="output-1-cara.html"><i>9</i><span>Baca output: caranya</span></a><a href="output-2-fondasi.html"><i>10</i><span>Baca output: fondasi</span></a><a href="output-3-anova.html"><i>11</i><span>Baca output: ANOVA</span></a><a href="output-4-faktorial.html" aria-current="page"><i>12</i><span>Baca output: faktorial</span></a><a href="output-5-regresi.html"><i>13</i><span>Baca output: regresi, RSM, ANCOVA</span></a><a href="anstat-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="anstat-soal.html"><i>S</i><span>Pembahasan contoh soal</span></a><a href="anstat-uas.html"><i>U</i><span>Pembahasan UAS 2021</span></a><a href="anstat-esai.html"><i>E</i><span>Latihan esai (bentuk UAS)</span></a><a href="output-latihan.html"><i>L</i><span>Latihan membaca output</span></a><a href="anstat-latihan.html"><i>L</i><span>Latihan hitungan &amp; konsep</span></a></div></div>
+      <div class="dd c-mp"><button type="button" aria-expanded="false">Metodologi Penelitian</button><div class="dd__p"><a href="metlit-1-hakikat.html"><i>1</i><span>Hakikat penelitian</span></a><a href="metlit-2-ilmiah.html"><i>2</i><span>Metode &amp; filsafat ilmu</span></a><a href="metlit-3-masalah.html"><i>3</i><span>Proses &amp; perumusan masalah</span></a><a href="metlit-4-literatur.html"><i>4</i><span>Literatur &amp; kerangka teori</span></a><a href="metlit-5-rancangan.html"><i>5</i><span>Rancangan penelitian</span></a><a href="metlit-6-digital.html"><i>6</i><span>Etika &amp; transformasi digital</span></a><a href="metlit-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <a href="peta.html">Peta konsep</a>
+    </nav>
+    <button class="btn-cari" id="bukaCari" type="button" aria-label="Cari materi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Cari</span></button>
+    <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="subnav" aria-label="Bab mata kuliah ini"><div class="subnav__in"><a href="anstat-1-dasar.html">1. Dasar percobaan</a><a href="anstat-2-anova.html">2. ANOVA satu faktor</a><a href="anstat-3-uji-lanjut.html">3. Kontras &amp; uji lanjut</a><a href="anstat-4-blok.html">4. Blok &amp; bujur sangkar Latin</a><a href="anstat-5-faktorial.html">5. Percobaan faktorial</a><a href="anstat-6-dua-pangkat-k.html">6. Faktorial 2ᵏ &amp; fraksional</a><a href="anstat-7-rsm.html">7. Permukaan respons (RSM)</a><a href="anstat-8-ancova.html">8. ANCOVA</a><a href="output-1-cara.html">9. Baca output: caranya</a><a href="output-2-fondasi.html">10. Baca output: fondasi</a><a href="output-3-anova.html">11. Baca output: ANOVA</a><a href="output-4-faktorial.html" aria-current="page">12. Baca output: faktorial</a><a href="output-5-regresi.html">13. Baca output: regresi, RSM, ANCOVA</a><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a><a href="anstat-soal.html">Pembahasan contoh soal</a><a href="anstat-uas.html">Pembahasan UAS 2021</a><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a><a href="output-latihan.html">Latihan membaca output</a><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></div></nav>
+<div class="shell">
+  <details class="toc__wrap" open><summary>Daftar isi halaman</summary><aside class="toc"><div class="toc__title">Di halaman ini</div><nav id="toc" aria-label="Daftar isi"></nav></aside></details>
+  <main class="content" id="content">
+<div class="phero"><div class="phero__eyebrow">Baca output · Bagian 3</div><h1>Membaca output rancangan faktorial</h1><p class="phero__lead">Rancangan faktorial punya output yang khas: <strong>tabel efek</strong>, <strong>diagram Pareto</strong>, dan <strong>plot peluang normal</strong>. Ketiganya menjawab satu pertanyaan: faktor mana yang benar-benar penting?</p><div class="phero__meta"><span class="chip"><strong>5 jenis</strong> output</span><span class="chip"><strong>3 grafik</strong> dibaca</span><span class="chip"><strong>Alias</strong> &amp; resolusi</span></div></div>
+<h2 id="konteks">Satu contoh yang dipakai sepanjang halaman</h2>
+
+    <div class="soal">
+      <div class="soal__t">Konteks</div>
+      <p style="margin-bottom:0">
+        Sebuah laboratorium mencari cara menaikkan <strong>hasil ekstraksi (gram)</strong>.
+        Empat faktor diduga berpengaruh: <strong>A = suhu</strong>, <strong>B = waktu</strong>,
+        <strong>C = kecepatan aduk</strong>, dan <strong>D = jenis pelarut</strong>.
+        Masing-masing dicoba pada dua taraf (rendah = −1 dan tinggi = +1),
+        sehingga diperlukan $2^4 = 16$ percobaan — <strong>tanpa ulangan</strong>.
+      </p>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Kenapa “tanpa ulangan” itu masalah, dan bagaimana diakali</div>
+      <p style="margin-bottom:0">
+        Dengan 16 percobaan kita bisa menaksir 15 efek, sehingga derajat bebas habis —
+        <strong>tidak ada sisa untuk mengukur galat</strong>, dan tanpa galat tidak ada $F$.
+        Jalan keluarnya ada dua, dan keduanya dipakai di halaman ini:
+        <strong>(1) grafik</strong> (Pareto dan plot normal) untuk memisahkan efek nyata
+        secara visual, dan <strong>(2) menggabungkan efek-efek kecil</strong> menjadi galat buatan.
+      </p>
+    </div>
+
+    <h2 id="tabel-efek">Tabel efek dan koefisien</h2>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — Estimated Effects and Coefficients</div>
+<pre>Factorial Fit: Hasil versus A; B; C; D
+
+Estimated Effects and Coefficients for Hasil (coded units)
+
+Term       Effect    Coef       SS   % Contribution
+Constant             72,250
+A          22,500   11,250  2025,00      78,16
+B           8,500    4,250   289,00      11,15
+C           5,500    2,750   121,00       4,67
+D           5,500    2,750   121,00       4,67
+A*B        -0,500   -0,250     1,00       0,04
+A*C         0,500    0,250     1,00       0,04
+A*D         2,500    1,250    25,00       0,96
+B*C         0,500    0,250     1,00       0,04
+B*D         0,500    0,250     1,00       0,04
+C*D         0,500    0,250     1,00       0,04
+A*B*C       0,500    0,250     1,00       0,04
+A*B*D       0,500    0,250     1,00       0,04
+A*C*D       0,500    0,250     1,00       0,04
+B*C*D       0,500    0,250     1,00       0,04
+A*B*C*D    -0,500   -0,250     1,00       0,04
+
+Total                       2591,00     100,00
+
+Lenth's PSE = 0,750    ME = 1,928  (alpha = 0,05)</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Kolom Effect</b> menjawab: “kalau faktor ini dipindah dari taraf rendah ke tinggi,
+        berapa rata-rata hasil berubah?” Efek A $= 22{,}50$ berarti menaikkan suhu dari rendah
+        ke tinggi menambah hasil <strong>22,5 gram</strong>.</li>
+
+      <li><b>Kolom Coef selalu separuh Effect.</b> Itu bukan kebetulan: koefisien dipakai dalam
+        persamaan model, dan dalam satuan kode jarak dari −1 ke +1 adalah <em>dua</em> satuan.
+        $\text{Coef} = \text{Effect}/2$. Soal sering menguji hal ini — jangan sampai tertukar.</li>
+
+      <li><b>Constant $= 72{,}250$</b> adalah rata-rata seluruh 16 pengamatan,
+        yaitu ramalan hasil di titik tengah semua faktor.</li>
+
+      <li><b>Kolom SS dihitung dari efek:</b> $SS = \dfrac{n\,(\text{Effect})^2}{4}$.
+        Untuk A: $16 \times 22{,}5^2 / 4 = 2025{,}00$ ✓. Setiap suku punya
+        <strong>$df = 1$</strong>, sehingga $MS = SS$.</li>
+
+      <li><b>Kolom % Contribution adalah cara tercepat membaca output ini.</b>
+        A menyumbang <strong>78,2%</strong> dari seluruh keragaman, B 11,2%, C dan D
+        masing-masing 4,7%. Keempatnya bersama <strong>98,6%</strong>.
+        Seluruh sisa — sepuluh interaksi — hanya 1,4%.</li>
+
+      <li><b>Pola “banyak nilai 0,500 yang sama”</b> adalah tanda khas bahwa efek-efek itu
+        hanyalah <strong>kebisingan</strong>. Efek nyata biasanya menonjol jauh;
+        efek palsu berkerumun di dekat nol.</li>
+
+      <li><b>Lenth's PSE dan ME.</b> Karena tidak ada ulangan, Minitab memakai metode Lenth
+        untuk menaksir galat dari sebaran efek-efek kecil itu sendiri.
+        $ME = 1{,}928$ adalah <strong>ambang keputusan</strong>: efek yang nilai mutlaknya
+        melewati 1,928 dinyatakan nyata.</li>
+    </ol>
+
+    <div class="box box--jawab">
+      <div class="box__t">Bacaan cepat tabel ini</div>
+      <p style="margin-bottom:0">
+        Efek yang melewati $ME = 1{,}928$: <strong>A (22,50), B (8,50), C (5,50),
+        D (5,50), dan A*D (2,50)</strong>. Sepuluh suku lainnya
+        (semuanya $|{\pm}0{,}50| &lt; 1{,}928$) tidak nyata.
+        Suhu (A) mendominasi dengan selisih yang sangat lebar dari faktor kedua.
+      </p>
+    </div>
+
+<h3 id="asal-efek">Dari mana angka-angka di tabel efek?</h3>
+<div class="jelas jelas--simbol"><div class="jelas__t">Arti simbolnya</div><div class="tablewrap"><table><thead><tr><th>Simbol</th><th>Cara membaca</th><th>Artinya</th><th>Satuan</th><th>Di contoh ini</th></tr></thead><tbody><tr><td data-l="Simbol">Term</td><td data-l="Cara membaca">"term"</td><td data-l="Artinya"><strong>Suku</strong>: efek utama (A) atau interaksi (A\*B)</td><td data-l="Satuan">—</td><td data-l="Di contoh ini">ada 15 suku</td></tr><tr><td data-l="Simbol">Effect</td><td data-l="Cara membaca">"efek"</td><td data-l="Artinya">Rata-rata di level tinggi − rata-rata di level rendah</td><td data-l="Satuan">gram</td><td data-l="Di contoh ini">A: 22,50</td></tr><tr><td data-l="Simbol">Coef</td><td data-l="Cara membaca">"koefisien"</td><td data-l="Artinya">Perubahan hasil untuk <strong>satu</strong> langkah kode (dari 0 ke +1)</td><td data-l="Satuan">gram</td><td data-l="Di contoh ini">A: 11,25</td></tr><tr><td data-l="Simbol">SS</td><td data-l="Cara membaca"><em>sum of squares</em></td><td data-l="Artinya">Jumlah kuadrat suku itu</td><td data-l="Satuan">gram²</td><td data-l="Di contoh ini">A: 2.025</td></tr><tr><td data-l="Simbol">PSE</td><td data-l="Cara membaca"><em>pseudo standard error</em></td><td data-l="Artinya">Taksiran galat dari efek-efek kecil (metode Lenth)</td><td data-l="Satuan">gram</td><td data-l="Di contoh ini">0,75</td></tr><tr><td data-l="Simbol">ME</td><td data-l="Cara membaca"><em>margin of error</em></td><td data-l="Artinya">Batas: efek yang lebih besar dari ini dianggap nyata</td><td data-l="Satuan">gram</td><td data-l="Di contoh ini">1,928</td></tr></tbody></table></div></div>
+<div class="jelas jelas--hitung"><div class="jelas__t">Baris A, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Effect</td><td data-l="Hitungannya">$83{,}50 - 61{,}00 = \mathbf{22{,}50}$</td><td data-l="Angkanya dari mana">rata-rata 8 percobaan bersuhu tinggi − rata-rata 8 percobaan bersuhu rendah</td></tr><tr><td data-l="Yang dihitung">Coef</td><td data-l="Hitungannya">$22{,}50 \div 2 = \mathbf{11{,}25}$</td><td data-l="Angkanya dari mana">dari kode −1 ke +1 ada dua langkah</td></tr><tr><td data-l="Yang dihitung">SS</td><td data-l="Hitungannya">$\dfrac{16 \times 22{,}50^2}{4} = \dfrac{16 \times 506{,}25}{4} = \mathbf{2.025}$</td><td data-l="Angkanya dari mana">16 = banyaknya semua percobaan</td></tr><tr><td data-l="Yang dihitung">% Contribution</td><td data-l="Hitungannya">$2.025 \div 2.591 = \mathbf{78{,}16\%}$</td><td data-l="Angkanya dari mana">SS suku ÷ SS Total</td></tr></tbody></table></div></div>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Kenapa SS = n × efek² ÷ 4?</summary><div class="jelas__b"><p>Data bersuhu tinggi rata-ratanya <strong>setengah efek di atas</strong> rata-rata umum, yang bersuhu rendah <strong>setengah efek di bawah</strong>. Jadi setiap dari 16 data menyimpang sejauh $\frac{\text{efek}}{2}$. Kuadratkan lalu jumlahkan: $16 \times \left(\frac{\text{efek}}{2}\right)^2 = \frac{16 \times \text{efek}^2}{4}$.</p></div></details>
+<div class="jelas jelas--hitung"><div class="jelas__t">Dari mana PSE = 0,750 dan ME = 1,928?</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">Efek tengah</td><td data-l="Hitungannya">urutkan 15 efek tanpa tanda minus, ambil yang di tengah (ke-8) = $0{,}50$</td><td data-l="Angkanya dari mana">disebut median</td></tr><tr><td data-l="Yang dihitung">Taksiran awal</td><td data-l="Hitungannya">$1{,}5 \times 0{,}50 = 0{,}75$</td><td data-l="Angkanya dari mana">1,5 adalah angka tetap dari metode Lenth</td></tr><tr><td data-l="Yang dihitung">Buang yang besar</td><td data-l="Hitungannya">batasnya $2{,}5 \times 0{,}75 = 1{,}875$. Tersisa sepuluh efek, semuanya $0{,}50$</td><td data-l="Angkanya dari mana">lima efek besar tidak ikut dihitung sebagai galat</td></tr><tr><td data-l="Yang dihitung"><strong>PSE</strong></td><td data-l="Hitungannya">$1{,}5 \times 0{,}50 = \mathbf{0{,}75}$</td><td data-l="Angkanya dari mana">dihitung ulang dari efek yang tersisa</td></tr><tr><td data-l="Yang dihitung">Derajat bebas</td><td data-l="Hitungannya">$15 \div 3 = 5$</td><td data-l="Angkanya dari mana">banyaknya efek dibagi 3, aturan Lenth</td></tr><tr><td data-l="Yang dihitung"><strong>ME</strong></td><td data-l="Hitungannya">$t_{0{,}025;\,5} \times 0{,}75 = 2{,}571 \times 0{,}75 = \mathbf{1{,}928}$</td><td data-l="Angkanya dari mana">angka tabel t × PSE</td></tr></tbody></table></div></div>
+
+    <h2 id="pareto">Diagram Pareto efek</h2>
+
+    <div class="plain">
+      <b>Apa yang digambar:</b> nilai mutlak tiap efek, diurutkan dari besar ke kecil,
+      dengan satu <strong>garis acuan</strong>. Batang yang melewati garis = nyata.
+      Cuma itu. Ini grafik paling mudah dibaca di seluruh mata kuliah.
+    </div>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 620 310" role="img" aria-label="Diagram Pareto efek terstandar">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M90 36V284M188 36V284M286 36V284M384 36V284M482 36V284M560 36V284"></path>
+        </g>
+
+        <g>
+          <rect x="90" y="42"  width="440.6" height="22" rx="3" fill="var(--c-anstat)"></rect>
+          <rect x="90" y="72"  width="166.5" height="22" rx="3" fill="var(--c-anstat)"></rect>
+          <rect x="90" y="102" width="107.7" height="22" rx="3" fill="var(--c-anstat)"></rect>
+          <rect x="90" y="132" width="107.7" height="22" rx="3" fill="var(--c-anstat)"></rect>
+          <rect x="90" y="162" width="49.0"  height="22" rx="3" fill="var(--c-anstat)"></rect>
+          <rect x="90" y="192" width="9.8"   height="22" rx="3" fill="var(--ink-3)" opacity=".5"></rect>
+          <rect x="90" y="222" width="9.8"   height="22" rx="3" fill="var(--ink-3)" opacity=".5"></rect>
+          <rect x="90" y="252" width="9.8"   height="22" rx="3" fill="var(--ink-3)" opacity=".5"></rect>
+        </g>
+
+        <path d="M127.8 30V292" stroke="var(--rose)" stroke-width="2.2" stroke-dasharray="7 4"></path>
+        <text x="133" y="26" class="tx-s" fill="var(--rose)" font-weight="700">garis acuan 1,93 (Lenth ME)</text>
+        <path d="M90 284H560" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <path d="M90 36V284" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" text-anchor="end" fill="var(--ink)" font-weight="600">
+          <text x="82" y="58">A</text><text x="82" y="88">B</text>
+          <text x="82" y="118">C</text><text x="82" y="148">D</text>
+          <text x="82" y="178">A*D</text>
+          <text x="82" y="208" font-weight="400" fill="var(--ink-3)">A*B</text>
+          <text x="82" y="238" font-weight="400" fill="var(--ink-3)">A*C</text>
+          <text x="82" y="268" font-weight="400" fill="var(--ink-3)">lainnya</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-2)">
+          <text x="536" y="58" text-anchor="end" font-weight="700" fill="#fff">22,50</text>
+          <text x="262" y="88">8,50</text><text x="203" y="118">5,50</text>
+          <text x="203" y="148">5,50</text><text x="145" y="178">2,50</text>
+          <text x="106" y="208">0,50</text><text x="106" y="238">0,50</text><text x="106" y="268">0,50</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="90" y="300">0</text><text x="188" y="300">5</text><text x="286" y="300">10</text>
+          <text x="384" y="300">15</text><text x="482" y="300">20</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        Lima batang melewati garis acuan: <b>A, B, C, D, dan A*D</b>. Sisanya berimpit di kiri —
+        itulah kebisingan. Panjang batang A saja hampir sama dengan seluruh batang lain digabung.
+      </div>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Tiga hal yang ditanyakan dari diagram Pareto</div>
+      <ol style="margin-bottom:0">
+        <li><strong>“Faktor mana yang signifikan?”</strong> → yang batangnya melewati garis acuan.</li>
+        <li><strong>“Apa arti garis acuannya?”</strong> → ambang keputusan. Pada rancangan dengan
+          ulangan ia berasal dari $t_{\alpha/2;\,df_{\text{galat}}} \times SE_{\text{efek}}$;
+          pada rancangan tanpa ulangan dari metode Lenth.</li>
+        <li><strong>“Faktor mana yang paling berpengaruh?”</strong> → batang paling atas.
+          Perhatikan: Pareto memakai <em>nilai mutlak</em>, jadi batang panjang bisa berarti
+          pengaruh positif <em>atau</em> negatif. Arahnya harus dilihat dari tabel efek.</li>
+      </ol>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Jebakan: panjang batang tidak memberi tahu arah</div>
+      <p style="margin-bottom:0">
+        Kalau sebuah batang panjang tetapi efeknya <strong>negatif</strong>, menaikkan faktor itu
+        justru <em>menurunkan</em> respons. Diagram Pareto tidak menampilkan tandanya.
+        Jadi jangan pernah menjawab “naikkan semua faktor yang signifikan” hanya dari Pareto —
+        cek dulu tanda efeknya di tabel.
+      </p>
+    </div>
+
+    <h2 id="normal-plot-efek">Plot peluang normal efek</h2>
+
+    <div class="analogi">
+      <b>Analogi barisan anak sekolah.</b> Suruh 15 anak berbaris menurut tinggi badan.
+      Kalau semuanya anak kelas yang sama, barisannya membentuk garis landai yang rapi.
+      Tapi kalau di antaranya diselipkan beberapa pemain basket, mereka akan
+      <strong>menonjol keluar dari garis</strong>. Plot peluang normal efek bekerja begitu:
+      efek-efek yang cuma kebisingan membentuk garis lurus, dan efek yang nyata
+      <strong>menyimpang jauh dari garis itu</strong>.
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 0 600 300" role="img" aria-label="Plot peluang normal dari efek">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M60 250H560M60 198H560M60 145H560M60 93H560M60 40H560"></path>
+        </g>
+        <path d="M86 268 L132 30" stroke="var(--ink-3)" stroke-width="1.8" stroke-dasharray="7 4" fill="none"></path>
+
+        <g fill="var(--ink-3)">
+          <circle cx="88.8" cy="241.3" r="4"/><circle cx="88.8" cy="212.3" r="4"/>
+          <circle cx="108.1" cy="195.8" r="4"/><circle cx="108.1" cy="183.2" r="4"/>
+          <circle cx="108.1" cy="172.5" r="4"/><circle cx="108.1" cy="162.9" r="4"/>
+          <circle cx="108.1" cy="153.8" r="4"/><circle cx="108.1" cy="145" r="4"/>
+          <circle cx="108.1" cy="136.2" r="4"/><circle cx="108.1" cy="127.1" r="4"/>
+        </g>
+
+        <g fill="var(--c-anstat)">
+          <circle cx="146.5" cy="117.5" r="5.5"/><circle cx="204.2" cy="106.8" r="5.5"/>
+          <circle cx="204.2" cy="94.2" r="5.5"/><circle cx="261.9" cy="77.7" r="5.5"/>
+          <circle cx="531.2" cy="48.7" r="6.5"/>
+        </g>
+        <g class="tx-s" fill="var(--c-anstat)" font-weight="700">
+          <text x="155" y="114">A*D</text><text x="213" y="104">C</text>
+          <text x="213" y="91">D</text><text x="271" y="74">B</text>
+          <text x="524" y="40" text-anchor="end">A</text>
+        </g>
+        <path d="M60 268V30" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <path d="M60 268H560" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="98" y="286">0</text><text x="194" y="286">5</text><text x="291" y="286">10</text>
+          <text x="387" y="286">15</text><text x="483" y="286">20</text>
+          <text x="46" y="254" text-anchor="end">−2</text><text x="46" y="202" text-anchor="end">−1</text>
+          <text x="46" y="149" text-anchor="end">0</text><text x="46" y="97" text-anchor="end">1</text>
+          <text x="46" y="44" text-anchor="end">2</text>
+        </g>
+        <text x="310" y="300" class="tx-s" text-anchor="middle">Nilai efek</text>
+        <text x="16" y="150" class="tx-s" text-anchor="middle" transform="rotate(-90 16 150)">Skor normal</text>
+      </svg>
+      <div class="fig__cap">
+        Sepuluh titik abu-abu berimpit membentuk garis — itu kebisingan.
+        Lima titik biru menyimpang jauh ke kanan — itulah efek yang nyata.
+        Kesimpulannya <b>sama persis</b> dengan diagram Pareto.
+      </div>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Pareto atau plot normal — pilih yang mana?</div>
+      <div class="tablewrap" style="margin:.6rem 0">
+        <table>
+          <thead><tr><th></th><th>Diagram Pareto</th><th>Plot peluang normal</th></tr></thead>
+          <tbody>
+            <tr><th>Menunjukkan arah efek?</th><td class="bad">Tidak (nilai mutlak)</td><td class="opt">Ya — kanan = positif, kiri = negatif</td></tr>
+            <tr><th>Urutan kepentingan?</th><td class="opt">Sangat jelas</td><td>Terlihat, tapi kurang langsung</td></tr>
+            <tr><th>Butuh garis acuan?</th><td>Ya</td><td class="opt">Tidak — cukup lihat mana yang keluar garis</td></tr>
+            <tr><th>Paling berguna untuk</th><td>Menjawab “mana yang signifikan”</td><td>Menjawab “mana yang menaikkan, mana yang menurunkan”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        Kalau soal memberi keduanya, <strong>kesimpulannya harus sama</strong>.
+        Kalau berbeda, berarti ada yang salah Anda baca.
+      </p>
+    </div>
+
+    <hr>
+    <h2 id="main-effects">Main effects plot</h2>
+
+    <div class="plain">
+      <b>Apa yang digambar:</b> untuk tiap faktor, rata-rata respons di taraf rendah
+      dan di taraf tinggi, lalu dihubungkan garis. <strong>Makin curam garisnya,
+      makin besar pengaruh faktor itu.</strong> Garis mendatar = tidak berpengaruh.
+    </div>
+
+    <div class="fig fig--wide">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Main effects plot untuk empat faktor">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M60 190H620M60 153H620M60 114H620M60 76H620M60 40H620"></path>
+        </g>
+        <path d="M60 113.7H620" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="6 4"></path>
+        <g stroke="var(--c-anstat)" stroke-width="2.6" fill="none">
+          <path d="M85 173.9 L160 53.4"></path>
+          <path d="M225 136.4 L300 90.9"></path>
+          <path d="M365 128.4 L440 98.9"></path>
+          <path d="M505 128.4 L580 98.9"></path>
+        </g>
+        <g fill="var(--c-anstat)">
+          <circle cx="85" cy="173.9" r="5"/><circle cx="160" cy="53.4" r="5"/>
+          <circle cx="225" cy="136.4" r="5"/><circle cx="300" cy="90.9" r="5"/>
+          <circle cx="365" cy="128.4" r="5"/><circle cx="440" cy="98.9" r="5"/>
+          <circle cx="505" cy="128.4" r="5"/><circle cx="580" cy="98.9" r="5"/>
+        </g>
+        <g stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 3">
+          <path d="M192 36V200M332 36V200M472 36V200"></path>
+        </g>
+        <path d="M60 36V200" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <path d="M60 200H620" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="end">
+          <text x="52" y="194">58</text><text x="52" y="157">65</text>
+          <text x="52" y="118">72</text><text x="52" y="80">79</text><text x="52" y="44">86</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="85" y="216">−1</text><text x="160" y="216">+1</text>
+          <text x="225" y="216">−1</text><text x="300" y="216">+1</text>
+          <text x="365" y="216">−1</text><text x="440" y="216">+1</text>
+          <text x="505" y="216">−1</text><text x="580" y="216">+1</text>
+        </g>
+        <g class="tx" text-anchor="middle" font-weight="700">
+          <text x="122" y="238">A — suhu</text><text x="262" y="238">B — waktu</text>
+          <text x="402" y="238">C — aduk</text><text x="542" y="238">D — pelarut</text>
+        </g>
+        <text x="606" y="110" class="tx-s" fill="var(--ink-3)" text-anchor="end">rata-rata umum 72,25</text>
+        <text x="16" y="118" class="tx-s" text-anchor="middle" transform="rotate(-90 16 118)">Rata-rata hasil</text>
+      </svg>
+      <div class="fig__cap">
+        Kemiringan garis <b>persis sama dengan besarnya efek</b>: A naik 22,5 (paling curam),
+        B naik 8,5, C dan D masing-masing 5,5 (dua garis terakhir kembar persis).
+        Semua menanjak, berarti <b>semua efeknya positif</b>.
+      </div>
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Cara membaca dalam sepuluh detik</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Garis paling curam = faktor paling berpengaruh.</strong></li>
+        <li><strong>Arah garis = tanda efek.</strong> Menanjak = efek positif
+          (naikkan faktornya untuk menaikkan respons); menurun = efek negatif.</li>
+        <li><strong>Garis mendatar = faktor tidak berpengaruh</strong>, berapa pun tarafnya sama saja.</li>
+        <li><strong>Selisih tinggi kedua titik = nilai efeknya.</strong>
+          Di sini $83{,}50 - 61{,}00 = 22{,}50$ ✓ sama persis dengan tabel.</li>
+      </ol>
+    </div>
+
+    <h2 id="interaction-plot-ad">Interaction plot A*D</h2>
+
+    <div class="fig">
+      <svg viewBox="0 0 600 320" role="img" aria-label="Plot interaksi antara faktor A dan faktor D">
+        <g stroke="var(--line)" stroke-width="1">
+          <path d="M150 240H480M150 186H480M150 131H480M150 77H480M150 50H480"></path>
+        </g>
+        <g fill="none" stroke-width="2.6">
+          <path d="M180 215.6 L420 107.0" stroke="var(--blue)"></path>
+          <path d="M180 199.3 L420 63.5" stroke="var(--rose)"></path>
+        </g>
+        <g>
+          <circle cx="180" cy="215.6" r="5.5" fill="var(--blue)"/><circle cx="420" cy="107.0" r="5.5" fill="var(--blue)"/>
+          <circle cx="180" cy="199.3" r="5.5" fill="var(--rose)"/><circle cx="420" cy="63.5" r="5.5" fill="var(--rose)"/>
+        </g>
+        <path d="M150 40V260H480" stroke="var(--ink-2)" stroke-width="2" fill="none"></path>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="end">
+          <text x="142" y="244">55</text><text x="142" y="190">65</text>
+          <text x="142" y="135">75</text><text x="142" y="81">85</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-3)" text-anchor="middle">
+          <text x="180" y="280">A = −1</text><text x="420" y="280">A = +1</text>
+        </g>
+        <g class="tx-s" font-weight="700">
+          <text x="432" y="111" fill="var(--blue)">D = −1</text>
+          <text x="432" y="67" fill="var(--rose)">D = +1</text>
+        </g>
+        <g class="tx-s" fill="var(--ink-2)">
+          <text x="172" y="232" text-anchor="end">59,5</text>
+          <text x="172" y="194" text-anchor="end">62,5</text>
+          <text x="428" y="124">79,5</text>
+          <text x="428" y="58">87,5</text>
+        </g>
+        <text x="315" y="302" class="tx" text-anchor="middle">Faktor A</text>
+        <text x="22" y="150" class="tx-s" text-anchor="middle" transform="rotate(-90 22 150)">Rata-rata hasil</text>
+      </svg>
+      <div class="fig__cap">
+        Kedua garis <b>menanjak tetapi tidak sejajar</b> — dan tidak berpotongan.
+        Inilah interaksi <b>ordinal</b>: urutannya tetap (D tinggi selalu lebih baik),
+        hanya besarnya keuntungan yang berubah.
+      </div>
+    </div>
+
+    <details class="solve">
+      <summary>Buktikan sendiri: dari mana angka efek interaksi 2,50 berasal?</summary>
+      <div class="inner">
+        <p>Efek A dihitung terpisah pada tiap taraf D:</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Pada</th><th class="num">A = −1</th><th class="num">A = +1</th><th class="num">Efek A</th></tr></thead>
+            <tbody>
+              <tr><td>D = −1</td><td class="num">59,50</td><td class="num">79,50</td><td class="num">20,00</td></tr>
+              <tr><td>D = +1</td><td class="num">62,50</td><td class="num">87,50</td><td class="num">25,00</td></tr>
+              <tr><th colspan="3">Selisih kedua efek</th><td class="num opt">5,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fx">
+          $$\text{Efek interaksi A*D} = \frac{25{,}00 - 20{,}00}{2} = \textbf{2,50} \ ✓$$
+        </div>
+        <p style="margin-bottom:0">
+          <strong>Artinya dalam bahasa laboratorium:</strong> menaikkan suhu selalu menambah hasil,
+          tetapi tambahannya <strong>lebih besar bila memakai pelarut jenis D tinggi</strong>
+          (25 gram) daripada pelarut D rendah (20 gram). Interaksi inilah yang membuat
+          kombinasi “semua tinggi” jadi istimewa.
+        </p>
+      </div>
+    </details>
+
+    <h2 id="model-tereduksi">Model tereduksi dan tabel ANOVA-nya</h2>
+
+    <p>
+      Setelah tahu mana yang nyata, sepuluh suku kecil digabung menjadi galat buatan.
+      Barulah kita punya baris <em>Error</em> dan bisa menghitung $F$.
+    </p>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — model tereduksi</div>
+<pre>Analysis of Variance for Hasil (coded units)
+
+Source              DF       SS        MS        F      P
+Main Effects         4  2556,00   639,000   639,00  0,000
+  A                  1  2025,00  2025,000  2025,00  0,000
+  B                  1   289,00   289,000   289,00  0,000
+  C                  1   121,00   121,000   121,00  0,000
+  D                  1   121,00   121,000   121,00  0,000
+2-Way Interactions   1    25,00    25,000    25,00  0,001
+  A*D                1    25,00    25,000    25,00  0,001
+Residual Error      10    10,00     1,000
+Total               15  2591,00
+
+S = 1,00000   R-Sq = 99,61%   R-Sq(adj) = 99,42%
+
+Estimated Regression Coefficients (coded units)
+Term       Coef   SE Coef       T      P
+Constant 72,250    0,2500  289,00  0,000
+A        11,250    0,2500   45,00  0,000
+B         4,250    0,2500   17,00  0,000
+C         2,750    0,2500   11,00  0,000
+D         2,750    0,2500   11,00  0,000
+A*D       1,250    0,2500    5,00  0,001</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>DF Residual Error $= 10$</b> adalah banyaknya suku yang digabung
+        (15 suku seluruhnya − 5 yang dipertahankan). $SS = 10{,}00$ adalah jumlah
+        SS kesepuluh suku itu ($10 \times 1{,}00$).</li>
+      <li><b>$MS$ galat $= 1{,}000$, sehingga $S = 1{,}000$.</b> Hasil ekstraksi meleset
+        rata-rata hanya 1 gram dari ramalan — sangat teliti dibanding rentang data
+        (52 sampai 96 gram).</li>
+      <li><b>Semua $F$ jauh melewati $F_{0,05;1;10} = 4{,}96$</b>, jadi kelima suku nyata.
+        Perhatikan $F$ di sini sama dengan $SS$, karena $MS$ galatnya kebetulan tepat 1,00.</li>
+      <li><b>SE Coef sama untuk semua suku ($0{,}2500$).</b> Ini ciri khas rancangan
+        faktorial yang <em>seimbang</em>: tiap efek ditaksir dengan ketelitian yang sama.
+        Nilainya $\sqrt{MS_E/n} = \sqrt{1/16} = 0{,}25$.</li>
+      <li><b>$T = \text{Coef} / \text{SE Coef}$.</b> Untuk A: $11{,}25/0{,}25 = 45{,}00$.
+        Dan selalu berlaku $T^2 = F$: $45^2 = 2025$ ✓. Hubungan ini sering ditanyakan.</li>
+      <li><b>R-Sq melompat dari 98,6% menjadi 99,61%?</b> Bukan — ini $R^2$ model
+        <em>tereduksi</em> terhadap total yang sama. Yang penting:
+        R-Sq(adj) $= 99{,}42\%$ hanya sedikit di bawah R-Sq, tanda model tidak kelebihan suku.</li>
+    </ol>
+
+    <div class="box box--jawab">
+      <div class="box__t">Persamaan model dan pemakaiannya</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent">
+        $$\hat y = 72{,}25 + 11{,}25A + 4{,}25B + 2{,}75C + 2{,}75D + 1{,}25\,AD$$
+      </div>
+      <p style="margin-bottom:0">
+        Dengan $A, B, C, D$ dalam <strong>satuan kode</strong> (−1 atau +1).
+        Ramalan pada semua faktor tinggi:
+        $72{,}25 + 11{,}25 + 4{,}25 + 2{,}75 + 2{,}75 + 1{,}25 = \textbf{94,50 gram}$.
+        Hasil pengamatan sesungguhnya pada kombinasi itu adalah 96 gram,
+        jadi residualnya 1,5 gram — sebesar $1{,}5 \times S$, masih wajar.
+      </p>
+      <p style="margin-bottom:0;margin-top:.7rem">
+        <strong>Rekomendasi:</strong> jalankan keempat faktor pada taraf tinggi.
+        Kalau biaya menjadi pertimbangan, C dan D boleh diturunkan lebih dulu
+        (masing-masing hanya menyumbang 5,5 gram), tetapi A harus tetap tinggi —
+        menurunkannya berarti kehilangan 22,5 gram.
+      </p>
+    </div>
+
+<div class="jelas jelas--hitung"><div class="jelas__t">Baris A di tabel koefisien, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">MS Error</td><td data-l="Hitungannya">$10{,}00 \div 10 = \mathbf{1{,}000}$</td><td data-l="Angkanya dari mana">sepuluh suku kecil (SS masing-masing 1,00) digabung</td></tr><tr><td data-l="Yang dihitung">SE Coef</td><td data-l="Hitungannya">$\sqrt{1{,}000 \div 16} = \mathbf{0{,}25}$</td><td data-l="Angkanya dari mana">MS Error ÷ banyaknya percobaan, lalu diakarkan</td></tr><tr><td data-l="Yang dihitung">T</td><td data-l="Hitungannya">$11{,}250 \div 0{,}25 = \mathbf{45{,}00}$</td><td data-l="Angkanya dari mana">koefisien ÷ galat bakunya: 45 kali lebih besar dari ketidakpastiannya</td></tr><tr><td data-l="Yang dihitung">F</td><td data-l="Hitungannya">$2.025 \div 1{,}000 = \mathbf{2.025} = 45^2$</td><td data-l="Angkanya dari mana">untuk df 1, F selalu kuadrat dari T</td></tr><tr><td data-l="Yang dihitung">R-Sq</td><td data-l="Hitungannya">$1 - 10 \div 2.591 = \mathbf{99{,}61\%}$</td><td data-l="Angkanya dari mana">yang tidak terjelaskan hanya SS Error</td></tr></tbody></table></div></div>
+
+    <h2 id="alias">Struktur alias dan resolusi</h2>
+
+    <div class="plain">
+      <b>Masalahnya:</b> kalau faktornya banyak, $2^k$ percobaan jadi terlalu mahal.
+      Lima faktor butuh 32 percobaan, enam faktor butuh 64. Solusinya: kerjakan
+      <strong>separuhnya saja</strong>. Harganya: beberapa efek jadi <em>tidak bisa dibedakan</em>
+      satu sama lain. Itulah alias.
+    </div>
+
+    <div class="analogi">
+      <b>Analogi saudara kembar.</b> Anda punya 16 kursi tetapi 32 orang yang ingin diukur.
+      Solusinya: pasangkan mereka jadi 16 pasang kembar, lalu ukur satu wakil tiap pasang.
+      Hemat — tetapi Anda jadi <strong>tidak bisa membedakan si kembar A dari si kembar B</strong>.
+      Kalau hasil pengukuran menunjukkan sesuatu, Anda tidak tahu itu berasal dari siapa.
+    </div>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — Factorial Design (fractional)</div>
+<pre>Fractional Factorial Design
+
+Factors:    5    Base Design:        5; 16    Resolution:   V
+Runs:      16    Replicates:          1       Fraction:   1/2
+Blocks:     1    Center pts (total):  0
+
+Design Generators: E = ABCD
+
+Alias Structure
+I + ABCDE
+
+A + BCDE          B + ACDE          C + ABDE
+D + ABCE          E + ABCD
+
+AB + CDE          AC + BDE          AD + BCE
+AE + BCD          BC + ADE          BD + ACE
+BE + ACD          CD + ABE          CE + ABD
+DE + ABC</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>“Factors: 5, Runs: 16, Fraction: 1/2”.</b> Lima faktor seharusnya butuh
+        $2^5 = 32$ percobaan; di sini hanya 16 dijalankan, yaitu separuhnya.
+        Notasinya $2^{5-1}$.</li>
+      <li><b>“Design Generators: E = ABCD”.</b> Kolom tanda untuk faktor E tidak dibuat baru,
+        melainkan disalin dari perkalian kolom A×B×C×D. Inilah sumber semua alias.</li>
+      <li><b>“I + ABCDE” adalah <em>defining relation</em>.</b> Diperoleh dari mengalikan
+        kedua ruas generator dengan E: $E \cdot E = ABCD \cdot E \Rightarrow I = ABCDE$.</li>
+      <li><b>Resolution: V.</b> Angka romawi ini = <strong>panjang kata terpendek</strong>
+        dalam defining relation. ABCDE punya 5 huruf, jadi resolusi V.</li>
+      <li><b>Membaca baris alias.</b> “A + BCDE” berarti efek yang Anda taksir sebagai A
+        sesungguhnya adalah <strong>A ditambah BCDE</strong> — keduanya tidak bisa dipisahkan.
+        Cara memperolehnya: kalikan efeknya dengan defining relation
+        ($A \times ABCDE = A^2BCDE = BCDE$, karena huruf kembar saling meniadakan).</li>
+      <li><b>Kenapa resolusi V itu kabar baik.</b> Efek utama hanya beralias dengan
+        interaksi <strong>4 faktor</strong>, dan interaksi 2 faktor hanya dengan interaksi
+        3 faktor. Keduanya hampir selalu dapat diabaikan, sehingga
+        <strong>semua efek utama dan semua interaksi 2 faktor dapat ditaksir dengan bersih</strong>.</li>
+    </ol>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Arti tiap tingkat resolusi — ini yang paling sering ditanya.</caption>
+        <thead><tr><th>Resolusi</th><th>Kata terpendek</th><th>Efek utama beralias dengan</th><th>Layak dipakai untuk</th></tr></thead>
+        <tbody>
+          <tr><td class="bad"><strong>III</strong></td><td class="num">3 huruf</td>
+            <td class="bad">Interaksi <strong>2 faktor</strong> — berbahaya</td>
+            <td>Penyaringan kasar banyak faktor saja</td></tr>
+          <tr><td><strong>IV</strong></td><td class="num">4 huruf</td>
+            <td>Interaksi 3 faktor (aman), tetapi interaksi 2 faktor saling beralias</td>
+            <td>Penyaringan, bila interaksi belum perlu dipisahkan</td></tr>
+          <tr><td class="opt"><strong>V</strong></td><td class="num">5 huruf</td>
+            <td class="opt">Interaksi 4 faktor — sangat aman</td>
+            <td class="opt">Hampir semua keperluan; efek utama dan interaksi 2 faktor bersih</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Kalimat yang harus ada saat menafsirkan rancangan fraksional</div>
+      <p style="margin-bottom:0">
+        Jangan tulis “faktor A berpengaruh nyata” begitu saja. Tulis:
+        <em>“Faktor A berpengaruh nyata, <strong>dengan asumsi interaksi empat faktor BCDE
+        dapat diabaikan</strong>.”</em> Menyebut asumsi itu menunjukkan Anda paham
+        konsekuensi memakai separuh percobaan — dan itulah yang sedang diuji.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="ringkas-faktorial">Ringkasan halaman ini</h2>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Output</th><th>Pertanyaan yang dijawabnya</th><th>Cara baca kilat</th></tr></thead>
+        <tbody>
+          <tr><td>Tabel Effect &amp; Coef</td><td>Seberapa besar tiap faktor berpengaruh?</td>
+            <td>Coef = Effect ÷ 2. Lihat kolom % Contribution untuk urutan kepentingan.</td></tr>
+          <tr><td>Diagram Pareto</td><td>Mana yang signifikan?</td>
+            <td>Batang yang melewati garis acuan. Tidak menunjukkan arah.</td></tr>
+          <tr><td>Plot peluang normal efek</td><td>Mana yang signifikan, dan ke arah mana?</td>
+            <td>Titik yang menyimpang dari garis. Kanan = positif, kiri = negatif.</td></tr>
+          <tr><td>Main effects plot</td><td>Faktor mana yang paling kuat?</td>
+            <td>Garis paling curam. Arah garis = tanda efek.</td></tr>
+          <tr><td>Interaction plot</td><td>Apakah pengaruhnya saling bergantung?</td>
+            <td>Sejajar = tidak ada; tak sejajar = ada; berpotongan = paling kuat.</td></tr>
+          <tr><td>ANOVA model tereduksi</td><td>Seberapa yakin kita?</td>
+            <td>$T^2 = F$. Bandingkan dengan $F_{0,05;1;df_{\text{galat}}}$.</td></tr>
+          <tr><td>Alias structure</td><td>Apa harga yang dibayar?</td>
+            <td>Resolusi = kata terpendek. V aman, IV cukup, III berbahaya.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--jawab">
+      <div class="box__t">Empat angka yang harus Anda bisa hubungkan</div>
+      <div class="fx" style="margin:.5rem 0;background:transparent;border-left-color:var(--green)">
+        $$\text{Coef} = \frac{\text{Effect}}{2}
+        \qquad SS = \frac{n\,(\text{Effect})^2}{4}
+        \qquad T = \frac{\text{Coef}}{SE}
+        \qquad F = T^2$$
+      </div>
+      <p style="margin-bottom:0">
+        Keempat hubungan ini membuat soal “isi sel yang kosong” pada output faktorial
+        selalu bisa dikerjakan, berapa pun yang disembunyikan.
+      </p>
+    </div>
+<div class="selesai"><p>Sudah paham halaman ini? Tandai supaya kemajuan belajar terlihat di beranda. (Tersimpan di perangkat ini saja.)</p><button type="button" id="tandai" data-hal="output-4-faktorial.html" aria-pressed="false">Tandai sudah dipelajari</button></div>
+<nav class="pagenav" aria-label="Navigasi halaman"><a href="output-3-anova.html"><span>Sebelumnya</span><b>← Baca output: ANOVA</b></a><a class="next" href="output-5-regresi.html"><span>Selanjutnya</span><b>Baca output: regresi, RSM, ANCOVA →</b></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in"><div class="c-ps"><h4>Pemodelan Sistem</h4><ul><li><a href="pemsis-1-sistem.html">Berpikir sistem &amp; model</a></li><li><a href="pemsis-2-diagram.html">Menggambar sistem</a></li><li><a href="pemsis-3-metodologi.html">Langkah memodelkan</a></li><li><a href="pemsis-4-linear.html">Pemrograman linear</a></li><li><a href="pemsis-5-bulat.html">Bilangan bulat &amp; biner</a></li><li><a href="pemsis-6-heuristik.html">Heuristik &amp; metaheuristik</a></li><li><a href="pemsis-7-ssm.html">SSM &amp; multimetodologi</a></li><li><a href="pemsis-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="pemsis-uas.html">Pembahasan UAS 2020 &amp; 2022</a></li><li><a href="pemsis-latihan.html">Latihan soal</a></li></ul></div><div class="c-as"><h4>Analisis Statistik</h4><ul><li><a href="anstat-1-dasar.html">Dasar percobaan</a></li><li><a href="anstat-2-anova.html">ANOVA satu faktor</a></li><li><a href="anstat-3-uji-lanjut.html">Kontras &amp; uji lanjut</a></li><li><a href="anstat-4-blok.html">Blok &amp; bujur sangkar Latin</a></li><li><a href="anstat-5-faktorial.html">Percobaan faktorial</a></li><li><a href="anstat-6-dua-pangkat-k.html">Faktorial 2ᵏ &amp; fraksional</a></li><li><a href="anstat-7-rsm.html">Permukaan respons (RSM)</a></li><li><a href="anstat-8-ancova.html">ANCOVA</a></li><li><a href="output-1-cara.html">Baca output: caranya</a></li><li><a href="output-2-fondasi.html">Baca output: fondasi</a></li><li><a href="output-3-anova.html">Baca output: ANOVA</a></li><li><a href="output-4-faktorial.html">Baca output: faktorial</a></li><li><a href="output-5-regresi.html">Baca output: regresi, RSM, ANCOVA</a></li><li><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="anstat-soal.html">Pembahasan contoh soal</a></li><li><a href="anstat-uas.html">Pembahasan UAS 2021</a></li><li><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a></li><li><a href="output-latihan.html">Latihan membaca output</a></li><li><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></li></ul></div><div class="c-mp"><h4>Metodologi Penelitian</h4><ul><li><a href="metlit-1-hakikat.html">Hakikat penelitian</a></li><li><a href="metlit-2-ilmiah.html">Metode &amp; filsafat ilmu</a></li><li><a href="metlit-3-masalah.html">Proses &amp; perumusan masalah</a></li><li><a href="metlit-4-literatur.html">Literatur &amp; kerangka teori</a></li><li><a href="metlit-5-rancangan.html">Rancangan penelitian</a></li><li><a href="metlit-6-digital.html">Etika &amp; transformasi digital</a></li><li><a href="metlit-latihan.html">Latihan soal</a></li></ul></div></div>
+  <div class="footer__bot"><span>Belajar UAS · Pemodelan Sistem, Analisis Statistik, Metodologi Penelitian</span><span>Angka contoh dihitung ulang dengan Python</span></div>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cari" id="cari" role="dialog" aria-modal="true" aria-label="Cari materi" data-src="assets/cari.js?v=f0c5fbd8"><div class="cari__k"><input type="search" placeholder="Cari istilah atau topik…" aria-label="Kata kunci" autocomplete="off"><div class="cari__h"></div></div></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=f0c5fbd8"></script>
+<script src="assets/peta.js?v=f0c5fbd8"></script>
+</body>
+</html>

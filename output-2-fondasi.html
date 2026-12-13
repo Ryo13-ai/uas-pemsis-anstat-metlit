@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fondasi membaca output statistik — Belajar UAS</title>
+<meta name="description" content="Semua output statistik dibangun dari enam angka yang sama. Begitu Anda paham keenamnya dan hubungannya, Anda bisa membaca output apa pun, bahkan yang belum pernah Anda lihat.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 50H52M52 50L74 26M52 50H76M52 50L74 74' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='28' cy='50' r='12' fill='white'/><circle cx='76' cy='25' r='8' fill='white'/><circle cx='78' cy='50' r='8' fill='white'/><circle cx='76' cy='75' r='8' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/style.css?v=f0c5fbd8">
+</head>
+<body class="c-as">
+<a class="skip" href="#content">Lompat ke konten</a>
+<div class="readbar" id="readbar"></div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html"><span class="brand__mark">UAS</span><span>Belajar UAS <span class="brand__sub">· Pemsis, Anstat, Metlit</span></span></a>
+    <nav class="mainnav" id="mainnav" aria-label="Navigasi utama">
+      <div class="dd c-ps"><button type="button" aria-expanded="false">Pemodelan Sistem</button><div class="dd__p"><a href="pemsis-1-sistem.html"><i>1</i><span>Berpikir sistem &amp; model</span></a><a href="pemsis-2-diagram.html"><i>2</i><span>Menggambar sistem</span></a><a href="pemsis-3-metodologi.html"><i>3</i><span>Langkah memodelkan</span></a><a href="pemsis-4-linear.html"><i>4</i><span>Pemrograman linear</span></a><a href="pemsis-5-bulat.html"><i>5</i><span>Bilangan bulat &amp; biner</span></a><a href="pemsis-6-heuristik.html"><i>6</i><span>Heuristik &amp; metaheuristik</span></a><a href="pemsis-7-ssm.html"><i>7</i><span>SSM &amp; multimetodologi</span></a><a href="pemsis-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="pemsis-uas.html"><i>U</i><span>Pembahasan UAS 2020 &amp; 2022</span></a><a href="pemsis-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <div class="dd c-as here"><button type="button" aria-expanded="false">Analisis Statistik</button><div class="dd__p"><a href="anstat-1-dasar.html"><i>1</i><span>Dasar percobaan</span></a><a href="anstat-2-anova.html"><i>2</i><span>ANOVA satu faktor</span></a><a href="anstat-3-uji-lanjut.html"><i>3</i><span>Kontras &amp; uji lanjut</span></a><a href="anstat-4-blok.html"><i>4</i><span>Blok &amp; bujur sangkar Latin</span></a><a href="anstat-5-faktorial.html"><i>5</i><span>Percobaan faktorial</span></a><a href="anstat-6-dua-pangkat-k.html"><i>6</i><span>Faktorial 2ᵏ &amp; fraksional</span></a><a href="anstat-7-rsm.html"><i>7</i><span>Permukaan respons (RSM)</span></a><a href="anstat-8-ancova.html"><i>8</i><span>ANCOVA</span></a><a href="output-1-cara.html"><i>9</i><span>Baca output: caranya</span></a><a href="output-2-fondasi.html" aria-current="page"><i>10</i><span>Baca output: fondasi</span></a><a href="output-3-anova.html"><i>11</i><span>Baca output: ANOVA</span></a><a href="output-4-faktorial.html"><i>12</i><span>Baca output: faktorial</span></a><a href="output-5-regresi.html"><i>13</i><span>Baca output: regresi, RSM, ANCOVA</span></a><a href="anstat-rumus.html"><i>K</i><span>Kamus rumus &amp; simbol</span></a><a href="anstat-soal.html"><i>S</i><span>Pembahasan contoh soal</span></a><a href="anstat-uas.html"><i>U</i><span>Pembahasan UAS 2021</span></a><a href="anstat-esai.html"><i>E</i><span>Latihan esai (bentuk UAS)</span></a><a href="output-latihan.html"><i>L</i><span>Latihan membaca output</span></a><a href="anstat-latihan.html"><i>L</i><span>Latihan hitungan &amp; konsep</span></a></div></div>
+      <div class="dd c-mp"><button type="button" aria-expanded="false">Metodologi Penelitian</button><div class="dd__p"><a href="metlit-1-hakikat.html"><i>1</i><span>Hakikat penelitian</span></a><a href="metlit-2-ilmiah.html"><i>2</i><span>Metode &amp; filsafat ilmu</span></a><a href="metlit-3-masalah.html"><i>3</i><span>Proses &amp; perumusan masalah</span></a><a href="metlit-4-literatur.html"><i>4</i><span>Literatur &amp; kerangka teori</span></a><a href="metlit-5-rancangan.html"><i>5</i><span>Rancangan penelitian</span></a><a href="metlit-6-digital.html"><i>6</i><span>Etika &amp; transformasi digital</span></a><a href="metlit-latihan.html"><i>L</i><span>Latihan soal</span></a></div></div>
+      <a href="peta.html">Peta konsep</a>
+    </nav>
+    <button class="btn-cari" id="bukaCari" type="button" aria-label="Cari materi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Cari</span></button>
+    <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema"></button>
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="subnav" aria-label="Bab mata kuliah ini"><div class="subnav__in"><a href="anstat-1-dasar.html">1. Dasar percobaan</a><a href="anstat-2-anova.html">2. ANOVA satu faktor</a><a href="anstat-3-uji-lanjut.html">3. Kontras &amp; uji lanjut</a><a href="anstat-4-blok.html">4. Blok &amp; bujur sangkar Latin</a><a href="anstat-5-faktorial.html">5. Percobaan faktorial</a><a href="anstat-6-dua-pangkat-k.html">6. Faktorial 2ᵏ &amp; fraksional</a><a href="anstat-7-rsm.html">7. Permukaan respons (RSM)</a><a href="anstat-8-ancova.html">8. ANCOVA</a><a href="output-1-cara.html">9. Baca output: caranya</a><a href="output-2-fondasi.html" aria-current="page">10. Baca output: fondasi</a><a href="output-3-anova.html">11. Baca output: ANOVA</a><a href="output-4-faktorial.html">12. Baca output: faktorial</a><a href="output-5-regresi.html">13. Baca output: regresi, RSM, ANCOVA</a><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a><a href="anstat-soal.html">Pembahasan contoh soal</a><a href="anstat-uas.html">Pembahasan UAS 2021</a><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a><a href="output-latihan.html">Latihan membaca output</a><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></div></nav>
+<div class="shell">
+  <details class="toc__wrap" open><summary>Daftar isi halaman</summary><aside class="toc"><div class="toc__title">Di halaman ini</div><nav id="toc" aria-label="Daftar isi"></nav></aside></details>
+  <main class="content" id="content">
+<div class="phero"><div class="phero__eyebrow">Baca output · Bagian 1</div><h1>Fondasi membaca output statistik</h1><p class="phero__lead">Semua output statistik dibangun dari <strong>enam angka yang sama</strong>. Begitu Anda paham keenamnya dan hubungannya, Anda bisa membaca output apa pun, bahkan yang belum pernah Anda lihat.</p><div class="phero__meta"><span class="chip"><strong>6 angka</strong> inti</span><span class="chip"><strong>4 latihan</strong> tabel bolong</span><span class="chip"><strong>12 kalimat</strong> siap pakai</span></div></div>
+<h2 id="enam-angka">Enam angka yang selalu ada</h2>
+
+    <div class="analogi">
+      <b>Analogi menimbang bukti di pengadilan.</b> Hakim harus memutuskan: apakah bukti
+      yang ada cukup kuat? Caranya membandingkan <em>seberapa besar bukti yang memberatkan</em>
+      dengan <em>seberapa besar keraguan yang wajar</em>. Kalau buktinya jauh lebih besar
+      daripada keraguannya, terdakwa dinyatakan bersalah. Tabel ANOVA bekerja persis begitu:
+      <strong>SS perlakuan</strong> adalah bukti, <strong>SS galat</strong> adalah keraguan,
+      dan <strong>F</strong> adalah perbandingan keduanya.
+    </div>
+
+    <p>Mari lihat satu output nyata. Empat metode belajar diuji pada 24 siswa:</p>
+
+    <div class="out">
+      <div class="out__t">Output Minitab — One-way ANOVA</div>
+<pre>One-way ANOVA: Nilai versus Metode
+
+Source   DF        SS        MS       F      P
+Metode    3    964,00    321,33   33,94  0,000      &lt;- baris perlakuan
+Error    20    189,33      9,47                     &lt;- baris galat
+Total    23   1153,33                               &lt;- baris total
+
+S = 3,077   R-Sq = 83,58%   R-Sq(adj) = 81,12%
+
+                              Individual 95% CIs For Mean
+Level        N    Mean   StDev   --+---------+---------+---------+--
+A Ceramah    6  69,333   3,327   (---*---)
+B Diskusi    6  79,333   3,327                (---*---)
+C Proyek     6  85,667   3,011                        (---*---)
+D Daring     6  72,333   2,582      (---*---)
+                                 --+---------+---------+---------+--
+                                  68,0      74,0      80,0      86,0</pre>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Keenam angka, dan apa arti masing-masing dalam bahasa sehari-hari.</caption>
+        <thead><tr><th>Lambang</th><th>Nama</th><th>Artinya dalam bahasa manusia</th><th>Contoh di atas</th></tr></thead>
+        <tbody>
+          <tr><th>SS</th><td><em>Sum of Squares</em><br>Jumlah kuadrat</td>
+            <td><strong>Seberapa banyak variasi</strong> yang disumbang oleh sumber itu. Makin besar, makin banyak “goyangan” data yang disebabkannya.</td>
+            <td class="num">Metode menyumbang 964 dari total 1.153</td></tr>
+          <tr><th>DF</th><td><em>Degrees of Freedom</em><br>Derajat bebas</td>
+            <td><strong>Berapa banyak angka bebas</strong> di balik SS itu. Ini juga “cap jari” ukuran percobaan.</td>
+            <td class="num">3 = 4 metode − 1</td></tr>
+          <tr><th>MS</th><td><em>Mean Square</em><br>Kuadrat tengah</td>
+            <td><strong>Variasi rata-rata per derajat bebas</strong>, yaitu SS ÷ DF. Ini membuat baris-baris jadi setara untuk dibandingkan.</td>
+            <td class="num">964 ÷ 3 = 321,33</td></tr>
+          <tr><th>F</th><td>Statistik F</td>
+            <td><strong>Berapa kali lipat</strong> variasi perlakuan dibanding variasi galat. $F = 1$ berarti perlakuan tidak lebih berpengaruh daripada keberisikan biasa.</td>
+            <td class="num">321,33 ÷ 9,47 = 33,94</td></tr>
+          <tr><th>P</th><td><em>p-value</em></td>
+            <td><strong>Peluang melihat pola sekuat ini</strong> seandainya sebenarnya tidak ada pengaruh sama sekali. Kecil = polanya sulit dijelaskan sebagai kebetulan.</td>
+            <td class="num opt">0,000 → sangat kecil</td></tr>
+          <tr><th>R-Sq</th><td>Koefisien determinasi</td>
+            <td><strong>Berapa persen variasi</strong> yang berhasil dijelaskan. Sisanya belum terjelaskan.</td>
+            <td class="num">83,58% dijelaskan metode</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Satu angka bonus yang sering ditanya: S</div>
+      <p style="margin-bottom:0">
+        $S = \sqrt{MS_{\text{galat}}} = \sqrt{9{,}47} = 3{,}077$. Ini <strong>simpangan baku galat</strong>:
+        rata-rata seberapa jauh satu pengamatan menyimpang dari ramalan modelnya,
+        <em>dalam satuan asli datanya</em>. Di contoh ini: nilai siswa rata-rata meleset
+        sekitar 3,1 poin dari rata-rata kelompoknya. Berbeda dari $R^2$ yang tanpa satuan,
+        $S$ bisa langsung dirasakan besarnya.
+      </p>
+    </div>
+
+<h3 id="asal-angka">Dari mana keenam angka itu dihitung?</h3>
+<p>Semua angka di tabel atas bisa Anda hitung sendiri dari <strong>empat baris di bawahnya</strong> (N, Mean, dan StDev tiap metode). Rata-rata semua siswa = (69,333 + 79,333 + 85,667 + 72,333) ÷ 4 = <strong>76,667</strong>.</p>
+<div class="jelas jelas--hitung"><div class="jelas__t">Hitungannya, angka demi angka</div><div class="tablewrap"><table><thead><tr><th>Yang dihitung</th><th>Hitungannya</th><th>Angkanya dari mana</th></tr></thead><tbody><tr><td data-l="Yang dihitung">SS Metode</td><td data-l="Hitungannya">$6 \times \left[(-7{,}33)^2 + 2{,}67^2 + 9{,}00^2 + (-4{,}33)^2\right] = 6 \times 160{,}67 = \mathbf{964}$</td><td data-l="Angkanya dari mana">jarak rata-rata tiap metode ke 76,667, dikuadratkan, lalu dikali 6 siswa</td></tr><tr><td data-l="Yang dihitung">SS Error</td><td data-l="Hitungannya">$5 \times \left(3{,}327^2 + 3{,}327^2 + 3{,}011^2 + 2{,}582^2\right) = 5 \times 37{,}87 = \mathbf{189{,}33}$</td><td data-l="Angkanya dari mana">StDev dikuadratkan = ragam. Dikali 5 karena tiap metode punya 6 − 1 = 5 derajat bebas</td></tr><tr><td data-l="Yang dihitung">DF</td><td data-l="Hitungannya">Metode $4 - 1 = \mathbf{3}$; Error $24 - 4 = \mathbf{20}$; Total $24 - 1 = \mathbf{23}$</td><td data-l="Angkanya dari mana">4 metode, 24 siswa</td></tr><tr><td data-l="Yang dihitung">MS</td><td data-l="Hitungannya">$964 \div 3 = \mathbf{321{,}33}$ dan $189{,}33 \div 20 = \mathbf{9{,}47}$</td><td data-l="Angkanya dari mana">SS ÷ DF di barisnya sendiri</td></tr><tr><td data-l="Yang dihitung">F</td><td data-l="Hitungannya">$321{,}33 \div 9{,}47 = \mathbf{33{,}94}$</td><td data-l="Angkanya dari mana">MS Metode ÷ MS Error</td></tr><tr><td data-l="Yang dihitung">R-Sq</td><td data-l="Hitungannya">$964 \div 1.153{,}33 = \mathbf{83{,}58\%}$</td><td data-l="Angkanya dari mana">SS Metode ÷ SS Total</td></tr><tr><td data-l="Yang dihitung">R-Sq(adj)</td><td data-l="Hitungannya">$1 - \dfrac{9{,}47}{1.153{,}33 \div 23} = 1 - \dfrac{9{,}47}{50{,}14} = \mathbf{81{,}12\%}$</td><td data-l="Angkanya dari mana">1 − (MS Error ÷ MS Total)</td></tr><tr><td data-l="Yang dihitung">S</td><td data-l="Hitungannya">$\sqrt{9{,}47} = \mathbf{3{,}077}$ poin</td><td data-l="Angkanya dari mana">akar dari MS Error</td></tr></tbody></table></div></div>
+<details class="jelas jelas--asal" open><summary class="jelas__t">Apa bedanya R-Sq dan R-Sq(adj)?</summary><div class="jelas__b"><p>R-Sq memakai <strong>SS</strong>, yang tidak peduli berapa banyak kelompok yang dipakai. Padahal makin banyak kelompok, makin mudah modelnya terlihat bagus. R-Sq(adj) memakai <strong>MS</strong>, yaitu SS yang sudah dibagi derajat bebasnya. Jadi setiap kelompok atau prediktor tambahan "didenda". Itulah arti <em>adjusted</em> (disesuaikan).</p></div></details>
+
+    <h2 id="hubungan">Bagaimana keenamnya saling terhubung</h2>
+
+    <p>
+      Inilah yang membuat soal “lengkapi tabel yang bolong” selalu bisa dikerjakan:
+      <strong>keenam angka itu saling mengunci</strong>. Kalau Anda tahu beberapa,
+      sisanya bisa dihitung.
+    </p>
+
+    <div class="box box--rumus">
+      <div class="box__t">Empat persamaan pengunci</div>
+      <div class="fx" style="margin:.4rem 0;background:transparent;border-left-color:var(--green)">
+        $$\textbf{(1)}\quad MS = \frac{SS}{df}
+        \qquad\qquad
+        \textbf{(2)}\quad F = \frac{MS_{\text{yang diuji}}}{MS_{\text{galat}}}$$
+        $$\textbf{(3)}\quad SS_{\text{total}} = \textstyle\sum SS_{\text{baris lain}}
+        \qquad
+        \textbf{(4)}\quad df_{\text{total}} = \textstyle\sum df_{\text{baris lain}}$$
+      </div>
+      <p style="margin-bottom:0">
+        Persamaan (3) dan (4) adalah <strong>alat periksa paling ampuh</strong>:
+        kalau jumlahnya tidak pas, pasti ada yang salah.
+      </p>
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 0 700 250" role="img" aria-label="Alur hubungan antara SS, df, MS, F, dan P">
+        <defs>
+          <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g color="var(--ink-3)">
+          <path class="ln" marker-end="url(#pa)" d="M150 70 L228 95"></path>
+          <path class="ln" marker-end="url(#pa)" d="M150 180 L228 155"></path>
+          <path class="ln" marker-end="url(#pa)" d="M372 125 L448 125"></path>
+          <path class="ln" marker-end="url(#pa)" d="M592 125 L648 125"></path>
+          <path class="ln" marker-end="url(#pa)" d="M310 205 Q430 205 470 152" stroke-dasharray="5 4"></path>
+        </g>
+        <g class="tx" text-anchor="middle">
+          <rect class="nd-b" x="20" y="44" width="130" height="52" rx="10"></rect>
+          <text x="85" y="66" font-weight="700">SS</text>
+          <text x="85" y="84" class="tx-s">jumlah variasi</text>
+
+          <rect class="nd-b" x="20" y="154" width="130" height="52" rx="10"></rect>
+          <text x="85" y="176" font-weight="700">df</text>
+          <text x="85" y="194" class="tx-s">banyak angka bebas</text>
+
+          <rect class="nd-a" x="230" y="99" width="142" height="52" rx="10"></rect>
+          <text x="301" y="121" font-weight="700">MS = SS ÷ df</text>
+          <text x="301" y="139" class="tx-s">variasi per df</text>
+
+          <rect class="nd-a" x="450" y="99" width="142" height="52" rx="10"></rect>
+          <text x="521" y="121" font-weight="700">F = MS ÷ MS galat</text>
+          <text x="521" y="139" class="tx-s">pola ÷ keberisikan</text>
+
+          <rect class="nd-g" x="650" y="99" width="42" height="52" rx="10"></rect>
+          <text x="671" y="130" font-weight="700">P</text>
+
+          <text x="250" y="222" class="tx-s" text-anchor="start">MS galat sebagai pembanding</text>
+        </g>
+      </svg>
+      <div class="fig__cap">
+        Alurnya selalu sama: <b>SS dan df → MS → F → P</b>. Setiap baris pada output
+        menempuh jalur ini. Yang membedakan satu uji dengan uji lain hanyalah
+        <b>SS-nya dihitung dari apa</b>.
+      </div>
+    </div>
+
+<details class="jelas jelas--asal" open><summary class="jelas__t">Kenapa SS dan df boleh dijumlahkan, tetapi MS tidak?</summary><div class="jelas__b"><ul><li><strong>SS</strong> adalah total keramaian. Seluruh keramaian data dibelah habis: sebagian milik perlakuan, sisanya milik galat. Karena itu SS perlakuan + SS galat = SS total. Seperti uang belanja sebulan yang dibelah menjadi makan, transportasi, dan lain-lain.</li><li><strong>df</strong> juga dibelah habis: dari $N - 1$ informasi bebas, sebagian dipakai perlakuan, sisanya untuk galat.</li><li><strong>MS adalah rata-rata</strong>, dan rata-rata <strong>tidak boleh</strong> dijumlahkan. Menjumlahkan kolom MS adalah kesalahan yang sering terjadi.</li></ul></div></details>
+
+    <h2 id="tabel-bolong">Melengkapi tabel yang bolong</h2>
+
+    <div class="plain">
+      <b>Kenapa bagian ini penting:</b> inilah bentuk soal hitungan yang paling mungkin keluar,
+      karena persis cocok dengan kisi-kisi — hanya tambah, kurang, kali, bagi.
+      Polanya selalu sama, jadi sekali bisa, selamanya bisa.
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Urutan mengerjakan yang paling aman</div>
+      <ol style="margin-bottom:0">
+        <li><strong>Isi semua df dulu.</strong> df biasanya paling mudah ditebak dari
+          konteks soal, dan harus berjumlah sama dengan df total.</li>
+        <li><strong>Lengkapi SS</strong> dengan pengurangan: $SS$ yang hilang $=$
+          $SS$ total $-$ jumlah $SS$ yang diketahui.</li>
+        <li><strong>Hitung MS</strong> $= SS \div df$ untuk tiap baris.</li>
+        <li><strong>Hitung F</strong> $= MS$ baris itu $\div$ $MS$ galat.</li>
+        <li><strong>Bandingkan dengan $F$ tabel</strong> memakai $df$ pembilang (baris itu)
+          dan $df$ penyebut (galat).</li>
+      </ol>
+    </div>
+
+    <h3 id="bolong-1">Contoh 1 — ANOVA satu arah, tiga sel kosong</h3>
+
+    <div class="out">
+      <div class="out__t">Lengkapi sel bertanda tanya</div>
+<pre>Percobaan: 5 jenis pupuk, masing-masing 7 petak lahan
+
+Source      DF        SS        MS       F      P
+Pupuk      <i> ? </i>     840,00     <i> ? </i>     <i> ? </i>  0,001
+Error      <i> ? </i>        <i> ? </i>     35,00
+Total       34   1890,00</pre>
+    </div>
+
+    <details class="solve">
+      <summary>Lihat cara mengisinya</summary>
+      <div class="inner">
+        <ol class="steps">
+          <li><strong>df Pupuk.</strong> Ada 5 jenis pupuk, jadi $df = k - 1 = 5 - 1 = \mathbf{4}$.</li>
+          <li><strong>df Error.</strong> df total $= 34$, jadi $df_{\text{galat}} = 34 - 4 = \mathbf{30}$.
+            <br><span class="tx-s">Periksa dengan cara lain: $N = 5 \times 7 = 35$, maka
+            $df_{\text{galat}} = N - k = 35 - 5 = 30$ ✓ dan $df_{\text{total}} = 35 - 1 = 34$ ✓</span></li>
+          <li><strong>SS Error.</strong> $1890 - 840 = \mathbf{1050}$.
+            <br><span class="tx-s">Periksa: $MS_{\text{galat}} = 1050 / 30 = 35{,}00$ ✓ cocok dengan yang sudah diberikan.</span></li>
+          <li><strong>MS Pupuk.</strong> $840 \div 4 = \mathbf{210{,}00}$.</li>
+          <li><strong>F.</strong> $210 \div 35 = \mathbf{6{,}00}$.</li>
+        </ol>
+        <div class="out" style="margin-top:1rem">
+          <div class="out__t">Tabel lengkap</div>
+<pre>Source      DF        SS        MS       F      P
+Pupuk        <b>4</b>     840,00    <b>210,00</b>    <b>6,00</b>  0,001
+Error       <b>30</b>    <b>1050,00</b>     35,00
+Total       34   1890,00</pre>
+        </div>
+        <div class="box box--jawab">
+          <div class="box__t">Kesimpulan yang diminta</div>
+          <p style="margin-bottom:0">
+            $F = 6{,}00$ dengan $P = 0{,}001 &lt; 0{,}05$, sehingga
+            <strong>jenis pupuk berpengaruh nyata terhadap hasil panen</strong>.
+            Pupuk menjelaskan $840/1890 = \mathbf{44{,}4\%}$ dari seluruh keragaman hasil.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <h3 id="bolong-2">Contoh 2 — ANOVA dua arah, df-nya yang ditanya</h3>
+
+    <div class="out">
+      <div class="out__t">Lengkapi sel bertanda tanya</div>
+<pre>Percobaan: 4 varietas x 3 dosis, tiap kombinasi diulang 5 kali
+
+Source          DF        SS        MS       F      P
+Varietas       <i> ? </i>     288,00     <i> ? </i>     <i> ? </i>    <i> ? </i>
+Dosis          <i> ? </i>     150,00     <i> ? </i>     <i> ? </i>    <i> ? </i>
+Varietas*Dosis <i> ? </i>      72,00     <i> ? </i>     <i> ? </i>    <i> ? </i>
+Error          <i> ? </i>     288,00     <i> ? </i>
+Total          <i> ? </i>     798,00</pre>
+    </div>
+
+    <details class="solve">
+      <summary>Lihat cara mengisinya</summary>
+      <div class="inner">
+        <p>Dari kalimat soal: $a = 4$ varietas, $b = 3$ dosis, $n = 5$ ulangan,
+          sehingga $N = 4 \times 3 \times 5 = 60$ data.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Baris</th><th>Rumus df</th><th class="num">df</th><th class="num">SS</th><th class="num">MS = SS/df</th><th class="num">F = MS/MS galat</th></tr></thead>
+            <tbody>
+              <tr><td>Varietas</td><td>$a-1$</td><td class="num">3</td><td class="num">288,00</td><td class="num">96,00</td><td class="num opt">16,00</td></tr>
+              <tr><td>Dosis</td><td>$b-1$</td><td class="num">2</td><td class="num">150,00</td><td class="num">75,00</td><td class="num opt">12,50</td></tr>
+              <tr><td>Varietas×Dosis</td><td>$(a-1)(b-1)$</td><td class="num">6</td><td class="num">72,00</td><td class="num">12,00</td><td class="num">2,00</td></tr>
+              <tr><td>Error</td><td>$ab(n-1)$</td><td class="num">48</td><td class="num">288,00</td><td class="num">6,00</td><td class="num">—</td></tr>
+              <tr><td>Total</td><td>$N-1$</td><td class="num">59</td><td class="num">798,00</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem"><strong>Dua pemeriksaan wajib:</strong></p>
+        <ul>
+          <li>df: $3 + 2 + 6 + 48 = 59$ ✓ sama dengan df total</li>
+          <li>SS: $288 + 150 + 72 + 288 = 798$ ✓ sama dengan SS total</li>
+        </ul>
+        <p><strong>Membandingkan dengan F tabel</strong> ($\alpha = 0{,}05$):</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Baris</th><th class="num">F hitung</th><th class="num">F tabel</th><th>Keputusan</th></tr></thead>
+            <tbody>
+              <tr><td>Varietas</td><td class="num">16,00</td><td class="num">$F_{0,05;3;48} \approx 2{,}80$</td><td class="opt">Signifikan</td></tr>
+              <tr><td>Dosis</td><td class="num">12,50</td><td class="num">$F_{0,05;2;48} \approx 3{,}19$</td><td class="opt">Signifikan</td></tr>
+              <tr><td>Interaksi</td><td class="num">2,00</td><td class="num">$F_{0,05;6;48} \approx 2{,}29$</td><td class="bad">Tidak signifikan</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box box--jawab" style="margin-top:1rem">
+          <div class="box__t">Kesimpulan</div>
+          <p style="margin-bottom:0">
+            Varietas dan dosis sama-sama berpengaruh nyata, tetapi
+            <strong>interaksinya tidak</strong> ($F = 2{,}00 &lt; 2{,}29$).
+            Karena interaksi tidak nyata, <strong>efek utama boleh dibaca sendiri-sendiri</strong>:
+            varietas terbaik tetap varietas terbaik pada dosis berapa pun.
+            Inilah kabar baik bagi petani — rekomendasinya jadi sederhana.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <h3 id="bolong-3">Contoh 3 — Membaca mundur: dari df ke rancangan percobaan</h3>
+
+    <div class="out">
+      <div class="out__t">Soal: percobaan seperti apa yang menghasilkan output ini?</div>
+<pre>Source          DF        SS        MS       F      P
+Suhu             2    410,20   205,100   28,49  0,000
+Tekanan          3    186,90    62,300    8,65  0,000
+Suhu*Tekanan     6     95,40    15,900    2,21  0,078
+Error           24    172,80     7,200
+Total           35    865,30</pre>
+    </div>
+
+    <details class="solve">
+      <summary>Lihat cara membacanya mundur</summary>
+      <div class="inner">
+        <ol class="steps">
+          <li><strong>Berapa taraf tiap faktor?</strong>
+            $df_{\text{Suhu}} = a - 1 = 2 \Rightarrow a = \mathbf{3}$ taraf suhu.
+            $df_{\text{Tekanan}} = b - 1 = 3 \Rightarrow b = \mathbf{4}$ taraf tekanan.
+            <br><span class="tx-s">Periksa: $df_{\text{interaksi}} = (3-1)(4-1) = 6$ ✓ cocok.</span></li>
+          <li><strong>Berapa total datanya?</strong>
+            $df_{\text{total}} = N - 1 = 35 \Rightarrow N = \mathbf{36}$ data.</li>
+          <li><strong>Berapa ulangan tiap kombinasi?</strong>
+            $N = abn \Rightarrow 36 = 3 \times 4 \times n \Rightarrow n = \mathbf{3}$ ulangan.
+            <br><span class="tx-s">Periksa: $df_{\text{galat}} = ab(n-1) = 12 \times 2 = 24$ ✓</span></li>
+        </ol>
+        <div class="box box--jawab">
+          <div class="box__t">Jawaban</div>
+          <p style="margin-bottom:0">
+            Percobaan faktorial <strong>3 suhu × 4 tekanan</strong> dengan
+            <strong>3 ulangan</strong> tiap kombinasi, total <strong>36 pengamatan</strong>.
+            Suhu dan tekanan berpengaruh nyata; interaksinya tidak ($P = 0{,}078 &gt; 0{,}05$).
+          </p>
+        </div>
+        <div class="box box--tips" style="margin-top:1rem">
+          <div class="box__t">Kenapa soal seperti ini disukai dosen</div>
+          <p style="margin-bottom:0">
+            Karena ia menguji apakah Anda benar-benar <em>mengerti</em> df, bukan sekadar hafal
+            rumusnya. Orang yang hafal rumus bisa menghitung df dari rancangan;
+            orang yang mengerti bisa membacanya mundur.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <h3 id="bolong-4">Contoh 4 — Tabel yang tidak lengkap <em>dan</em> tidak konsisten</h3>
+
+    <div class="out">
+      <div class="out__t">Ada satu angka yang salah ketik. Temukan.</div>
+<pre>Source      DF        SS        MS       F      P
+Perlakuan    3    270,00     90,00    4,50  0,009
+Error       36    720,00     20,00
+Total       40    990,00</pre>
+    </div>
+
+    <details class="solve">
+      <summary>Lihat jawabannya</summary>
+      <div class="inner">
+        <p><strong>Periksa dengan dua persamaan pengunci:</strong></p>
+        <ul>
+          <li>SS: $270 + 720 = 990$ ✓ <em>cocok</em></li>
+          <li>df: $3 + 36 = 39$, tetapi tertulis <strong>40</strong> ✗ <em>tidak cocok</em></li>
+        </ul>
+        <p>Lalu periksa MS untuk menentukan angka mana yang benar:</p>
+        <ul>
+          <li>$MS_{\text{perlakuan}} = 270/3 = 90{,}00$ ✓ sesuai output</li>
+          <li>$MS_{\text{galat}} = 720/36 = 20{,}00$ ✓ sesuai output</li>
+          <li>$F = 90/20 = 4{,}50$ ✓ sesuai output</li>
+        </ul>
+        <div class="box box--jawab">
+          <div class="box__t">Jawaban</div>
+          <p style="margin-bottom:0">
+            Semua angka lain saling konsisten, jadi yang salah adalah
+            <strong>$df_{\text{total}}$: seharusnya 39, bukan 40</strong>.
+            Artinya percobaan ini memakai $N = 40$ data pada $k = 4$ perlakuan
+            (10 ulangan tiap perlakuan).
+          </p>
+        </div>
+        <div class="box box--awas" style="margin-top:1rem">
+          <div class="box__t">Pelajaran</div>
+          <p style="margin-bottom:0">
+            Selalu lakukan <strong>dua</strong> pemeriksaan, bukan satu. Kolom SS bisa
+            cocok sementara kolom df tidak — dan sebaliknya. Dua pemeriksaan ini
+            memakan waktu lima detik dan menyelamatkan seluruh jawaban.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <hr>
+    <h2 id="p-value">Memahami kolom P</h2>
+
+    <div class="analogi">
+      <b>Analogi koin.</b> Saya melempar koin 10 kali dan mendapat 9 kali gambar.
+      Curiga? Mari hitung: <em>seandainya koinnya jujur</em>, seberapa sering hasil
+      seekstrem ini muncul? Jawabannya sekitar 2%. Angka 2% itulah
+      <strong>$p$-value</strong>. Karena kecil, saya mulai meragukan kejujuran koinnya.
+      <br><br>
+      Perhatikan bentuk kalimatnya: “<em>seandainya koinnya jujur</em>…”.
+      $p$ selalu dihitung <strong>dengan menganggap $H_0$ benar</strong>.
+      Ia menjawab “seberapa aneh data saya kalau tidak ada pengaruh”,
+      <em>bukan</em> “seberapa besar peluang tidak ada pengaruh”.
+    </div>
+
+    <div class="box box--rumus">
+      <div class="box__t">Definisi yang benar, dalam satu kalimat</div>
+      <p style="margin-bottom:0">
+        <strong>$p$ adalah peluang memperoleh data seekstrem ini atau lebih ekstrem,
+        seandainya $H_0$ benar.</strong>
+        Makin kecil $p$, makin sulit menjelaskan data sebagai kebetulan belaka,
+        dan makin kuat alasan menolak $H_0$.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Cara membaca besarnya $p$ (dengan $\alpha = 0{,}05$).</caption>
+        <thead><tr><th class="num">Nilai P</th><th>Keputusan</th><th>Kalimat yang tepat</th></tr></thead>
+        <tbody>
+          <tr><td class="num opt">0,000</td><td class="opt">Tolak $H_0$</td>
+            <td>“Berpengaruh sangat nyata.” <em>Catatan: 0,000 berarti $p &lt; 0{,}0005$, bukan nol.</em></td></tr>
+          <tr><td class="num opt">0,003</td><td class="opt">Tolak $H_0$</td><td>“Berpengaruh nyata.”</td></tr>
+          <tr><td class="num opt">0,041</td><td class="opt">Tolak $H_0$</td><td>“Berpengaruh nyata, tetapi tipis — sebaiknya disebutkan.”</td></tr>
+          <tr><td class="num bad">0,058</td><td class="bad">Gagal tolak $H_0$</td>
+            <td>“Belum cukup bukti. Nilainya di ambang — dengan data lebih banyak bisa berubah.”</td></tr>
+          <tr><td class="num bad">0,412</td><td class="bad">Gagal tolak $H_0$</td><td>“Tidak ada petunjuk adanya pengaruh.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Tiga kalimat yang akan mengurangi nilai Anda</div>
+      <div class="tablewrap" style="margin:.7rem 0">
+        <table>
+          <thead><tr><th>Jangan tulis</th><th>Kenapa</th><th>Tulis ini</th></tr></thead>
+          <tbody>
+            <tr><td class="bad">“Peluang $H_0$ benar adalah 3%.”</td>
+                <td>$p$ bukan peluang tentang hipotesis.</td>
+                <td class="opt">“Jika $H_0$ benar, data seperti ini hanya muncul 3 kali dari 100.”</td></tr>
+            <tr><td class="bad">“$H_0$ diterima.”</td>
+                <td>Tidak menemukan bukti ≠ membuktikan tidak ada.</td>
+                <td class="opt">“$H_0$ gagal ditolak” atau “belum cukup bukti”.</td></tr>
+            <tr><td class="bad">“$p$ besar, jadi faktornya tidak penting.”</td>
+                <td>Bisa jadi datanya kurang banyak, atau galatnya terlalu besar.</td>
+                <td class="opt">“Dengan data yang ada, pengaruhnya belum terdeteksi.”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Kalimat “gagal ditolak” terdengar canggung tetapi memang itulah yang benar</strong> —
+        dan dosen statistik hampir selalu memperhatikannya.
+      </p>
+    </div>
+
+    <h2 id="dua-jalan">Dua jalan menuju keputusan yang sama</h2>
+
+    <p>
+      Output modern memberi kolom $P$, tetapi soal ujian kadang hanya memberi $F$ dan meminta
+      Anda membandingkan dengan tabel. Keduanya <strong>selalu memberi keputusan yang sama</strong>.
+    </p>
+
+    <div class="vs">
+      <div>
+        <h4 style="margin-top:0">Cara tabel (klasik)</h4>
+        <p style="margin-bottom:.5rem">Cari $F_{\alpha;\,df_1;\,df_2}$ di tabel, dengan</p>
+        <ul style="margin-bottom:.5rem">
+          <li>$df_1$ = df baris yang diuji (pembilang)</li>
+          <li>$df_2$ = df galat (penyebut)</li>
+        </ul>
+        <div class="fx" style="margin:.4rem 0;background:transparent">
+          $$F_{\text{hitung}} > F_{\text{tabel}} \Rightarrow \text{tolak } H_0$$
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Cara nilai-p (modern)</h4>
+        <p style="margin-bottom:.5rem">Langsung baca kolom P pada output.</p>
+        <div class="fx" style="margin:.4rem 0;background:transparent">
+          $$P &lt; \alpha \Rightarrow \text{tolak } H_0$$
+        </div>
+        <p style="margin-bottom:0">Lebih teliti karena memberi tahu <em>seberapa</em> jauh,
+          bukan sekadar lewat atau tidak.</p>
+      </div>
+    </div>
+
+    <div class="box box--inti">
+      <div class="box__t">Keduanya titik pandang yang sama</div>
+      <p style="margin-bottom:0">
+        $F_{\text{tabel}}$ adalah nilai $F$ yang nilai $p$-nya <strong>tepat</strong> $0{,}05$.
+        Jadi “$F$ hitung melewati $F$ tabel” dan “$p$ di bawah 0,05” adalah dua cara mengatakan
+        hal yang sama. Kalau di soal keduanya diberikan dan jawabannya bertentangan,
+        berarti Anda salah membaca df pada tabel.
+      </p>
+    </div>
+
+    <div class="cek">
+      <div class="cek__t">Coba jawab dulu</div>
+      <p style="margin-bottom:0">
+        Sebuah output memberi $F = 3{,}12$ untuk baris dengan $df = 3$, dan $df$ galat $= 20$.
+        Tabel memberi $F_{0,05;3;20} = 3{,}10$. Apa kesimpulannya, dan kira-kira berapa nilai $P$-nya?
+      </p>
+      <details class="solve" style="margin-top:.8rem">
+        <summary>Lihat jawaban</summary>
+        <div class="inner">
+          <p style="margin-bottom:0">
+            $3{,}12 &gt; 3{,}10$, jadi <strong>$H_0$ ditolak</strong> — berpengaruh nyata.
+            Karena $F$ hitung hanya <em>sedikit</em> melewati $F$ tabel, nilai $P$-nya pasti
+            <strong>sedikit di bawah 0,05</strong> (sesungguhnya 0,049).
+            Jawaban yang baik menambahkan: <em>“kesimpulannya di ambang batas, sehingga
+            sebaiknya tidak dijadikan dasar keputusan besar tanpa data tambahan.”</em>
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="hipotesis">Hipotesis untuk tiap jenis uji</h2>
+
+    <p>
+      Soal sering meminta “tuliskan hipotesisnya”. Polanya selalu sama:
+      <strong>$H_0$ mengatakan “tidak ada apa-apa”, $H_1$ mengatakan “ada sesuatu”.</strong>
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Baris pada output</th><th>$H_0$ — tidak ada apa-apa</th><th>$H_1$ — ada sesuatu</th></tr></thead>
+        <tbody>
+          <tr><td>Perlakuan (ANOVA 1 arah)</td>
+            <td>$\mu_1 = \mu_2 = \cdots = \mu_k$<br><span class="tx-s">semua rata-rata sama</span></td>
+            <td>Paling sedikit satu $\mu_i$ berbeda<br><span class="tx-s">bukan “semuanya berbeda”</span></td></tr>
+          <tr><td>Faktor A (ANOVA 2 arah)</td>
+            <td>$\alpha_1 = \cdots = \alpha_a = 0$<br><span class="tx-s">faktor A tidak berpengaruh</span></td>
+            <td>Paling sedikit satu $\alpha_i \ne 0$</td></tr>
+          <tr><td>Interaksi A×B</td>
+            <td>$(\alpha\beta)_{ij} = 0$ untuk semua $i,j$<br><span class="tx-s">pengaruh A sama pada tiap taraf B</span></td>
+            <td>Paling sedikit satu $(\alpha\beta)_{ij} \ne 0$</td></tr>
+          <tr><td>Satu koefisien regresi</td>
+            <td>$\beta_j = 0$<br><span class="tx-s">prediktor itu tidak menambah apa-apa</span></td>
+            <td>$\beta_j \ne 0$</td></tr>
+          <tr><td>Uji F regresi (keseluruhan)</td>
+            <td>$\beta_1 = \beta_2 = \cdots = \beta_p = 0$<br><span class="tx-s">model tidak berguna sama sekali</span></td>
+            <td>Paling sedikit satu $\beta_j \ne 0$</td></tr>
+          <tr><td><em>Lack of fit</em></td>
+            <td>Bentuk model sudah tepat</td>
+            <td>Bentuk model belum tepat<br><span class="tx-s">perlu suku tambahan</span></td></tr>
+          <tr><td>Kovariat (ANCOVA)</td>
+            <td>$\beta = 0$<br><span class="tx-s">kovariat tidak perlu dimasukkan</span></td>
+            <td>$\beta \ne 0$<br><span class="tx-s">kovariat perlu dikoreksi</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box--awas">
+      <div class="box__t">Kesalahan klasik pada $H_1$</div>
+      <p style="margin-bottom:0">
+        Lawan dari “semua sama” <strong>bukan</strong> “semua berbeda”, melainkan
+        <strong>“paling sedikit ada satu yang berbeda”</strong>.
+        Menulis $H_1: \mu_1 \ne \mu_2 \ne \mu_3$ adalah kesalahan yang hampir selalu
+        dicoret. Tulis dengan kata-kata saja kalau ragu:
+        <em>“paling sedikit satu rata-rata berbeda dari yang lain”.</em>
+      </p>
+    </div>
+
+    <h2 id="kalimat">Bank kalimat kesimpulan siap pakai</h2>
+
+    <div class="plain">
+      <b>Cara memakainya:</b> ganti bagian yang di dalam kotak dengan angka dan nama dari soal.
+      Setiap kalimat sudah memuat tiga unsur yang dicari pemeriksa:
+      <strong>angka buktinya</strong>, <strong>keputusannya</strong>, dan
+      <strong>artinya dalam bahasa masalah</strong>.
+    </div>
+
+    <h3 id="kalimat-anova">Untuk ANOVA</h3>
+
+    <div class="tmpl">
+      <b>1 · Efek utama nyata.</b> Faktor <b>jenis pupuk</b> berpengaruh nyata terhadap
+      <b>hasil panen</b> ($F = $ <b>6,00</b>; $P = $ <b>0,001</b> $&lt; 0{,}05$), dan menjelaskan
+      <b>44,4%</b> dari keragaman yang ada.
+    </div>
+
+    <div class="tmpl">
+      <b>2 · Efek utama tidak nyata.</b> Dengan data yang tersedia, <b>dosis</b> belum terbukti
+      berpengaruh terhadap <b>hasil panen</b> ($F = $ <b>2,00</b>; $P = $ <b>0,084</b> $&gt; 0{,}05$).
+      Ini bukan berarti tidak ada pengaruh sama sekali, melainkan pengaruhnya — jika ada —
+      terlalu kecil untuk terdeteksi oleh percobaan sebesar ini.
+    </div>
+
+    <div class="tmpl">
+      <b>3 · Interaksi nyata.</b> Terdapat interaksi nyata antara <b>mesin</b> dan <b>shift</b>
+      ($F = $ <b>29,83</b>; $P = $ <b>0,000</b>). Artinya pengaruh <b>shift</b> terhadap
+      <b>jumlah cacat</b> <strong>berbeda-beda tergantung</strong> <b>mesin</b> yang dipakai,
+      sehingga efek utama keduanya tidak boleh ditafsirkan sendiri-sendiri.
+    </div>
+
+    <div class="tmpl">
+      <b>4 · Interaksi tidak nyata.</b> Interaksi antara <b>varietas</b> dan <b>dosis</b>
+      tidak nyata ($F = $ <b>2,00</b>; $P = $ <b>0,084</b>), sehingga pengaruh kedua faktor
+      bersifat <strong>saling bebas</strong> dan efek utamanya boleh dibaca sendiri-sendiri.
+    </div>
+
+    <div class="tmpl">
+      <b>5 · Uji lanjut Tukey.</b> Dengan $HSD = $ <b>4,97</b>, perlakuan <b>C</b>
+      (<b>85,67</b>) berbeda nyata dari <b>A</b>, <b>B</b>, dan <b>D</b>, sedangkan
+      <b>A</b> dan <b>D</b> tidak berbeda nyata satu sama lain. Jadi perlakuan terbaik adalah
+      <b>C</b>, dan <b>A</b> maupun <b>D</b> sama-sama terburuk.
+    </div>
+
+    <h3 id="kalimat-regresi">Untuk regresi dan permukaan respons</h3>
+
+    <div class="tmpl">
+      <b>6 · Model secara keseluruhan.</b> Model regresi nyata secara keseluruhan
+      ($F = $ <b>97,21</b>; $P = $ <b>0,000</b>) dan menjelaskan <b>98,58%</b> keragaman
+      <b>hasil</b>. Nilai $R^2$ disesuaikan sebesar <b>97,57%</b> menunjukkan modelnya
+      tidak sekadar “gemuk oleh banyak prediktor”.
+    </div>
+
+    <div class="tmpl">
+      <b>7 · Satu koefisien nyata.</b> Setiap kenaikan <b>1 jam belajar</b> menaikkan
+      <b>nilai UAS</b> sebesar <b>0,60 poin</b>, dan pengaruhnya nyata
+      ($T = $ <b>6,31</b>; $P = $ <b>0,000</b>), dengan menganggap prediktor lain tetap.
+    </div>
+
+    <div class="tmpl">
+      <b>8 · Satu koefisien tidak nyata.</b> Koefisien <b>jam kerja</b> tidak berbeda nyata
+      dari nol ($T = $ <b>−0,09</b>; $P = $ <b>0,929</b>), sehingga prediktor ini tidak
+      menambah informasi setelah prediktor lain diperhitungkan.
+    </div>
+
+    <div class="tmpl">
+      <b>9 · Lack of fit nyata.</b> Uji <em>lack of fit</em> nyata
+      ($F = $ <b>9,21</b>; $P = $ <b>0,029</b> $&lt; 0{,}05$), sehingga <strong>bentuk model
+      belum memadai</strong> meskipun $R^2$-nya tinggi. Perlu ditambahkan suku orde lebih tinggi
+      atau dilakukan transformasi.
+    </div>
+
+    <div class="tmpl">
+      <b>10 · Titik stasioner.</b> Titik stasioner berada pada <b>$x_1 = 0{,}42$</b>,
+      <b>$x_2 = 0{,}18$</b> dengan ramalan hasil <b>85,2%</b>. Karena <strong>kedua eigenvalue
+      bertanda negatif</strong> (<b>−5,38</b> dan <b>−4,83</b>), titik itu merupakan
+      <strong>maksimum</strong>, sehingga kombinasi tersebut dapat direkomendasikan.
+    </div>
+
+    <h3 id="kalimat-ancova">Untuk ANCOVA</h3>
+
+    <div class="tmpl">
+      <b>11 · Kovariat.</b> Kovariat <b>berat awal</b> berpengaruh sangat nyata
+      ($F = $ <b>844,10</b>; $P = $ <b>0,000</b>), sehingga pengaruhnya <strong>wajib
+      dibersihkan</strong> sebelum ketiga <b>diet</b> dibandingkan.
+    </div>
+
+    <div class="tmpl">
+      <b>12 · Perlakuan setelah dikoreksi.</b> Setelah pengaruh <b>berat awal</b> dibersihkan,
+      <b>jenis diet</b> tetap berpengaruh nyata ($F = $ <b>43,87</b>; $P = $ <b>0,000</b>).
+      Rata-rata terkoreksi tertinggi dimiliki <b>Diet B</b> (<b>6,79 kg</b>), disusul
+      <b>Diet C</b> (<b>6,55 kg</b>) dan <b>Diet A</b> (<b>6,23 kg</b>).
+    </div>
+
+    <div class="box box--tips">
+      <div class="box__t">Pola kalimat yang bisa dipakai untuk apa pun</div>
+      <div class="fx" style="margin:.5rem 0;background:transparent;border-left-color:var(--green)">
+        <strong>[Nama faktor]</strong> berpengaruh / tidak berpengaruh nyata terhadap
+        <strong>[nama respons]</strong> ($F = \ldots$; $P = \ldots$), yang berarti
+        <strong>[apa artinya bagi orang yang punya masalah itu]</strong>.
+      </div>
+      <p style="margin-bottom:0">
+        Bagian ketiga yang paling sering dilupakan — padahal justru itu yang membedakan
+        jawaban bagus dari jawaban sekadar lewat.
+      </p>
+    </div>
+
+    <h2 id="selang">Membaca selang kepercayaan</h2>
+
+    <p>
+      Banyak output menampilkan selang kepercayaan 95% dalam bentuk grafik batang
+      seperti pada contoh di awal halaman. Cara membacanya mudah:
+    </p>
+
+    <div class="out">
+      <div class="out__t">Potongan output — selang kepercayaan 95%</div>
+<pre>Level        N    Mean   StDev   --+---------+---------+---------+--
+A Ceramah    6  69,333   3,327   (---*---)
+B Diskusi    6  79,333   3,327                (---*---)
+C Proyek     6  85,667   3,011                        (---*---)
+D Daring     6  72,333   2,582      (---*---)
+                                 --+---------+---------+---------+--
+                                  68,0      74,0      80,0      86,0</pre>
+    </div>
+
+    <ol class="ann">
+      <li><b>Tanda bintang</b> adalah rata-rata kelompok. Tanda kurung adalah batas
+        selang kepercayaan 95% untuk rata-rata itu.</li>
+      <li><b>Lebar selang menunjukkan ketelitian.</b> Makin sempit, makin yakin kita pada
+        letak rata-rata sesungguhnya. Lebarnya ditentukan oleh $MS$ galat dan banyaknya ulangan —
+        bukan oleh besarnya rata-rata.</li>
+      <li><b>Selang yang tidak bertumpang tindih</b> hampir pasti berbeda nyata.
+        Di sini selang A dan D saling menumpuk → kemungkinan besar tidak berbeda nyata;
+        dan memang uji Tukey menyatakan demikian.</li>
+      <li><b>Selang yang sedikit bertumpang tindih belum tentu tidak berbeda.</b>
+        Untuk keputusan resmi, pakai uji Tukey — grafik ini hanya untuk melihat gambaran cepat.</li>
+    </ol>
+
+    <div class="box box--inti">
+      <div class="box__t">Arti “95%” yang sebenarnya</div>
+      <p style="margin-bottom:0">
+        Bukan “ada peluang 95% rata-rata sesungguhnya ada di dalam selang ini”.
+        Yang benar: <strong>kalau percobaan ini diulang berkali-kali, 95% dari selang
+        yang terbentuk akan memuat rata-rata sesungguhnya.</strong>
+        Dalam praktik keduanya terasa sama, tetapi kalau soalnya meminta penjelasan,
+        tulislah versi yang kedua.
+      </p>
+    </div>
+
+    <hr>
+
+    <h2 id="ringkas">Ringkasan halaman ini</h2>
+
+    <div class="box box--jawab">
+      <div class="box__t">Tujuh hal yang perlu dibawa ke ujian</div>
+      <ol style="margin-bottom:0">
+        <li><strong>$MS = SS \div df$</strong> dan <strong>$F = MS \div MS_{\text{galat}}$</strong> —
+          dua rumus ini membuka hampir semua soal tabel bolong.</li>
+        <li><strong>df dan SS semua baris harus menjumlah jadi totalnya.</strong>
+          Dua pemeriksaan, lima detik, menyelamatkan seluruh jawaban.</li>
+        <li><strong>df juga bisa dibaca mundur</strong> untuk mengetahui rancangan percobaannya.</li>
+        <li><strong>$P &lt; 0{,}05$ → tolak $H_0$.</strong> Tetapi tulislah
+          “gagal ditolak”, bukan “diterima”.</li>
+        <li><strong>Baca interaksi lebih dulu</strong>, baru efek utama.</li>
+        <li><strong>$P$ menjawab “nyata atau tidak”; $R^2$, selisih rata-rata, dan $S$
+          menjawab “besar atau tidak”.</strong> Soal yang bagus menanyakan keduanya.</li>
+        <li><strong>Akhiri selalu dengan kalimat dalam bahasa masalahnya</strong>, bukan
+          bahasa statistik.</li>
+      </ol>
+    </div>
+<div class="selesai"><p>Sudah paham halaman ini? Tandai supaya kemajuan belajar terlihat di beranda. (Tersimpan di perangkat ini saja.)</p><button type="button" id="tandai" data-hal="output-2-fondasi.html" aria-pressed="false">Tandai sudah dipelajari</button></div>
+<nav class="pagenav" aria-label="Navigasi halaman"><a href="output-1-cara.html"><span>Sebelumnya</span><b>← Baca output: caranya</b></a><a class="next" href="output-3-anova.html"><span>Selanjutnya</span><b>Baca output: ANOVA →</b></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__in"><div class="c-ps"><h4>Pemodelan Sistem</h4><ul><li><a href="pemsis-1-sistem.html">Berpikir sistem &amp; model</a></li><li><a href="pemsis-2-diagram.html">Menggambar sistem</a></li><li><a href="pemsis-3-metodologi.html">Langkah memodelkan</a></li><li><a href="pemsis-4-linear.html">Pemrograman linear</a></li><li><a href="pemsis-5-bulat.html">Bilangan bulat &amp; biner</a></li><li><a href="pemsis-6-heuristik.html">Heuristik &amp; metaheuristik</a></li><li><a href="pemsis-7-ssm.html">SSM &amp; multimetodologi</a></li><li><a href="pemsis-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="pemsis-uas.html">Pembahasan UAS 2020 &amp; 2022</a></li><li><a href="pemsis-latihan.html">Latihan soal</a></li></ul></div><div class="c-as"><h4>Analisis Statistik</h4><ul><li><a href="anstat-1-dasar.html">Dasar percobaan</a></li><li><a href="anstat-2-anova.html">ANOVA satu faktor</a></li><li><a href="anstat-3-uji-lanjut.html">Kontras &amp; uji lanjut</a></li><li><a href="anstat-4-blok.html">Blok &amp; bujur sangkar Latin</a></li><li><a href="anstat-5-faktorial.html">Percobaan faktorial</a></li><li><a href="anstat-6-dua-pangkat-k.html">Faktorial 2ᵏ &amp; fraksional</a></li><li><a href="anstat-7-rsm.html">Permukaan respons (RSM)</a></li><li><a href="anstat-8-ancova.html">ANCOVA</a></li><li><a href="output-1-cara.html">Baca output: caranya</a></li><li><a href="output-2-fondasi.html">Baca output: fondasi</a></li><li><a href="output-3-anova.html">Baca output: ANOVA</a></li><li><a href="output-4-faktorial.html">Baca output: faktorial</a></li><li><a href="output-5-regresi.html">Baca output: regresi, RSM, ANCOVA</a></li><li><a href="anstat-rumus.html">Kamus rumus &amp; simbol</a></li><li><a href="anstat-soal.html">Pembahasan contoh soal</a></li><li><a href="anstat-uas.html">Pembahasan UAS 2021</a></li><li><a href="anstat-esai.html">Latihan esai (bentuk UAS)</a></li><li><a href="output-latihan.html">Latihan membaca output</a></li><li><a href="anstat-latihan.html">Latihan hitungan &amp; konsep</a></li></ul></div><div class="c-mp"><h4>Metodologi Penelitian</h4><ul><li><a href="metlit-1-hakikat.html">Hakikat penelitian</a></li><li><a href="metlit-2-ilmiah.html">Metode &amp; filsafat ilmu</a></li><li><a href="metlit-3-masalah.html">Proses &amp; perumusan masalah</a></li><li><a href="metlit-4-literatur.html">Literatur &amp; kerangka teori</a></li><li><a href="metlit-5-rancangan.html">Rancangan penelitian</a></li><li><a href="metlit-6-digital.html">Etika &amp; transformasi digital</a></li><li><a href="metlit-latihan.html">Latihan soal</a></li></ul></div></div>
+  <div class="footer__bot"><span>Belajar UAS · Pemodelan Sistem, Analisis Statistik, Metodologi Penelitian</span><span>Angka contoh dihitung ulang dengan Python</span></div>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cari" id="cari" role="dialog" aria-modal="true" aria-label="Cari materi" data-src="assets/cari.js?v=f0c5fbd8"><div class="cari__k"><input type="search" placeholder="Cari istilah atau topik…" aria-label="Kata kunci" autocomplete="off"><div class="cari__h"></div></div></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" referrerpolicy="no-referrer" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<script src="assets/app.js?v=f0c5fbd8"></script>
+<script src="assets/peta.js?v=f0c5fbd8"></script>
+</body>
+</html>
